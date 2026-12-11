@@ -161,6 +161,16 @@ table.report tr:nth-child(even){background:#faf8f3}
   .skill-row .mini{width:70px}
   .skill-row .st{min-width:70px; font-size:11px}
 }
+.read-label{margin-top:20px;font-size:15px;font-weight:800;color:var(--teal-dark)}
+.say-box{margin-top:6px;background:#f1faf7;border:2px solid var(--teal);font-size:clamp(22px,5vw,31px);line-height:2.05}
+.say-box.en{font-size:clamp(20px,5vw,27px);line-height:1.65}
+.say-box mark{background:#ffe1d8;color:#852514;text-decoration:underline;text-underline-offset:.2em;border-radius:4px;padding:0 .08em}
+.mic-btn{width:auto;height:auto;min-height:52px;border-radius:12px;padding:10px 20px;background:var(--teal);font:inherit;font-size:17px;font-weight:800;box-shadow:none}
+.mic-btn.rec{background:#922b21;box-shadow:0 0 0 4px #fbd5cf;animation:none}
+.heard{min-height:52px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f4;color:var(--ink);font-size:16px;line-height:1.7}
+.mic-btn.rec:not(:disabled),.mic-btn.rec:not(:disabled):hover,.mic-btn.rec:not(:disabled):focus{background:#922b21;color:#fff;box-shadow:0 0 0 4px #fbd5cf}
+.mic-btn:focus-visible{outline:3px solid #263d39;outline-offset:4px}
+.mic-btn{transition:none}
 
 .logos{display:flex;justify-content:center;align-items:center;gap:28px;margin-bottom:12px}
 .logos img{max-height:64px;max-width:140px;object-fit:contain}
@@ -465,290 +475,188 @@ PQ_DATA_AR.dict=[
 ];
 
 ;
-/* بنك الإنجليزية — فهم المقروء: ٩ مستويات × ٤ نصوص، كل نص ٣ أسئلة */
-window.PQ_DATA_EN=window.PQ_DATA_EN||{};
-PQ_DATA_EN.read=[
-/* Level 1 */
-[
-{t:'My Dog',p:'I have a dog. His name is Max. Max is brown and big. He likes to run and play with a ball.',q:[
- {q:'What is the dog\'s name?',o:['Max','Sam','Tom','Rex'],a:0},
- {q:'What color is Max?',o:['White','Black','Brown','Red'],a:2},
- {q:'What does Max like to play with?',o:['A rope','A ball','A cat','A stick'],a:1}]},
-{t:'Sara\'s Day',p:'Sara wakes up at seven. She eats bread and drinks milk. Then she goes to school with her brother.',q:[
- {q:'When does Sara wake up?',o:['At six','At seven','At eight','At nine'],a:1},
- {q:'What does Sara drink?',o:['Juice','Water','Tea','Milk'],a:3},
- {q:'Who goes to school with Sara?',o:['Her sister','Her friend','Her brother','Her mother'],a:2}]},
-{t:'The Red Fish',p:'A little red fish lives in the sea. It swims fast. It hides from big fish under a rock.',q:[
- {q:'Where does the fish live?',o:['In a river','In the sea','In a lake','In a pool'],a:1},
- {q:'What color is the little fish?',o:['Blue','Green','Red','Yellow'],a:2},
- {q:'Where does it hide?',o:['Under a rock','In the sand','Behind a boat','In a shell'],a:0}]},
-{t:'Rain Today',p:'It is raining today. Mona takes her umbrella. She puts on her boots. She walks to school in the rain.',q:[
- {q:'What is the weather like?',o:['Sunny','Windy','Snowy','Rainy'],a:3},
- {q:'What does Mona take?',o:['Her bag','Her umbrella','Her hat','Her coat'],a:1},
- {q:'Where does Mona walk?',o:['To the park','To the shop','To school','To the bus'],a:2}]}
-],
-/* Level 2 */
-[
-{t:'The Busy Bee',p:'A bee flies from flower to flower. It takes sweet juice from the flowers. The bee makes honey in its home. Bees work all day and rest at night.',q:[
- {q:'What does the bee take from flowers?',o:['Water','Sweet juice','Leaves','Seeds'],a:1},
- {q:'What does the bee make?',o:['Milk','Bread','Honey','Jam'],a:2},
- {q:'When do bees rest?',o:['At noon','At night','In the morning','All day'],a:1}]},
-{t:'A New Bike',p:'Omar got a new bike from his father. The bike is blue and fast. His big brother taught him to ride it in the yard. Now Omar rides to school every day.',q:[
- {q:'Who gave Omar the bike?',o:['His brother','His father','His friend','His uncle'],a:1},
- {q:'Who taught Omar to ride?',o:['His big brother','His mother','His teacher','His friend'],a:0},
- {q:'How does Omar go to school now?',o:['By bus','By car','On foot','By bike'],a:3}]},
-{t:'Baby Turtles',p:'A sea turtle comes to the beach at night. She lays her eggs in the warm sand. After many days, small turtles come out of the eggs. They walk fast to the sea.',q:[
- {q:'When does the turtle come to the beach?',o:['In the morning','At noon','At night','In the evening'],a:2},
- {q:'Where does she lay her eggs?',o:['In the water','In the sand','Under a tree','On a rock'],a:1},
- {q:'Where do the small turtles go?',o:['To the trees','To the sand hills','To the sea','To a hole'],a:2}]},
-{t:'Clean Teeth',p:'Fadi brushes his teeth two times every day. He does not eat a lot of candy. Candy is bad for teeth. Fadi visits the dentist one time every year.',q:[
- {q:'How many times does Fadi brush his teeth every day?',o:['One','Two','Three','Four'],a:1},
- {q:'Why does Fadi not eat a lot of candy?',o:['It is expensive','It is bad for teeth','He does not like it','It is cold'],a:1},
- {q:'How often does Fadi visit the dentist?',o:['Every week','Every month','One time every year','Never'],a:2}]}
-],
-/* Level 3 */
-[
-{t:'Our School Library',p:'Our school library is on the second floor. It is big and quiet. It has thousands of books: stories, science books, and magazines. Students can take two books home every week. The librarian says that reading is food for the mind. Every month, she has a prize for the best reader.',q:[
- {q:'Where is the library?',o:['On the first floor','On the second floor','Next to the playground','Outside the school'],a:1},
- {q:'How many books can a student take home every week?',o:['One','Two','Three','Five'],a:1},
- {q:'What does the librarian mean by "reading is food for the mind"?',o:['Reading makes you hungry','Reading makes your mind grow like food makes your body grow','Books are good to eat','The mind does not need food'],a:1}]},
-{t:'A Trip to the Farm',p:'Last Tuesday, the fifth grade students visited Mr. Hamad\'s farm. They saw cows, sheep, and chickens. Some students helped the farmer pick tomatoes. The students learned that vegetables need water, sun, and care for many months before they come to our tables. At the end of the trip, the students thanked Mr. Hamad and promised to value their food.',q:[
- {q:'When did the students visit the farm?',o:['On Sunday','On Tuesday','On Thursday','On Friday'],a:1},
- {q:'How did some students help the farmer?',o:['They fed the cows','They picked tomatoes','They built a house','They watered trees'],a:1},
- {q:'What did the students learn?',o:['Farming is easy','Food comes from shops','Making food takes work and time, so we must value it','Animals do not need care'],a:2}]},
-{t:'Two Friends',p:'Fahad was afraid of swimming. His friend Majed was a very good swimmer. Majed never laughed at his friend. He taught him step by step. After one month, Fahad could swim well. Fahad said, "You did not only teach me to swim. You taught me that a real friend stands by you when you need him."',q:[
- {q:'What was Fahad\'s problem?',o:['He could not read','He was afraid of swimming','He did not like his friend','He swam slowly'],a:1},
- {q:'How did Majed act?',o:['He laughed at Fahad','He left him','He taught him with patience','He told the teacher'],a:2},
- {q:'What is the main idea of the text?',o:['Swimming is good sport','A real friend helps you when you need him','Training takes a month','Fear is normal'],a:1}]},
-{t:'A Clean Neighborhood',p:'The people of Al-Noor neighborhood saw too much trash in the street. They met on Friday and shared the work: young people cleaned the sidewalks, children collected plastic bottles for recycling, and older people planted trees along the road. After one week, the neighborhood looked different. It became an example for the whole city.',q:[
- {q:'What was the problem in Al-Noor?',o:['Too many cars','Too much trash','Few trees','No water'],a:1},
- {q:'What was the children\'s job?',o:['Cleaning sidewalks','Planting trees','Collecting bottles for recycling','Giving out food'],a:2},
- {q:'What happened after one week?',o:['The trash came back','The neighborhood changed and became an example','People left','Nothing changed'],a:1}]}
-],
-/* Level 4 */
-[
-{t:'The Old Olive Tree',p:'In the middle of the village stands an old olive tree. It is more than two hundred years old. Old people say their grandparents sat under it, and children sit there today. When a builder wanted to cut the tree to make the road wider, all the people of the village said no. They wrote a paper and everyone signed it. The builder changed his plan, and the tree stayed. Some things are more precious than a wider road.',q:[
- {q:'How old is the olive tree?',o:['Fifty years','One hundred years','More than two hundred years','One thousand years'],a:2},
- {q:'Why did the builder want to cut the tree?',o:['To build a house','To make the road wider','To sell the wood','To plant a garden'],a:1},
- {q:'What is the message at the end of the text?',o:['Roads are more important than trees','History and memories are precious','Papers do not help','Olive trees give fruit'],a:1}]},
-{t:'An Invention That Changed Life',p:'When Johannes Gutenberg made the printing machine in the fifteenth century, he changed history. Before his invention, copying one book by hand took months. Books were rare and expensive, and only rich people had them. After printing, books became cheap and easy to get. Knowledge spread, and science and art grew fast. Historians say printing in its time was like the internet in our time.',q:[
- {q:'How were books copied before printing?',o:['By machines','By hand','By photos','By stone'],a:1},
- {q:'What happened to book prices after printing?',o:['They became more expensive','They stayed the same','They became cheap','Books disappeared'],a:2},
- {q:'What do historians compare printing to?',o:['Television','The internet','The telephone','The car'],a:1}]},
-{t:'The Ant and the Grasshopper',p:'In summer, the ant collected food and saved it in her home. The grasshopper sang and played all day. "Life is short, why work?" he said. Cold winter came, and the grasshopper found no food. He went to the ant, hungry. The ant gave him food and said kindly: "Work in easy times keeps you safe in hard times." From that day, the grasshopper worked in summer and sang in the evening.',q:[
- {q:'What did the grasshopper do in summer?',o:['Saved food','Sang and played','Built a house','Slept'],a:1},
- {q:'What did the ant do when the grasshopper came hungry?',o:['Sent him away','Fed him and advised him','Laughed at him','Ignored him'],a:1},
- {q:'What is the lesson of the story?',o:['Singing is better than work','Work and prepare for the future','Do not help anyone','Winter is long'],a:1}]},
-{t:'A City Falls and Rises',p:'Detroit was once the car capital of the world, full of factories and jobs. Then the factories moved to cheaper places and closed. People left, and in 2013 the city said it had no money. But the story did not end there. Young people came back and opened cafes and small companies. Artists turned empty buildings into art places. Detroit says today: falling is not the end of the story.',q:[
- {q:'What was Detroit famous for?',o:['Airplanes','Cars','Farming','Tourism'],a:1},
- {q:'Why did the city have no money?',o:['An earthquake','Factories closed and people left','A war','Too many people'],a:1},
- {q:'How did the city start to rise again?',o:['Young people returned with small projects and art','New car factories only','Everyone left','Another city helped'],a:0}]}
-],
-/* Level 5 */
-[
-{t:'Your Brain Learns While You Sleep',p:'Many people think sleep is lost time. But scientists found that during sleep, the brain organizes what we learned in the day. It moves important things to long-term memory and throws away useless things. In a famous test, two groups of students learned new words. The first group slept eight hours; the second stayed awake. The first group did much better on the test. Doctors tell school students to sleep nine hours every night. Sleep is not just rest; it is part of learning itself.',q:[
- {q:'What does the brain do during sleep?',o:['It stops working','It organizes information and moves important things to long-term memory','It only dreams','It forgets everything'],a:1},
- {q:'What was the result of the test?',o:['The awake group won','The group that slept did better','Both groups were equal','Everyone failed'],a:1},
- {q:'What is the main idea?',o:['Staying awake helps study','Sleep is an important part of learning','Dreams are important','Tests are hard'],a:1}]},
-{t:'Why Do We Yawn?',p:'Yawning is a strange thing. We yawn when we are sleepy, when we are bored, and sometimes when we just see another person yawn! People used to think yawning brings more oxygen to the blood, but tests showed this is not true. A new idea says yawning cools the brain, so it works better. And why do we yawn when others yawn? Psychologists say it is a sign of caring; you yawn more with people you love than with strangers.',q:[
- {q:'What was the old idea about yawning?',o:['It cools the brain','It brings more oxygen to the blood','It helps muscles','It means hunger'],a:1},
- {q:'What is the new idea about yawning?',o:['It fills the lungs','It cools the brain so it works better','It wakes the heart','It rests the mouth'],a:1},
- {q:'Why do we yawn when others yawn?',o:['Because we care about them','Because the room has no air','Because we are all bored','Because people are the same'],a:0}]},
-{t:'The Bird That Never Rests',p:'The swift holds the world record for flying without stopping. It can stay in the air for ten months! It eats insects while flying, drinks while flying over lakes, and even sleeps in the air by resting one half of its brain while the other half stays awake. It only comes down to have babies. Its body is made for the sky: long thin wings like a glider plane, and a light body that flies with little work.',q:[
- {q:'How long can a swift stay in the air?',o:['One week','One month','Ten months','One year'],a:2},
- {q:'How does the swift sleep while flying?',o:['It never sleeps','It rests one half of its brain at a time','It sleeps on clouds','Another bird watches'],a:1},
- {q:'Why are the swift\'s wings like a glider\'s?',o:['They are colorful','Their long thin shape is made for long easy flight','They are metal','They are very fast'],a:1}]},
-{t:'The Octopus Ink',p:'When an octopus feels danger, it shoots a cloud of black ink at its enemy. The ink is not just a dark curtain that hides it. Scientists found that the ink stops the enemy fish\'s nose from working for a short time, so it cannot follow the octopus even if it sees it. In these seconds, the clever animal changes its skin color to look like the rocks, and slips away. Its enemy is left fighting blindness and a dead nose at the same time.',q:[
- {q:'What is the clear use of the octopus ink?',o:['To poison the enemy','To hide the octopus behind a dark cloud','To light the water','To call other octopuses'],a:1},
- {q:'What did scientists discover about the ink?',o:['It tastes good','It stops the enemy\'s nose for a short time','It is colorful','It is a deadly poison'],a:1},
- {q:'What does the octopus do in the seconds it wins?',o:['Attacks the enemy','Changes color to hide and slips away','Digs a hole','Builds a home'],a:1}]}
-]
+/* نصوص إضافية، وسؤال واحد لكل نص. */
+(function(){
+var more=[
+['دفتر هدى','فتحت هدى دفترها ورسمت فيه بيتًا صغيرًا. لوّنت الباب باللون الأخضر.','ما لون الباب في الرسم؟','أخضر','أزرق','أبيض','أحمر'],
+['بذرة في كوب','وضعت مريم بذرة في كوب فيه تراب. رشّت التراب بالماء ووضعته قرب النافذة. بعد عدة أيام ظهرت ورقة صغيرة.','ما أول علامة لاحظتها مريم على النمو؟','ظهرت ورقة صغيرة.','تغيّر لون الكوب.','جفّ التراب.','ابتعد الكوب عن النافذة.'],
+['مسابقة الرسم','لم يكن لدى صفّ سلمى ورق ملوّن للمسابقة. اقترحت سلمى أن يرسم الجميع بقلم الرصاص، ثم يستخدموا درجات مختلفة من الرمادي. وعندما علّقوا اللوحات معًا لاحظوا أن اختلاف الظلال جعل كل لوحة مميزة.','كيف عالج الصف نقص الورق الملون؟','استخدم درجات مختلفة من الرمادي.','أجّل المسابقة إلى الأسبوع التالي.','اشترى ورقًا من صف آخر.','علّق اللوحات من دون أن يرسم عليها.'],
+['خريطة الحي','طلبت معلمة الجغرافيا من الطالبات رسم طريق من المدرسة إلى المركز الرياضي. أضافت سلوى مخبزًا ومسجدًا إلى خريطتها مع أن المطلوب هو الطريق فقط. وعندما حاولت زميلتها اتباع الخريطة عرفت أين تنعطف عند رؤية المخبز.','ماذا أضافت المعالم إلى الخريطة؟','ساعدت على معرفة مواقع الانعطاف.','جعلت الطريق أقصر.','بدّلت موقع المدرسة.','بيّنت مواعيد فتح المركز.'],
+['السجل الورقي','كان أمين النادي يعتمد على الذاكرة في حصر الكتب المعارة. وحين بحث عن كتاب مفقود لم يتذكر آخر من استعاره. فوضع سجلًا فيه خانة للاسم وتاريخ الاستعارة وتاريخ الإرجاع. وبعد شهر لاحظ أن السجل لا يمنع التأخير، لكنه يخبره بمن يتواصل معه عند الحاجة.','ما فائدة السجل التي ثبتت لأمين النادي؟','تحديد من يستفسر منه عن الكتاب.','ضمان عودة كل كتاب في موعده.','معرفة الكتب المفضلة لدى الجميع.','تقليل عدد الكتب في النادي.'],
+['ورشة النسيج','في ورشة النسيج القديمة، احتفظت ليلى بقطعة قماش فيها خطّ غير منتظم بدل أن تتخلّص منها. عرضتها على المتدرّبات بجوار قطعة متقنة وطلبت منهن تتبّع مسار الخيط. لم تهدف إلى تحديد صاحبة الخطأ؛ كانت تريد أن يكتشف الفريق متى بدأ الاختلاف وكيف يمكن تداركه قبل أن يمتد إلى بقية النسيج.','لماذا أبقت ليلى القطعة ذات الخط غير المنتظم؟','لتعليم المتدربات رصد الخلل وفهم سببه.','لتعريف الفريق بمن صنعت القطعة.','لتثبت أن الخطأ يجعل القماش أجمل.','لتبيع القطعة قبل أن يتغير لونها.'],
+['صندوق الذاكرة','جمعت طالبة تسجيلات عن تاريخ حيها. سمعت من بعض السكان أن السوق القديم كان مركزًا للقاء، وسمعت من آخرين أنه كان مصدر ضجيج وازدحام. بدل أن تحذف إحدى الروايتين، رتّبت التسجيلات بحسب أماكن سكن أصحابها، فظهر أن موقع البيت من السوق يفسر جانبًا من الاختلاف.','ما الذي حققته الطالبة بترتيب التسجيلات بحسب أماكن السكن؟','فسّرت اختلاف التجارب دون إلغاء أي رواية.','أثبتت أن إحدى المجموعتين لم تعش في الحي.','حددت موعد بناء السوق بدقة.','اختارت الرواية الأكثر تداولًا وحذفت الأخرى.'],
+['المقعد المفقود','بعد تجديد قاعة الأنشطة ازداد عدد المقاعد الإجمالي. ومع ذلك اشتكى بعض الحضور من قلة الأماكن المتاحة لهم، إذ استُبدلت المقاعد القريبة من المدخل بصفوف ضيقة لا تتسع للكراسي المتحركة. أدرك المنظمون أن تحسين رقم عام قد يخفي تراجعًا تحتاج فئة معينة إلى التنبيه إليه.','ما السؤال الذي يكشف ما أخفاه المجموع؟','هل زاد عدد المقاعد المناسبة لمختلف احتياجات الحضور؟','هل القاعة أوسع من المبنى المجاور؟','كم ساعة استغرق دهان الجدران؟','هل أصبح لون المقاعد أكثر تناسقًا؟'],
+['أرشيف المستقبل','أعلنت مؤسسة أن النسخ الرقمية من رسائلها ستبقى محفوظة إلى الأبد. اعترضت موظفة الأرشيف: قد تظل الملفات في أجهزة سليمة ومع ذلك يعجز الناس عن قراءتها إذا لم تعد البرامج الحديثة تتعرف على صيغها. اقترحت مراجعة الصيغ دوريًا، وتحويل النسخ إلى صيغ قابلة للقراءة، والاحتفاظ بنسخة من الأصل لتوثيق ما تغيّر.','ما الافتراض الذي ناقشته موظفة الأرشيف؟','أن بقاء الملف وحده يكفي لبقاء محتواه قابلًا للقراءة.','أن التحويل قد يتطلب مراجعة الملفات.','أن حفظ نسخة أصلية يفيد في توثيق التغييرات.','أن المؤسسات تستطيع حفظ رسائلها رقميًا.']
 ];
+var choose=[[0,1,0,2],[1,2,1,1],[2,2,2,2],[2,2,2,2],[2,2,2,2],[2,2,2,2],[2,1,1,2],[1,2,1,2],[2,2,0,2]];
+PQ_DATA_AR.read.forEach(function(level,i){
+  level.forEach(function(item,j){item.q=[item.q[choose[i][j]]];});
+  var row=more[i];level.push({t:row[0],p:row[1],q:[{q:row[2],o:row.slice(3),a:0}]});
+});
+var changes=[
+[1,2,{say:'سيارة والدي حمراء، ودراجتي خضراء، وبيت العائلة أبيض.',q:'ما لون الدراجة؟',o:['أحمر','أبيض','أخضر','أزرق'],a:2}],
+[3,0,{say:'في نادي الفنون ثلاث طاولات للعمل. على الطاولة القريبة من النافذة توجد مواد الرسم، وعلى الطاولة الوسطى أدوات القص الخاصة بالورق.',q:'في أي مكان توجد مواد الرسم؟',o:['قرب النافذة','في خزانة النادي','على الطاولة الوسطى','عند باب النادي'],a:0}],
+[4,3,{say:'عثر فريق الحديقة على فراشات تكثر قرب الزهور البرية وتقل قرب العشب الخالي من الزهور. اختار الفريق ترك جزء من الحديقة لتنمو فيه هذه الزهور من دون قص.',q:'لماذا قرر الفريق عدم قص جزء من الحديقة؟',o:['لترك مكان تنمو فيه زهور تجذب الفراشات','لمنع نمو العشب في كل الحديقة','لإنشاء ممر للمشاة','لإبعاد الفراشات عن الزهور'],a:0}],
+[5,1,{say:'استبدل الطلاب عجلات عربة صغيرة بعجلات أكبر لتمر فوق حافة منخفضة. وقبل الاختبار أبقوا وزن العربة وحمولتها ثابتين، حتى يتمكنوا من ربط الفرق بحجم العجلة بدل غيره من العوامل.',q:'لماذا أبقى الطلاب وزن العربة ثابتًا؟',o:['ليعرفوا أثر تغيير حجم العجلة وحده','ليجعلوها تحمل أغراضًا أثقل','ليجعلوها تتحرك من دون عجلات','ليقلّلوا عدد التجارب إلى صفر'],a:0}],
+[7,4,{say:'سجلت بلدية عدد الأشجار المزروعة بعد حملة للتشجير. وبعد عام ظهر أن بعض الأشجار احتاج إلى عناية لم تتوافر له. اقترح الفريق أن يقيس التقرير التالي عدد الأشجار الباقية ونموها بدل الاكتفاء بعدد الغرسات الأولى.',q:'ماذا يريد الفريق قياسه في التقرير التالي؟',o:['استمرار نمو الأشجار بعد زراعتها','عدد العاملين في مبنى البلدية','تكلفة السيارات في الحي','عدد حملات التشجير في المدن الأخرى'],a:0}]
+];
+changes.forEach(function(w){PQ_DATA_AR.listen[w[0]][w[1]]=w[2];});
+var mid=PQ_DATA_AR.read[4];
+mid[0]={t:'مراجعة على مراحل',p:'قسّم طالب في قصة قصيرة قائمة الكلمات على ثلاثة أيام. راجع زميله القائمة في ليلة واحدة. وعندما اختبرا نفسيهما بعد أسبوع، تذكر الطالب الأول كلمات أكثر. قرر زميله أن يجرّب توزيع المراجعة على أيام بدل جمعها في ليلة واحدة.',q:[{q:'ما التغيير الذي قرر الزميل تجربته؟',o:['توزيع المراجعة على أيام.','زيادة عدد الكلمات إلى الضعف.','عدم اختبار نفسه.','مراجعة الكلمات في ليلة واحدة مرة أخرى.'],a:0}]};
+mid[1]={t:'رسالة بلا عنوان',p:'عثر الحارس على ظرف فارغ قرب مدخل المدرسة. لم يكن عليه اسم، لكن على ظهره ختم نادي المسرح. بدل أن يسلمه لأول طالب يمرّ قربه، وضعه في غرفة النادي وأخبر مشرفة المسرح ليصل إلى صاحبه إن عاد يبحث عنه.',q:[{q:'ما العلامة التي وجّهت الحارس إلى غرفة النادي؟',o:['ختم نادي المسرح.','اسم المشرفة على الظرف.','لون باب المدرسة.','كلام طالب مرّ قربه.'],a:0}]};
+mid[2]={t:'زاد الرحلة',p:'اتفق أعضاء نادي المشي على حمل الطعام كله في حقيبة واحدة. في منتصف الطريق شعر حاملها بالتعب. أوقف الفريق الرحلة لدقائق ووزع محتويات الحقيبة بين المشاركين. وعندما تابعوا المسير بقي وزن الطعام كما هو، لكن حمله صار أسهل.',q:[{q:'لماذا صار حمل الطعام أسهل؟',o:['توزع الحمل بين المشاركين.','ترك الفريق الطعام كله في الطريق.','نقص عدد المشاركين.','استبدلوا الطعام بشراب.'],a:0}]};
+mid[3]={t:'ألوان بين الصخور',p:'في قصة عن الغوص، لمح بطلها أخطبوطًا بين الصخور. لم يره أولًا لأن لون جلده كان قريبًا من لون الصخر. وحين تحرك الأخطبوط إلى بقعة رملية لمح البطل أطرافه بوضوح، فأدرك أن موقع الحيوان كان جزءًا من سبب صعوبة رؤيته.',q:[{q:'لماذا لاحظ الغواص الأخطبوط عند تحركه؟',o:['صار أوضح فوق الرمل منه بين الصخور.','عاد الأخطبوط إلى المكان نفسه.','ارتدى الغواص نظارة جديدة.','سكنت كل الحيوانات في المكان.'],a:0}]};
+})();
+/* حركات القراءة الجهرية: يمكن للطالب الوقوف على آخر الجملة. */
+PQ_DATA_AR.aloud=[
+['فَتَحَ سَالِمٌ البَابَ.','جَلَسَتْ هُدَى قُرْبَ النَّافِذَةِ.','شَرِبَ الطِّفْلُ الحَلِيبَ.','العُصْفُورُ فَوْقَ الشَّجَرَةِ.','حَمَلَ خَالِدٌ حَقِيبَتَهُ.','لَوْنُ الوَرْدَةِ حَمْرَاءُ.'],
+['ذَهَبَ سَامِرٌ إِلَى المَدْرَسَةِ مُبَكِّرًا.','تَلْعَبُ البِنْتُ بِالكُرَةِ فِي السَّاحَةِ.','وَضَعْتُ الكِتَابَ فَوْقَ الطَّاوِلَةِ.','تَسْقِي مَرْيَمُ النَّبَاتَ كُلَّ صَبَاحٍ.','يَحْرُسُ الكَلْبُ بَابَ المَنْزِلِ لَيْلًا.','شَرَحَ المُعَلِّمُ الدَّرْسَ بِوُضُوحٍ.'],
+['تَتَسَاقَطُ أَوْرَاقُ الشَّجَرِ فِي الخَرِيفِ.','سَاعَدَتْ سَلْمَى صَدِيقَتَهَا فِي تَرْتِيبِ الرُّفُوفِ.','يَغْسِلُ الطُّلَّابُ أَيْدِيَهُمْ قَبْلَ تَنَاوُلِ الطَّعَامِ.','زَارَتْ عَائِلَتُنَا المَتْحَفَ فِي يَوْمِ الجُمُعَةِ.','سَمِعْنَا صَوْتَ القِطَارِ عِنْدَ المَحَطَّةِ.','تَجَمَّعَ الفَرِيقُ فِي سَاحَةِ المَدْرَسَةِ.'],
+['تَنْتَشِرُ رَائِحَةُ الخُبْزِ السَّاخِنِ فِي الحَيِّ.','تَسْتَعْمِلُ الحَرَشَفَةُ جَذْرًا طَوِيلًا لِبُلُوغِ المَاءِ.','يَتَدَرَّبُ اللَّاعِبُونَ بَعْدَ الدَّوَامِ المَدْرَسِيِّ.','وَضَعَ خَالِدٌ عَلامَةً عِنْدَ بِدَايَةِ المَسَارِ.','تَعَاوَنَ الجِيرَانُ عَلَى تَنْظِيفِ الحَدِيقَةِ العَامَّةِ.','تَنْمُو بَعْضُ النَّبَاتَاتِ فِي ظِلِّ الصُّخُورِ.'],
+['قَسَّمْنَا مَهَامَّ المَشْرُوعِ بَيْنَ جَمِيعِ أَعْضَاءِ الفَرِيقِ.','يَسْتَعِيرُ الطُّلَّابُ الكُتُبَ مِنَ المَكْتَبَةِ وَيُعِيدُونَهَا فِي المَوْعِدِ.','تَحْتَفِظُ بَعْضُ النَّبَاتَاتِ بِالمَاءِ فِي سِيقَانِهَا.','يُفَضِّلُ حَامِدٌ أَنْ يُرَاجِعَ دُرُوسَهُ فِي مَكَانٍ هَادِئٍ.','صَمَّمَ الفَرِيقُ مُجَسَّمًا يُبَيِّنُ مَسَارَ المَاءِ فِي المَدِينَةِ.','جَمَعَتْ مَرْيَمُ قِصَصًا عَنْ مِهَنٍ قَدِيمَةٍ فِي الحَيِّ.'],
+['عَادَ المُتَطَوِّعُونَ إِلَى الشَّاطِئِ لِمُوَاصَلَةِ حَمْلَةِ التَّنْظِيفِ.','تَغَيَّرَ مَسَارُ الحَافِلَةِ بَعْدَ إِغْلَاقِ الجِسْرِ لِلصِّيَانَةِ.','شَجَّعَتْ مُدِيرَةُ النَّادِي الجَمِيعَ عَلَى طَرْحِ أَفْكَارٍ جَدِيدَةٍ.','تَخْتَلِفُ مَوَاعِيدُ العَمَلِ فِي المَكْتَبَةِ بَيْنَ الصَّيْفِ وَالشِّتَاءِ.','لَمْ تَكْتَفِ رَنَا بِقِرَاءَةِ الخَرِيطَةِ، بَلْ سَأَلَتْ عَنْ حَالِ الطَّرِيقِ.','يَسْتَخْدِمُ النَّجَّارُ أَدَوَاتٍ مُخْتَلِفَةً بِحَسَبِ سُمْكِ الخَشَبِ.'],
+['يُقَارِنُ البَاحِثُونَ النَّتَائِجَ قَبْلَ تَفْسِيرِ أَسْبَابِ اخْتِلَافِهَا.','تُسَاعِدُ اللَّافِتَاتُ الوَاضِحَةُ الزُّوَّارَ عَلَى الوُصُولِ إِلَى مَقْصَدِهِمْ.','اسْتَعَانَ الفَرِيقُ بِخَرِيطَةٍ قَدِيمَةٍ لِتَحْدِيدِ مَوْقِعِ البِئْرِ.','يَسْتَفِيدُ الكَاتِبُ مِنْ مُلَاحَظَاتِ القُرَّاءِ قَبْلَ نَشْرِ نَصِّهِ.','تَصْعُبُ المُقَارَنَةُ إِذَا اخْتَلَفَتْ ظُرُوفُ القِيَاسِ بَيْنَ الفَرِيقَيْنِ.','أَعَادَ السُّكَّانُ اسْتِعْمَالَ مَبْنًى قَدِيمٍ لِتَوْسِيعِ المَرْكَزِ الثَّقَافِيِّ.'],
+['كَشَفَ التَّقْرِيرُ عَنْ عَوَائِقَ تُوَاجِهُ الزُّوَّارَ عِنْدَ دُخُولِ القَاعَةِ.','يَحْتَاجُ إِصْلَاحُ الوَثَائِقِ القَدِيمَةِ إِلَى خِبْرَةٍ وَعِنَايَةٍ بِالتَّفَاصِيلِ.','قَارَنَتِ البَاحِثَةُ بَيْنَ إِجَابَاتِ المُشَارِكِينَ وَمَا لَاحَظَتْهُ فِي المَيْدَانِ.','يَتَطَلَّبُ تَحْسِينُ الخِدْمَاتِ الإِصْغَاءَ إِلَى مَنْ يَسْتَعْمِلُونَهَا يَوْمِيًّا.','تُبْرِزُ الرِّوَايَةُ أَثَرَ التَّعَاوُنِ فِي حَلِّ نِزَاعٍ دَامَ سَنَوَاتٍ.','تَعْرِضُ اللَّوْحَةُ مَرَاحِلَ تَطَوُّرِ المِينَاءِ مُنْذُ تَأْسِيسِهِ.'],
+['يَقْتَضِي فَهْمُ النَّتَائِجِ التَّمْيِيزَ بَيْنَ المُصَادَفَةِ وَالعَلَاقَةِ السَّبَبِيَّةِ.','يَتَغَيَّرُ مَعْنَى الشَّهَادَةِ إِذَا قُرِئَتْ بِمَعْزِلٍ عَنِ الظُّرُوفِ الَّتِي قِيلَتْ فِيهَا.','تُسْهِمُ التَّجَارِبُ المُتَكَرِّرَةُ فِي تَقْلِيلِ أَثَرِ الأَخْطَاءِ العَارِضَةِ.','عِنْدَ تَعَارُضِ الأَدِلَّةِ، يَصِفُ البَاحِثُ حُدُودَ مَا يَسْتَطِيعُ الجَزْمَ بِهِ.','لَمْ تُجِبِ اللَّجْنَةُ عَنِ الاعْتِرَاضِ، لَكِنَّهَا أَعَادَتْ صِيَاغَةَ اقْتِرَاحِهَا.','يُنْصِتُ القَارِئُ المُتَأَنِّي إِلَى مَا يَقُولُهُ النَّصُّ وَيَنْتَبِهُ إِلَى مَا يُغْفِلُهُ.']
+];
+PQ_DATA_AR.aloud[0][5]='الوَرْدَةُ حَمْرَاءُ.';
+PQ_DATA_AR.aloud[3][1]='يَنْبُتُ العُشْبُ قُرْبَ جِدَارِ الحَدِيقَةِ.';
+PQ_DATA_AR.dict[2]=['حَقِيبَة','مَفَاتِيح','مَطْبَخ','صُنْدُوق','سَبُّورَة','فُصُول','حَلِيب','عُصْفُور'];
+PQ_DATA_AR.dict[3]=['اسْتِيقَاظ','احْتِرَام','اخْتِبَار','مُسْتَشْفًى','اسْتِمَاع','مُنَاسَبَة','تَدْرِيبَات','اسْتِعْمَال'];
+PQ_DATA_AR.dict[4]=['فَتَحَ سَالِمٌ النَّافِذَةَ.','ذَهَبَتْ سَلْمَى لِلْمَكْتَبَةِ.','هَذَا القَلَمُ جَدِيدٌ.','يَسْقِي عُمَرُ الزَّهْرَةَ.','عِنْدَنَا حَدِيقَةٌ صَغِيرَةٌ.','نَامَ القِطُّ فَوْقَ البِسَاطِ.','وَصَلَ القِطَارُ صَبَاحًا.','تَلْبَسُ هُدَى قُبَّعَةً بَنَفْسَجِيَّةً.'];
+PQ_DATA_AR.dict[6][5]='لِلْكَلِمَةِ الطَّيِّبَةِ وَقْعٌ جَمِيلٌ.';
+PQ_DATA_AR.dict[7][2]='تَبَنَّتِ المَدْرَسَةُ مَشْرُوعًا لِإِعَادَةِ التَّدْوِيرِ.';
+PQ_DATA_AR.dict[8][1]='دَوَّنَ القَارِئُ أَسْئِلَتَهُ فِي بِدَايَةِ الدَّفْتَرِ.';
+PQ_DATA_AR.dict[8][4]='أَجَابَ المَسْؤُولُ عَنْ أَسْئِلَةِ المُشَارِكِينَ بِهُدُوءٍ.';
 
 ;
-/* English reading — levels 6-7 */
-PQ_DATA_EN.read.push(
-/* Level 6 */
-[
-{t:'The Bridge Built by Two Enemies',p:'Two brothers, Ahmad and Mahmoud, argued over the border of their land and stopped talking for two years. Each built a fence on his side of the small river between their farms. One day, a traveling carpenter knocked on Ahmad\'s door asking for work. Ahmad said: "Build me a higher fence so I never have to see my brother\'s face." Ahmad left for two days. When he came back, he found a surprise: there was no fence. Instead, the carpenter had built a beautiful wooden bridge over the river, and Mahmoud was crossing it, smiling. The brothers met and hugged in the middle of the bridge, laughing at themselves. The carpenter had already left before they could thank him, leaving behind the most precious building in the village.',q:[
- {q:'Why did the brothers stop talking?',o:['A fight over land borders','An old debt','Jealousy at school','The text does not say'],a:0},
- {q:'What surprise did Ahmad find?',o:['A higher fence','A bridge over the river and his brother crossing it, smiling','A new house','The sleeping carpenter'],a:1},
- {q:'What does "the most precious building" mean?',o:['The bridge was expensive','The brothers\' peace is more precious than any building','Wood is rare','The carpenter was skilled'],a:1}]},
-{t:'The Falcon and the Hand',p:'The hunter carried his falcon on his hand and fed it a piece of meat. The falcon swallowed it and looked at the far sky. "I always dreamed of a wider sky," the falcon thought, "but the hand that feeds me keeps my wings closed." The next morning, the hunter found the cage empty, the window open, and one feather on the floor. Years passed. One evening, the hunter saw a falcon flying high over the mountain. He waved. The falcon flew in one circle in the sky, then flew on. The hunter understood that his old friend had chosen freedom, and that some creatures are made for the horizon, not for the hand.',q:[
- {q:'What kept the falcon from flying?',o:['A sickness in its wings','The comfortable life with the hunter','An iron chain','Fear of storms'],a:1},
- {q:'What did the hunter find in the morning?',o:['A dead falcon','An empty cage, an open window, and a feather','The falcon on the roof','A letter'],a:1},
- {q:'What is the deeper meaning of the text?',o:['Falcons are not loyal','A safe, comfortable life can be a prison, and freedom is a deep need','Hunting is a hard job','Windows are dangerous'],a:1}]},
-{t:'Language Is the Home of a Nation',p:'Thinkers say a language is not just a tool for speaking; it is the home and memory of a people. In its words live the stories of grandparents, in its proverbs hide the lessons of centuries, and in its literature breathes the soul. When a nation loses its language, it does not only lose words; it loses its way of seeing the world, because every language looks at things from its own angle. Arabic, for example, has hundreds of names for the lion, the sword, and the camel, because old desert life turned around these things, so the language carved many exact words for them. In this way, every language is a mirror of its people\'s life.',q:[
- {q:'What does the writer compare language to?',o:['A sword','A home and memory of a people','A ship','A garden'],a:1},
- {q:'What does a nation lose with its language?',o:['Its money','Its way of seeing the world','Its land','Its flags'],a:1},
- {q:'Why does Arabic have hundreds of names for the lion and the camel?',o:['Because Arabic is difficult','Because old desert life turned around them, so the words became exact','Because poets loved them','Because names repeat by mistake'],a:1}]},
-{t:'Schools Without Walls',p:'In a far village with no roads, a young teacher carried a laptop and a small projector that worked on solar power. He made the wall of an old house his screen, and the village square his classroom. The children met every evening, watched video lessons, and took turns solving exercises on the computer. After two years, nine of the village children passed the national exam, and one of them became the village\'s first doctor ten years later. The teacher says: education does not always need fancy buildings; it needs honest will and a window to knowledge.',q:[
- {q:'How did the teacher make a classroom?',o:['He built wooden rooms','With a laptop, a solar projector, and an old wall','He rented a school','With a television'],a:1},
- {q:'What happened after two years?',o:['The children left the village','Nine children passed the national exam','The project stopped','The village bought many computers'],a:1},
- {q:'What is the main idea?',o:['Technology is expensive','Honest will and access to knowledge matter more than fancy buildings','Villages do not need education','Solar power fixes everything'],a:1}]}
-],
-/* Level 7 */
-[
-{t:'Reading the Map of Silence',p:'In Japanese conversation, silence is not an empty, embarrassing space that must be filled. It is a space of respect and thinking. A silent listener is a deep listener, and a fast talker seems unwise. In other cultures, long silence can be read as coldness or a weak argument. From this we learn that words are only half of the message. Body language, silence, and looks also speak, and every culture has its own dictionary for them. The wise person learns the language of silence as he learns the language of words. He knows when to speak, when to listen, and when silence is the clearest answer.',q:[
- {q:'What does silence mean in Japanese conversation?',o:['Boredom','A space of respect and thinking','Weakness','The end of talking'],a:1},
- {q:'What is the main idea?',o:['Japanese people talk little','Communication includes silence and body language, and cultures read them differently','Words are not important','We must always talk'],a:1},
- {q:'What does "silence is the clearest answer" mean?',o:['Silence is rude','Sometimes not answering is the strongest and clearest answer','Talking is faster','The answer is written'],a:1}]},
-{t:'The Attention Business',p:'Human attention has become the most precious product that companies fight for. Every app on your phone is carefully designed to keep your eyes as long as possible: red notifications, endless videos, and small rewards that make you come back again and again. Engineers and psychologists work together, studying what pulls the human brain. The strange thing is that the device we bought to serve us now has us serving it without noticing. The answer is not to break our devices, but to wake up: to know our attention is a wanted product, and to decide ourselves to whom we sell it and when, instead of letting it be sold without our permission.',q:[
- {q:'What precious product do companies fight for?',o:['Phones','Human attention','Personal photos','Advertisements'],a:1},
- {q:'What is the strange thing the writer mentions?',o:['Phones are expensive','The device we bought to serve us now has us serving it','Apps are free','Engineers are smart'],a:1},
- {q:'What solution does the text offer?',o:['Break the devices','Wake up and control our attention ourselves','Ban the internet','Buy newer phones'],a:1}]},
-{t:'The Memory of Water',p:'Does water have a memory? The question sounds strange, but scientists know that a drop of water today may have been part of a river thousands of years ago, or a child\'s tear, or a cloud over a far ocean. The water cycle in nature recycles every drop through evaporation, clouds, and rain since the beginning of the Earth. The water you drink may have been drunk by a dinosaur! This way of seeing makes a cup of water the story of a whole planet: nothing is lost in nature; shapes change and the journey continues. And this may be physics\' most beautiful lesson: we are all part of a cycle older and wiser than us.',q:[
- {q:'What is the water cycle?',o:['A boat race','The recycling of water through evaporation, clouds, and rain','Washing clothes','Rivers only'],a:1},
- {q:'Why is a cup of water "the story of a whole planet"?',o:['Water tastes strange','Every drop has traveled a long journey through Earth\'s history','The cup is made of stone','Water is expensive'],a:1},
- {q:'What lesson does the writer draw?',o:['Drinking water is healthy','In nature nothing is lost; shapes change, and we are part of a bigger cycle','Dinosaurs disappeared','Physics is hard'],a:1}]},
-{t:'The Art of Apology',p:'The word "sorry" is easy to say and hard to mean. Many people say it to end a fight, not to fix a mistake, so the apology comes out empty, like a shell with no fruit. A real apology has three steps: admit the mistake without excuses, feel how it hurt the other person, and change your behavior so it does not happen again. That is why wise people say: the value of an apology is not in the word but in what comes after it. Whoever apologizes and then does the same thing again is practicing talking, not goodness. And strangely, an honest apology never makes a person smaller; it raises him in people\'s eyes, because admitting a mistake is a courage that cowards do not have.',q:[
- {q:'What does the writer compare an empty apology to?',o:['Cold water','A shell with no fruit','A broken bridge','A summer cloud'],a:1},
- {q:'What are the three steps of a real apology?',o:['The word, a gift, and forgetting','Admitting without excuses, feeling the hurt you caused, and changing behavior','Silence, distance, and time','Explaining, excusing, and promising'],a:1},
- {q:'Why does an honest apology raise a person in people\'s eyes?',o:['It earns money','Because admitting a mistake takes courage','People forget','It is rare to hear'],a:1}]}
+window.PQ_DATA_EN={};
+function readBank(levels){return levels.map(function(level){return level.trim().split('\n').map(function(line){var v=line.split('|');return {t:v[0],p:v[1],q:[{q:v[2],o:v.slice(3),a:0}]};});});}
+PQ_DATA_EN.read=readBank([
+`My bag|This is my bag. It is red.|What color is the bag?|Red|Blue|Green|Black
+Two pens|I have two pens. I have one book.|How many pens?|Two|One|Three|Four
+At home|Ben is at home. His cat is on his bed.|Where is the cat?|On the bed|On a chair|In the car|On a desk
+The cup|I see a cup. It is on the desk.|What is on the desk?|A cup|A ball|A hat|A shoe
+Lunch|May has rice and milk. She eats the rice.|What does May eat?|Rice|Bread|Eggs|Fish`,
+`The bus|Ali walks to the bus stop. He waits for the green bus.|Which bus does Ali want?|The green bus|The blue bus|The yellow bus|The red bus
+Saturday|On Saturday, Mia plays a game with her dad. They play in the yard.|Who plays with Mia?|Her dad|Her sister|Her teacher|Her friend
+Books|Leo puts his books on the high shelf. His pencils go in a box.|Where are the pencils?|In a box|On the high shelf|In his bag|On the floor
+A snack|Lina puts bread and cheese in her lunch box. She leaves the apple at home.|What does Lina leave at home?|An apple|Bread|Cheese|Her lunch box
+The small shop|The shop opens at nine. Jo gets there at eight. He sits and waits.|Why does Jo wait?|The shop is not open yet.|The shop is too busy.|He has lost his money.|He cannot find the shop.`,
+`After school|Tariq planned to play outside, but the ground was wet. He and his sister stayed inside and drew pictures.|Why did Tariq stay inside?|The ground was wet.|He could not find his shoes.|His sister went out.|It was time for school.
+Basketball notice|The basketball club now meets on Wednesday, not Tuesday. Meet in the gym at four.|When is the next meeting?|Wednesday at four|Tuesday at four|Wednesday at two|Thursday at four
+The new seat|Emma moved from the back of the room to the front. Now she can read the small words on the board.|Why did Emma move?|To see the board better|To sit near the door|To speak to a friend|To open a window
+The ticket|A child can enter the museum for free on Friday. On other days, a child ticket costs five coins.|When can children enter for free?|Friday|Every day|Saturday|Monday
+A quick message|Hi Sam, I left your blue coat on the chair by the door. Please take it home today. Thanks, Zain.|Where should Sam look?|By the door|Under the table|In Zain's bag|In the yard`,
+`A longer route|Sal takes the longer road home. It adds five minutes, but there is a crossing with lights on that road.|Why does Sal choose the longer road?|It has a crossing with lights.|It saves five minutes.|It has a bus stop.|It passes a shop.
+Silent practice|Ella wants to learn a tune without waking her brother. She plugs headphones into her keyboard.|What problem do the headphones solve?|Her brother can sleep while she plays.|She can see the keys in the dark.|She can play without using electricity.|Her brother can learn the same tune.
+The lost glove|Imran found one green glove by the gate. He left it on a bench where others could see it.|Why did he leave it on the bench?|So its owner might see it|So it would dry in his bag|So no one would find it|So he could take it home
+Changing plans|Yara invited her friends to the park on Saturday. The weather report said it would rain, so she invited them to her home instead.|What stayed the same in Yara's plan?|She still wanted to see her friends.|They would still go to the park.|They would still be outside.|She would meet them on Friday.
+Two recipes|Nora had eggs and flour, but no butter. The first recipe needed butter. The second recipe used oil instead, and she had some oil.|Why did Nora choose the second recipe?|She already had what it needed.|It was the only one with eggs.|It told her how to make butter.|It made a bigger cake.`,
+`A stronger tower|Milo built a tall tower from paper cups. It fell when he took his hand away. Next he used three cups at the bottom instead of one. The new tower stood by itself.|What made the second tower stand?|A wider base|More cups at the top|Milo holding it|A higher table
+The classroom plant|For a week, one group watered the class plant every day. Another group checked the soil first and watered only when it was dry. They used much less water.|What helped the second group save water?|Checking whether it was needed first|Using a bigger cup|Moving the plant to the sun|Watering twice a day
+The new player|When a new player missed the ball, Nina asked him to try a shorter pass. After several short passes, he tried a longer one and succeeded.|How did Nina help?|She made the task easier to start.|She asked him to stop playing.|She did every pass for him.|She gave him a different ball.
+Birds at the pond|The class counted birds from the path. When someone walked to the edge of the pond, the birds flew away. The group returned to the path to finish counting.|Why did they go back to the path?|They could watch without disturbing the birds.|The pond was hard to see from there.|They had finished counting.|They wanted to track fish instead.
+The last loaf|A bakery sets unsold bread aside at closing time. A local group picks it up and shares it with families the same evening.|What is one benefit of the plan?|Less bread goes to waste.|The bakery sells more ovens.|Families have to bake their own bread.|The shop closes earlier.`,
+`The school clock|The clock outside the gym is five minutes slow. Students said the bell seemed early, but the teacher checked it against two other clocks. The bell was on time.|Why did students think the bell was early?|They used a slow clock to check the time.|The bell went off twice.|The other clocks ran slow too.|The lunch break was shorter that day.
+A plan for breaks|Ibrahim tried doing a whole hour of homework without a break. He lost focus toward the end. The next day he split the same hour into two parts with a short break in between. He finished with fewer mistakes.|What changed between the two days?|He took a break between two periods of work.|His work became easier.|He stopped checking his work.|Someone else did his homework.
+A gift exchange|For their class celebration, everyone had to bring a gift. Some students were worried about the cost. The class agreed that each person could make a gift from materials they already had.|Why did the class change the rule?|To make it easier for everyone to take part|To make the gifts more expensive|To stop students sharing gifts|To shorten the celebration
+A picture without color|Hana saw a black-and-white photo with one bright red scarf. She noticed the scarf before she noticed the people or the buildings.|What drew Hana's attention first?|The contrast between the scarf and its surroundings|The number of people in the picture|The position of the largest building|The age of the photo
+A short cut|During road works, a bike path was shut. The map suggested another route through a tunnel, but a sign said bikes could not use it. Ana used an open street instead.|Why was the suggestion on the map not useful?|The tunnel did not allow bikes.|The map did not show the tunnel.|The street was shut too.|The tunnel was too far from home.`,
+`The shared tool shelf|The club kept a shelf of tools for everyone to use. Some tools often went missing. Instead of buying more, the group drew an outline of each tool on the shelf. Now people can see what has not been put back.|How do the outlines help?|They make missing tools easy to spot.|They show who took each tool.|They make the tools stronger.|They stop anyone from borrowing tools.
+Two weather reports|One report says there is a chance of rain in the city. The other says rain is likely near the coast in the afternoon. A hiker is heading to the coast after lunch.|Why is the second report more useful to the hiker?|It gives a place and time relevant to the trip.|It says it will never rain.|It covers a larger area.|It does not mention the coast.
+A longer lease|A community group began using an empty building for classes. They could only book it one month at a time. When they were allowed to use it for a full year, they added courses that lasted several months.|What did the longer agreement allow the group to do?|Plan courses beyond a single month|Move classes out of the building|Charge everyone the same amount|Reduce the number of courses
+The message at the door|A sign at the library read: 'Return books here outside opening hours.' It stood beside a small slot. A visitor knocked on the door, not sure how to return a book.|What would make the instruction clearer?|An arrow pointing from the sign to the slot|A longer list of library staff|A different color on the door|A picture of a clock without text
+The empty bus|A bus often ran nearly empty at noon. The transport office moved the noon trip to later, when after-school clubs ended. Most seats on that trip are now taken.|What did the office respond to?|A change in when riders needed the bus|A change in the price of fuel|A request to use a smaller bus|A need to close a school club`,
+`A fair comparison|Two teams tested different kite designs. One team flew its kite on a windy day and the other flew its kite in light wind. Both teams claimed their design was better.|What would make the comparison fairer?|Test both designs under similar wind conditions.|Let one team fly its kite twice as long.|Give both kites the same color.|Test each design in a different season.
+A crowded route|The school counts visitors at one entrance and decides hardly anyone uses the garden. But the garden also has a second entrance, which opens onto a busy street.|What is the weakness in the school's conclusion?|The count leaves out visitors from another entrance.|The count includes too many people from the garden.|The garden has no public entrance.|People counted on the busy street are gardeners.
+An uncertain translation|A school sign tells guests to sign in. In one translation it tells them to sign a document, without saying where. A visitor follows the translation but still misses reception.|What information did the translation fail to convey?|That guests must register at reception|That a school sign needs a signature|That the visitor should leave early|That the building has many documents
+Changing the material|A sports club replaced plastic cups with reusable cups. At first staff had to wash more dishes. Over the month, however, they bought fewer packages of cups and had less rubbish to collect.|What trade-off does the text describe?|More washing in exchange for fewer purchases and less rubbish|Higher prices in exchange for more plastic|Less washing in exchange for faster service|Fewer dishes in exchange for more cup waste
+The classroom debate|For a debate, Rania was asked to defend a position she disagreed with. Preparing for it did not change her mind, but it showed her why others might disagree with her.|What did Rania gain?|A better understanding of other views|A reason to avoid future debates|A new position on the issue|Proof that the other side was wrong`,
+`An uneven survey|A school asks students whether they want a quieter playground. It gives the survey only to students already using the quiet reading area. Most of them say yes.|Why might the survey give a misleading picture?|Students who prefer other activities were not asked.|Its questions were written in the classroom.|Students in the reading area all chose no.|The playground has more than one area.
+The cost of speed|A team cut the time spent checking orders by half. It packed more boxes at first, but it then spent several afternoons fixing mistakes and sending replacements.|What is the writer's point about measuring speed?|Include the time spent undoing mistakes.|Measure only the first round of packing.|Count boxes and ignore their contents.|Check only the orders that were correct.
+Two reports|A town report says its new buses carried more people than last year's buses. Another report says fewer people rode at rush hour. The new buses offer many more midday trips.|How could both reports be accurate?|Midday growth could outweigh a fall at rush hour.|Both reports must have counted identical trips.|Fewer people rode on every trip of the day.|The second report must be about cars rather than buses.
+Learning to repair|The club's guide for repairing a bicycle showed every step with a photograph, but it gave no advice for different models. When a student met an unfamiliar design, a teacher first helped him identify what each part did.|Why did the teacher begin with the parts' functions?|Understanding functions helps apply the process to an unfamiliar design.|The student had already completed the repair.|The guide gave no pictures of bicycles.|All bicycle models must have identical parts.
+A lending rule|A library used to fine late borrowers, but some stopped coming back. It removed fines and began sending reminders. More borrowers returned, while the rate of late books stayed the same.|Which result supports keeping the new rule?|More borrowers returned without an increase in late returns.|The library collected more fines.|The reminders made every book come back on time.|The library no longer had to track books.`
 ]);
 
 ;
-/* English reading — levels 8-9 */
-PQ_DATA_EN.read.push(
-/* Level 8 */
-[
-{t:'A Revolution of Artificial Stupidity?',p:'A philosopher once laughed that every new technology is accused of destroying people\'s minds. Socrates feared writing because it would weaken memory. Teachers saw the calculator as the end of mental math. Parents warned that television would swallow their children. Today the scene repeats with artificial intelligence. The common thread in all these fears is that they are not completely false; technology really does change how our minds work. But history teaches us that the right question is not "Should we use technology?" but "How do we use it without losing our deepest skills?" The calculator did not kill mathematics; it moved human effort from mechanical counting to deep thinking about it.',q:[
- {q:'What do all historical fears of new technology share?',o:['They were always right','They are not completely false; technology really changes how our minds work','They are pure exaggeration','They are quickly forgotten'],a:1},
- {q:'What is the right question, in the writer\'s view?',o:['Should we use or refuse technology?','How do we use technology without losing our deepest skills?','Who owns technology?','When does old technology end?'],a:1},
- {q:'What did the calculator do to mathematics?',o:['Ended it','Moved human effort from mechanical counting to deep thinking','Weakened it forever','Did not affect it'],a:1}]},
-{t:'A City That Breathes',p:'Cities around the world are now racing to plant tiny forests inside their neighborhoods, using a method from a Japanese scientist named Miyawaki. Dozens of local tree kinds are planted close together in a spot no bigger than a basketball court, and within a few years they turn into a thick, complete forest. These pocket forests do more than make the city beautiful: they cool the streets in summer, absorb noise, and welcome back the birds and butterflies that left the city decades ago. Most importantly, they rebuild the city person\'s broken relationship with nature. A child who watches a tree grow in front of his home learns an environmental lesson that a thousand lectures cannot teach.',q:[
- {q:'What is the Miyawaki method?',o:['Planting one big tree','Planting many local kinds close together in a small spot to make a thick forest','Building hanging gardens','Planting imported flowers'],a:1},
- {q:'Which of these is NOT a benefit of pocket forests mentioned in the text?',o:['Cooling the streets','Absorbing noise','Bringing birds back','More parking spaces'],a:3},
- {q:'What is the deepest value of these forests for the writer?',o:['Their price','Rebuilding people\'s relationship with nature through direct experience','Beating other cities','Bringing tourists'],a:1}]},
-{t:'Honesty in the Age of the Image',p:'In an old television interview, a prize-winning press photographer was asked about the secret of his famous picture. He said: "I waited three days to catch that moment, while anyone today can make it with editing software in three minutes." This change raises a deep moral question: when faking reality becomes easier than reporting it, how do we keep our trust in what we see? Media experts answer with three parts: technology that discovers fakes, media education that teaches people healthy doubt, and a professional conscience that refuses to cheat. A picture is like a word: its power is in its honesty, and from honesty comes the trust without which neither journalism nor society can stand.',q:[
- {q:'What comparison did the photographer make?',o:['Between old and new cameras','Between waiting three days for the shot and making it in three minutes with software','Between press and television','Between prizes and fame'],a:1},
- {q:'What moral question does the text raise?',o:['Is photography art?','How do we keep trusting what we see when faking is easier than reporting?','Who owns pictures?','Are programs expensive?'],a:1},
- {q:'What are the three suggested solutions?',o:['Banning cameras, banning software, taking devices','Technology that finds fakes, media education, and professional conscience','More pictures, more publishing, more speed','Prizes, fame, and money'],a:1}]},
-{t:'Coffee and History',p:'The journey of coffee to the world began in the old cafes of Sanaa five centuries ago. Sufis drank it to stay awake in their night worship. Then traders carried it to Cairo and Istanbul, and cafes spread where people argued about poetry, politics, and the stars. Coffee reached Europe and was first received with caution, then the cafes of London and Paris became clubs where ideas, newspapers, and even insurance companies were born. The amazing thing is that a simple drink changed the map of human gathering: before the cafe, people met only at home or in places of worship. After it, there was a third public space where a stranger could meet a stranger over a cup, and ideas were born from the friction of minds.',q:[
- {q:'Where did coffee\'s journey to the world begin?',o:['In Cairo','In the old cafes of Sanaa','In London','In Istanbul'],a:1},
- {q:'What is the "third public space"?',o:['The train station','A public meeting place that is neither home nor a place of worship: the cafe','The market','The school'],a:1},
- {q:'What is the main idea?',o:['Coffee is unhealthy','A simple drink changed how humans gather and created spaces for ideas and debate','Cafes are only for fun','Trade spreads by travel'],a:1}]}
-],
-/* Level 9 */
-[
-{t:'The Philosophy of the Bridge',p:'In engineering, a bridge is an answer to a question: how do we connect two banks without filling the valley? A skilled engineer does not just choose the longest columns or the strongest stones; he studies the wind, the water, and the soil, then builds something that seems to hang in the air while it is in truth ruled by exact equations. But bridges in our culture are bigger than stone and steel. We speak of bridges of trust, bridges of dialogue, and bridges between generations. The similarity may be deeper than metaphor. Building trust is exactly like building a bridge: it needs a firm base of honesty, columns of repeated good actions, and constant maintenance of care, or it cracks at the first storm. And just as crossing a bridge for the first time is an adventure, trusting a person for the first time is an adventure too. But whoever never risks building bridges stays alone on his own bank.',q:[
- {q:'What similarity does the writer draw between a real bridge and a bridge of trust?',o:['Both are made of steel','Both need a firm base, repeated columns, and constant maintenance','Both are cheap','Both are built quickly'],a:1},
- {q:'What does "whoever never risks building bridges stays alone on his own bank" mean?',o:['Travel is necessary','Whoever never risks trust and connection stays isolated from people','Bridges are dangerous','Loneliness is rest'],a:1},
- {q:'What is the tone and style of the text?',o:['A dry news report','Reflective, mixing engineering with metaphor to draw human wisdom','A detective story','An advertisement'],a:1}]},
-{t:'Does AI Think?',p:'When an AI program writes a moving poem, people split into two groups. One sees it as proof of a new, rising consciousness; the other sees it as a clever copy of language patterns without real understanding. The issue is not only technical but philosophical, old and new at once: what is understanding, after all? If understanding means producing behavior that a watcher cannot tell from a real understander\'s behavior, then perhaps the program "understands." But if understanding is an inner experience and a feeling of meaning, then we still have no way to prove it exists or not in a machine. The wise scientific position is to admit the limits of our knowledge: we can measure exactly what the machine does, but what happens "inside it," as an experience, is an open question. And this admission is not a defeat for science; it is its highest honesty.',q:[
- {q:'How do the two groups explain the program\'s poem?',o:['One sees rising consciousness; the other sees clever copying without understanding','Both see consciousness','Both see copying','One sees magic, one sees science'],a:0},
- {q:'What is the wise scientific position the writer calls for?',o:['Denying the machine\'s abilities','Admitting the limits of our knowledge: we can measure behavior, but inner experience remains an open question','Being sure the machine is conscious','Stopping research on the topic'],a:1},
- {q:'Why is admitting the limits of knowledge "the highest honesty" of science?',o:['Because science knows everything','Because admitting what we do not know is more honest than false certainty','Because philosophy is better than science','Because open questions are boring'],a:1}]},
-{t:'Translation: Betrayal or Birth?',p:'The Italians have a famous saying: "The translator is a traitor." They mean that every translation loses something of the original\'s spirit: a rhythm that cannot travel, a play on words that does not work in the other language, or a cultural hint that a foreign reader cannot catch. But the picture is not all dark. A translation that "betrays" the letter may "give birth" to the meaning again in another culture. Without translation, the science of the Greeks would have stayed locked in its language, the philosophy of Ibn Rushd would never have reached Europe to light its renaissance, and no Japanese child would read Arabic stories before sleep. A skilled translator is not a copier but a cultural bridge-builder who recreates the text: he gives up a rhythm here to keep a meaning there, and adds an explanation there to save a bridge that would otherwise fall. Betrayal and birth are two faces of one process: something is lost and something is born, and the balance is in the translator\'s hands.',q:[
- {q:'What does "the translator is a traitor" mean?',o:['Translators are dishonest at work','Every translation loses something of the original\'s spirit','Translation is stealing','Italians do not translate'],a:1},
- {q:'What proof does the writer give of translation\'s value?',o:['It is cheap','It carried Greek science, Ibn Rushd\'s philosophy, and stories between civilizations','It is fast','It is easy'],a:1},
- {q:'How does the writer describe the skilled translator?',o:['An exact copier of the letter','A cultural bridge-builder who recreates the text and balances what is lost and what is born','A fast reader','A poet cut off from the original'],a:1}]},
-{t:'The Geography of Happiness',p:'The countries of northern Europe top world happiness reports year after year, despite their long cold and dark winters, while richer and warmer countries fall behind. Researchers explain the surprise with three factors that money alone cannot buy: high trust between people and between them and their institutions, a social safety net that makes losing a job or getting sick less than a disaster, and a fair sharing of wealth that shrinks the gaps that create worry and envy. The deep lesson is that national happiness is an institutional building before it is an individual mood. A person in a safe, fair, trusting environment has ground where personal happiness can grow, while a person in a broken environment is asked to swim alone against the current. Happiness is not built by slogans, but by trust that is planted, justice that is built, and institutions that are protected.',q:[
- {q:'What surprise opens the text?',o:['The north is more beautiful than the south','Cold, dark countries top happiness reports while richer, warmer ones fall behind','Happiness is measured by money','Reports are not accurate'],a:1},
- {q:'What are the three explaining factors?',o:['Weather, size, and population','Trust, social safety net, and fairly shared wealth','Oil, gold, and tourism','Sports, art, and food'],a:1},
- {q:'What is the main conclusion?',o:['Happiness is only a personal decision','National happiness is built by institutions of trust and justice before it is a personal mood','Slogans make happiness','Cold brings happiness'],a:1}]}
-]);
+// Covered in data_en_read1.js.
 
 ;
-/* بنك الإنجليزية — الاستماع: ٩ مستويات × ٥ */
-PQ_DATA_EN.listen=[
-/* 1 */
-[
-{say:'The sky is blue and the sun is shining.',q:'What color is the sky?',o:['Green','Blue','Red','Black'],a:1},
-{say:'Khaled goes to school early in the morning.',q:'When does Khaled go to school?',o:['In the evening','At night','Early in the morning','After lunch'],a:2},
-{say:'A fish lives in the water and moves with its fins.',q:'How does a fish move?',o:['With wings','With legs','With fins','With a long tail'],a:2},
-{say:'My mother bought apples, bananas, and bread from the market.',q:'What did mother buy with the apples and bread?',o:['Oranges','Bananas','Grapes','Cucumbers'],a:1},
-{say:'The lion is a strong animal. People call it the king of animals.',q:'What do people call the lion?',o:['The friend of the forest','The fast one','The king of animals','The guard'],a:2}
-],
-/* 2 */
-[
-{say:'In the morning, Sami drank a glass of milk, put on his new shoes, and ran quickly to the bus.',q:'What did Sami drink in the morning?',o:['Juice','Water','Milk','Tea'],a:2},
-{say:'The farmer planted wheat in autumn and watered it well, so he harvested it in summer.',q:'When did the farmer plant the wheat?',o:['In summer','In autumn','In spring','In winter'],a:1},
-{say:'My father\'s car is red, my bicycle is green, and our house is white.',q:'What color is the bicycle?',o:['Red','White','Green','Blue'],a:2},
-{say:'Salma read three stories this week: one about space, one about the sea, and one about the forest.',q:'How many stories did Salma read?',o:['Two','Three','Four','Five'],a:1},
-{say:'The train is faster than the car, and the plane is faster than the train.',q:'What is the fastest?',o:['The car','The train','The plane','The bicycle'],a:2}
-],
-/* 3 */
-[
-{say:'When the rain came down heavily, the children opened the classroom windows to watch the drops washing the glass, and they loved the smell of the wet earth.',q:'What did the children do when it rained?',o:['They went out to the yard','They opened the classroom windows','They closed the doors','They went home'],a:1},
-{say:'Grandma\'s fruit salad has bananas, oranges, and pomegranate, and she serves it cold after lunch.',q:'When does grandma serve the salad?',o:['Before lunch','After lunch','At breakfast','Before sleep'],a:1},
-{say:'The teacher said: anyone who wants to join the school play should write their name on the board before Thursday.',q:'What must students do to join the play?',o:['Pay money','Write their name on the board before Thursday','Bring costumes','Talk to the principal'],a:1},
-{say:'From the plane window, the pilot saw white clouds below him, like cotton spread on a blue carpet.',q:'What did the pilot compare the clouds to?',o:['White mountains','Cotton','High waves','Melting snow'],a:1},
-{say:'Karim\'s family traveled to the sea on Saturday. They spent the day swimming and building sand castles, then came back in the evening happy and tired.',q:'How did the family come back?',o:['Sad and tired','Happy and rested','Happy and tired','Angry'],a:2}
-],
-/* 4 */
-[
-{say:'Doctors advise drinking eight glasses of water every day, because water helps the body clean itself and keeps the brain active and focused.',q:'Why do doctors advise drinking water?',o:['It is cheap','It cleans the body and keeps the brain active','It is tasty','It replaces food'],a:1},
-{say:'The student council decided to hold a book fair in the school yard, and the money from it will buy computers for the classroom libraries.',q:'What is the goal of the book fair?',o:['Entertaining students','Buying computers for classroom libraries','Building a new yard','Honoring teachers'],a:1},
-{say:'Noura noticed that the plant near the window grew faster than the plant in the dark corner, so she concluded that light is important for plants.',q:'What did Noura conclude?',o:['Water is not important','Light is important for plants','Corners are better for plants','Windows are harmful'],a:1},
-{say:'Before the car was invented, people traveled on horses and camels, and a trip from city to city took days instead of hours.',q:'What changed after the car was invented?',o:['Trips became longer','Trips between cities took hours instead of days','People stopped traveling','Horses disappeared'],a:1},
-{say:'The crow is one of the cleverest birds; it uses small sticks as tools to pull insects out of tree trunks.',q:'What shows the crow\'s cleverness?',o:['It flies high','It uses tools to get insects','It is black','It lives long'],a:1}
-],
-/* 5 */
-[
-{say:'The environment ministry announced that planting a million trees this year will help cool the cities, improve air quality, and give new homes to traveling birds.',q:'Which of these was NOT mentioned as a benefit?',o:['Cooling cities','Better air','Homes for birds','More rain'],a:3},
-{say:'Thomas Edison did not succeed from the first try with the electric lamp. He tested hundreds of materials before finding the right one, and he said: I did not fail; I found a thousand ways that do not work.',q:'What is the lesson from Edison\'s story?',o:['Success is always fast','Failure is part of the road to success','Inventions are easy','Testing is not important'],a:1},
-{say:'Reading before sleep is a healthy habit. It calms the nerves and keeps the eyes away from phone screens, whose blue light delays sleep.',q:'Why is a book better than a phone before sleep?',o:['Books are lighter','The screen\'s blue light delays sleep','Phones are heavy','Books are shorter'],a:1},
-{say:'Scientists discovered that bees communicate in an amazing way. A bee that finds a far field of flowers dances a special dance that tells its friends the direction and distance of the place.',q:'How does a bee tell its friends about flowers?',o:['With loud sounds','With a special dance showing direction and distance','By drawing a map','By bringing the juice to them'],a:1},
-{say:'In old cities, markets were the heart of social life. People exchanged goods, news, and conversation there, not just shopping as we do today in silent stores.',q:'What difference does the text suggest?',o:['Old markets were cheaper','Old markets were places for social life, not only shopping','Modern stores are bigger','There is no difference'],a:1}
-],
-/* 6 */
-[
-{say:'Studies show that multitasking is an illusion. The human brain does not do two hard tasks at the same moment; it switches between them quickly, and every switch costs time, energy, and accuracy.',q:'What is the scientific conclusion?',o:['Multitasking saves time','The brain switches between tasks, and each switch costs time and accuracy','Humans can do two things together easily','Switching strengthens the brain'],a:1},
-{say:'Airplane engineers use the Bernoulli principle. Air moves faster over the curved top of the wing than under it, so the pressure above the wing drops, and a lifting force carries the plane into the sky.',q:'How is the lifting force created?',o:['By engine power only','By the pressure difference above and below the wing','By the plane\'s light weight','By the tail\'s shape'],a:1},
-{say:'One public library started a strange project: a library with no paper books, only shelves of tablets, to bring the screen generation back to the library through meaningful digital reading.',q:'What is the idea of the project?',o:['Banning paper books forever','Attracting the screen generation to the library through digital reading','Selling tablets','Closing the old library'],a:1},
-{say:'Many teenagers sleep too little, not because they do not want to sleep, but because the body clock at this age naturally shifts later, so they are active at night and suffer in early morning school.',q:'Why do teenagers sleep little, according to the text?',o:['Too much homework','The body clock naturally shifts later at this age','Laziness','Little food'],a:1},
-{say:'The city suggested turning the school roof into a green garden to cool the classrooms, teach students farming in practice, and offer a quiet reading place in the open air.',q:'How many benefits were mentioned for the roof garden?',o:['One','Two','Three','Four'],a:2}
-],
-/* 7 */
-[
-{say:'People long thought the desert was a dead land, but researchers discovered an active living system under its sand. The roots of desert plants connect with tiny fungi that help them drink the rare water, a delicate partnership that lets life continue where we thought it impossible.',q:'What discovery changes our view of the desert?',o:['It has no life','An active living system under its sand, based on partnership between roots and fungi','It has lots of water','Its plants need no water'],a:1},
-{say:'Psychologists separate short happiness, like the joy of a new gift that quickly fades, from deep satisfaction built by meaning, belonging, and giving, which stays much longer in a person\'s life.',q:'What difference does the text describe?',o:['Between short happiness that fades and deep satisfaction that lasts','Between money and poverty','Between gifts and toys','Between sleep and waking'],a:0},
-{say:'When building skyscrapers, engineers do not start from the ground. They first dig deep foundations that may reach tens of meters down, because a building\'s height and strength depend not on what we see above the ground, but on what we do not see under it.',q:'What wisdom does the text symbolize?',o:['Digging is hard work','Visible strength depends on hidden foundations','Skyscrapers are dangerous','The ground is soft'],a:1},
-{say:'A Dutch city dealt with floods in an unusual way. Instead of only fighting water with walls, it designed public squares and playgrounds that turn into ponds holding flood water when needed, so water became a managed guest, not a fought enemy.',q:'What is the city\'s new idea?',o:['Building higher walls only','Squares and playgrounds that hold flood water when needed','Stopping the rain','Moving the city'],a:1},
-{say:'Sociologists say news spreads in groups like an infection: it needs a first carrier, a network of relationships, and people ready to believe. That is why rumors spread faster than facts: they are designed to surprise, not to be correct.',q:'Why do rumors spread faster than facts?',o:['They are longer','They are designed to surprise rather than be correct','People are foolish','Facts are always boring'],a:1}
-],
-/* 8 */
-[
-{say:'Economists define opportunity cost as the value of the best choice you gave up when you chose something. An hour spent watching a series is not free; its price is an hour of reading, sport, or sleep. Wise decisions are built on seeing this hidden price.',q:'What is opportunity cost?',o:['The money paid when buying','The value of the best choice you gave up','The price in the market','Only lost time'],a:1},
-{say:'Historians notice that scientific revolutions do not happen when new information appears, but when the question scientists dare to ask changes. Before Galileo, the question was: why do things move? He changed it to: how do they move? With that turn, modern physics was born.',q:'What starts scientific revolutions, according to the text?',o:['New information only','A change in the question scientists dare to ask','Expensive tools','Pure luck'],a:1},
-{say:'Brain scientists describe deep reading as a complex exercise that makes the brain build connections between language, imagination, sympathy, and analysis, while fast reading of short clips keeps the brain in shallow scanning mode. The difference is like the difference between swimming and splashing water on your face.',q:'What is the comparison in the text?',o:['Like running and walking','Like swimming and splashing water on your face','Like eating and drinking','Like sleep and dreams'],a:1},
-{say:'When a successful manager was asked about the secret of his decisions, he said: I ask my team to argue with me strongly before the decision, and to stand with me strongly after it. A meeting where everyone always agrees is hiding something, and disciplined disagreement is the fuel of sound decisions.',q:'What is the manager\'s philosophy?',o:['Always agreeing is healthy','Free debate before the decision, then full commitment after it','Individual decisions are faster','Avoid disagreement completely'],a:1},
-{say:'Researchers discovered that forest trees exchange sugars and chemical warnings through an underground fungal network called the wood wide web. A mother tree feeds her small seedlings, and a tree attacked by insects warns its neighbors to produce defense materials before the danger arrives.',q:'What does the underground fungal network do?',o:['Absorbs water only','Exchanges food and chemical warnings between trees','Holds the soil only','Kills weak trees'],a:1}
-],
-/* 9 */
-[
-{say:'The philosopher Hans Jonas argued that modern technology changed the nature of ethics itself. The acts of ancient humans had limited effects in time and place, but our decisions today reach generations not yet born and places we will never see. So we need a new ethics of long responsibility: act as if your grandchildren\'s lives depend on your decision today.',q:'Why do we need new ethics, according to Jonas?',o:['Tastes changed','Our actions now reach far generations and places','Old ethics are boring','Technology is fast'],a:1},
-{say:'Sociologist Robert Putnam noticed that communities weaken when social capital shrinks, meaning the networks of trust, participation, and volunteering that connect people. A city where neighbors know each other and join clubs and societies does better than a broken city even in health, education, and safety.',q:'What is social capital?',o:['Charity money','Networks of trust, participation, and volunteering between people','Social banks','Employee salaries'],a:1},
-{say:'Linguistics faces a puzzling fact: children everywhere learn their mother tongue in the same first years with no formal teaching, while adults struggle for years to master a second language. This led linguists to the idea of a biological window for language learning that slowly closes as we grow.',q:'What fact led to the biological window idea?',o:['Eastern languages are hard','Children learn their language quickly without teaching while adults struggle despite study','Adults are lazy','Schools teach badly'],a:1},
-{say:'Historian Yuval Harari warns that humanity now has the technical power of gods without the wisdom of gods. We can edit genes, destroy the planet, and build artificial minds, yet we have not agreed on the simplest moral question: what do we actually want for ourselves and our grandchildren?',q:'What is Harari\'s main warning?',o:['Technology is slow','Our technical power has outgrown our wisdom and agreement on goals','Gods exist','Genes cannot be edited'],a:1},
-{say:'Psychologist Stanley Milgram studied obedience to authority in a famous experiment. He found that most participants continued to follow orders they believed were hurting another person, simply because a person in an official coat asked them to. He concluded that blind obedience is not an evil exception but a dangerous human tendency that needs constant awareness to resist.',q:'What is the most serious conclusion of Milgram\'s experiment?',o:['People are good by nature','Blind obedience to authority is a dangerous human tendency resisted by awareness','Official coats are beautiful','Experiments are forbidden'],a:1}
-]
-];
+// Covered in data_en_read1.js.
 
 ;
-/* بنك الإنجليزية — القراءة الجهرية (٩×٦) والإملاء (٩×٨) */
+function listeningBank(levels){return levels.map(function(level){return level.trim().split('\n').map(function(line){var v=line.split('|');return {say:v[0],q:v[1],o:v.slice(2),a:0};});});}
+PQ_DATA_EN.listen=listeningBank([
+`I see a blue hat.|What do I see?|A hat|A bag|A pen|A cup
+My name is Tom.|What is my name?|Tom|Sam|Tim|Ben
+Put the book here.|What should you put here?|The book|The hat|The ball|The cup
+I have one sock.|How many socks?|One|Two|Three|Four
+This is a big box.|What is big?|A box|A cat|A bed|A bus`,
+`Please close the door.|What should you close?|The door|The window|The box|The book
+The green bag is mine.|Which bag is mine?|The green one|The red one|The blue one|The black one
+Meet me by the gate.|Where should you meet me?|By the gate|In the hall|By the shop|In the gym
+I wash my hands before lunch.|When do I wash my hands?|Before lunch|After lunch|At bedtime|During lunch
+Kim has a pencil in her hand.|What is Kim holding?|A pencil|A ruler|A cup|A phone`,
+`Take a small plate first. Then pick up a spoon.|What should you do first?|Take a plate.|Pick up a spoon.|Wash a cup.|Get a big bowl.
+We need one bag for sports clothes and another for shoes.|What goes in the second bag?|Shoes|Sports clothes|Food|Books
+Jake called at nine, but I did not hear the phone because I was in the shower.|Why did I miss Jake's call?|I was taking a shower.|I was at school.|My phone was broken.|Jake called the wrong number.
+The museum shop is open, but the dinosaur room will not open until noon.|Which place is closed for now?|The dinosaur room|The shop|The café|The entrance
+Cara tried two hats. The white hat was too small, so she bought the black one.|Which hat did Cara buy?|The black one|The white one|Both hats|Neither hat`,
+`Maya cannot join the call at three because she has music practice. She can talk half an hour later.|When can Maya talk?|At three thirty|At three|At two thirty|At four
+If you need a new notebook, ask at the front desk. Do not take one from the teacher's table.|Where should you ask for a notebook?|At the front desk|At the teacher's table|At the library door|At the playground
+We stopped at the shop for water, but its fridge was broken. We got cold water at the sports center instead.|Where did we get cold water?|At the sports center|At the first shop|At the bus stop|At home
+Jamal has a small camera. He uses it to record the stages of his model so he can remember how to build it again.|Why does Jamal record the stages?|To remember how he built the model|To sell the camera|To photograph his classmates|To give the model away
+I will take the potatoes out in ten minutes. By then, please set the table, but do not pour the drinks yet.|What should you do now?|Set the table.|Pour the drinks.|Take out the potatoes.|Put the plates away.`,
+`Two runners reached the end together. The timekeeper checked a video and found that one runner crossed the line a little earlier.|What helped decide who crossed first?|A video|A vote|A second race|The runners' shoes
+I brought a long cable for the projector. We only used the short one because the socket was right beside the table.|Why was the long cable not needed?|The socket was nearby.|The projector did not work.|The cable was damaged.|The table was too small.
+The farmer puts fallen branches beside the fence. Small animals can hide there when birds are hunting.|How do the branches help small animals?|They provide a place to hide.|They make the fence taller.|They feed the birds.|They warm the fields.
+When Yasmin reads a bus timetable, she checks the day first. The buses run less often on weekends.|Why does Yasmin check the day first?|The schedule differs on weekends.|The bus changes color each day.|The driver asks for the date.|All buses leave at the same time.
+Take a number at the door. When your number appears on the screen, come to desk two. If you miss it, ask the person by the door for help.|What should you do if you miss your number?|Ask the person by the door.|Go directly to desk two.|Take two more numbers.|Stand beside the screen.`,
+`We ordered trays for twenty visitors. Five people canceled, so we saved one unopened tray for the group arriving the next day.|Why was one tray left unopened?|It could be used for the next group.|The visitors did not like the food.|The tray had broken.|The food had to be thrown away.
+Tony practiced a short talk in an empty hall. When he tried it again with people in the hall, he needed to speak louder to be heard at the back.|What did Tony change the second time?|How loudly he spoke|The topic of his talk|The length of the hall|Where the chairs stood
+My aunt moved the tomatoes out of direct afternoon sun. They still get light in the morning, but their leaves no longer dry out so quickly.|What problem did she try to solve?|Leaves drying out too quickly|Tomatoes getting no light|A shortage of pots|Fruit falling before it formed
+The sports center gives a discount if you pay for the entire term. Hana pays for one visit at a time because she is not sure she can attend every week.|What matters most to Hana?|Being able to pay only when she visits|Getting the lowest term price|Booking the same court every week|Paying before her first visit
+The recording begins with music and then a short interview. The producer removed the music from the classroom copy to leave more time for discussion.|Why was the music removed from one copy?|To allow more time for discussion|To fix a problem with the interview|To change the interview's subject|To make the music easier to hear`,
+`A class collected water from a stream before and after heavy rain. The second sample was cloudier, but the class did not test what was in it.|Which conclusion is supported?|The second sample looked cloudier.|The second sample contained more salt.|The first sample was safe to drink.|Rain always makes streams unsafe.
+During practice, ideas from every team member were written without names. The group chose an idea before learning who suggested it.|Why were the names left out?|To judge ideas without favoring a person|To stop anyone from making a suggestion|To find out who could write the fastest|To make the activity shorter
+A bus driver kept hearing that the route should be shorter. After asking passengers where they got off, the driver found that most complaints came from one very slow stop rather than the length of the route.|What did the driver learn?|One stop caused much of the frustration.|Most passengers wanted a longer route.|Passengers never used the slow stop.|Shorter routes were always faster.
+I tried two versions of the poster. People read the first one carefully but could not remember the date. More people remembered the date when I moved it beside the title.|What made the date easier to remember?|Changing where it appeared|Removing it from the poster|Asking people to read for longer|Using a longer title
+The learning app shows scores immediately. One teacher turns that display off during practice because the students otherwise compare scores instead of discussing their mistakes.|What does the teacher want students to do?|Talk about what they got wrong|Finish before other students|Check everyone else's score|Avoid looking at their own answers`,
+`The town wanted a clock in the park. Instead of choosing a design from pictures, it put two full-size models in the park for a week. Visitors said one model was hard to read in the afternoon sun.|What did the model trial reveal?|One clock was hard to read at a certain time.|Both clocks needed new batteries.|The park was too quiet.|Visitors preferred no clock at all.
+A class compared the speed of two runners by timing them once on different days. On one day the ground was wet. Their teacher asked them to repeat the race on the same track on the same day.|Why did the teacher ask for another race?|To compare under similar conditions|To let the slower runner take a shorter route|To measure how fast rain falls|To remove the need for timing
+The newest member of a club knew less about the equipment but noticed that none of the boxes had labels. The more experienced members had never thought to add them.|What does the example show?|A beginner can notice a problem that others overlook.|Experience makes it impossible to use equipment.|Unlabeled boxes are always easier to use.|New club members need fewer instructions.
+One podcast host explained a survey by stating the total number of answers and the number from each age group. Another host read only the main percentage.|What extra question can the first explanation help answer?|Who was represented in the survey?|How many listeners liked the podcast?|Which host spoke longer?|Was the survey recorded outdoors?
+The hall was filled with tables for most events. For a music performance, the organizers removed the tables so more people could sit closer to the stage.|Why were the tables removed?|To improve the seating arrangement for that event|To make space for the next meal|To make the stage smaller|To use fewer chairs`,
+`The town compared electricity bills before and after installing lights that switch off automatically. The new bills were lower, but the building was also closed for much of that period.|Why is the saving hard to attribute to the lights alone?|The building was used less during the same period.|The prices of the lights are not mentioned.|Nobody installed the lights.|The bills went up instead of down.
+Two neighbors disagreed over whether the new cycle lane made the street safer. One counted crashes, while the other asked people how safe they felt. Their findings did not match.|Why is that possible?|They measured different aspects of safety.|They counted the same thing in the same way.|A survey always gives the same result as a crash count.|Neither neighbor considered the street.
+An interviewee said that the repair was successful if the machine kept working for a month. The radio introduction announced that the repair was already a success the day it was finished.|What did the introduction leave out?|The condition that it must keep working for a month|The fact that the machine was repaired|The day the repair took place|The name of the radio station
+A farm saved money by changing when it ran its water pumps. The amount of water stayed the same, but electricity was cheaper at the new time.|Which claim does this example support?|Timing can lower costs without reducing water use.|The farm used less water because the pumps were newer.|Electricity costs the same at every time.|The farm stopped using its pumps.
+A teacher kept two records of class reading: how many books students finished, and whether they could explain what they read. A student read fewer books than last month but explained them more clearly.|What would the first record alone miss?|The improvement in explaining the reading|The decrease in books finished|The title of the first book|Whether the student had read more books`]);
+
+;
 PQ_DATA_EN.aloud=[
-['The sun is hot.','I like my cat.','The dog can run.','We play at school.','She has a red bag.','The bird can fly.'],
-['I go to school by bus.','My brother reads a book.','The baby drinks milk.','We play football after class.','The flowers are beautiful.','Father drives a blue car.'],
-['In the morning, the birds sing beautifully.','The yellow leaves fall in autumn.','I helped my little sister clean her room.','The public park is a nice place for families.','Students wash their hands before eating.','Our family visited the national museum on Friday.'],
-['Trees grow fast when they have water and sun.','An athlete keeps healthy with daily exercise.','The city streets wear flags on the national day.','Many people travel to the sea in the summer holiday.','Bees work together to build the hive and collect nectar.','The rocket flew into space carrying new satellites.'],
-['Reading is food for the mind and light for the heart.','A hard-working student organizes time between study and rest.','Plants need sunlight to make their food through photosynthesis.','Nurses work hard to care for patients and ease their pain.','Our school encourages students to join science competitions.','The desert is made of sand dunes that stretch far and wide.'],
-['Scientists discovered that deep sleep helps the brain store information.','Modern technology makes life easier and brings people closer together.','Building a strong character needs patience and a sense of responsibility.','Rainforests hold an amazing variety of living creatures.','Engineers design green buildings that use less energy and water.','Migrating birds carry plant seeds between continents.'],
-['Recent studies show that daily walking improves mood, memory, and focus.','Big cities face complex challenges like traffic, pollution, and few green spaces.','Critical thinking is a key skill that helps people separate truth from falsehood.','The oceans hold millions of creatures that scientists have not yet discovered.','With steady practice, a person can build new habits and drop harmful old ones.','Scientific writing requires accurate documentation and honest use of trusted sources.'],
-['Artificial intelligence is growing quickly in education, medicine, and industry.','Historians disagree about the reasons civilizations rise and fall.','Global crises force countries to rethink their economic and social policies.','Protecting the environmental balance requires international cooperation beyond narrow interests.','Powerful speeches are marked by honest feeling, clear vision, and strong arguments.','Mastering a language needs wide reading of its literature and patience with its grammar.'],
-['The greatness of civilizations lies in shaping shared human values across time and place.','The rapid growth of artificial intelligence raises deep philosophical questions about consciousness and creativity.','Wise leadership balances the urgent needs of the present with the rights of the far future.','Moving to renewable energy requires firm political will, huge investments, and full public awareness.','The danger of rumors lies in their power to slip into minds by exploiting emotions and hidden fears.','The eternal question about the meaning of existence keeps pushing the human mind to review its certainties.']
+['I can run.','It is hot.','This is a pen.','I see a cat.','My bag is red.','We can play.'],
+['The cup is on the desk.','I put on my hat.','We have lunch at noon.','The gray cat is asleep.','My sister likes this game.','I walk home with Dad.'],
+['Close the door when you leave.','The shop opens at nine.','We waited for the bus in the rain.','I left my shoes beside the chair.','My school bag has two small pockets.','Dad will pick me up after swimming.'],
+['The boy found a key near the gate.','I can help you carry those boxes.','We took a different road on the way home.','There were no empty seats on the bus.','You can leave your coat by the window.','We waited until the sun went down.'],
+['I wrote down the time so I would not forget it.','The class made a model using cardboard and glue.','She put a label on each jar before filling it.','My friend found a quiet place to finish his book.','The last bus leaves before the shop closes.','Our group picked up litter after the weekend match.'],
+['We saved the old bottles to use in the next experiment.','When the hall filled up, we moved practice outside.','Her cousin lent her a bike for the weekend.','I kept the receipt in case the shoes did not fit.','Two teams volunteered to check the answers after lunch.','The audience stayed quiet until the music ended.'],
+['Our teacher asked us to describe the problem before suggesting a solution.','The speaker repeated the directions so everyone could follow them.','The visitors waited patiently while the guide unlocked the gate.','I learned to make smaller changes and test each one.','The shortest route was closed, so we followed the signs uphill.','The market closes earlier on Fridays than it does on weekdays.'],
+['Although the room was crowded, the team found enough space for the model.','The school collected suggestions from students before changing the timetable.','Try comparing the results before you decide which material works best.','The mechanic replaced the worn part rather than buying a new machine.','The notice explained why the bus would stop in a different place.','When the instructions were unclear, we drew a diagram to explain our plan.'],
+['A reliable comparison requires both groups to work under the same conditions.','The volunteers changed their plan after listening to the residents who used the park.','A clear explanation can help a reader distinguish an observation from an opinion.','The survey revealed that people valued convenient opening hours more than a larger building.','Before publishing the figures, the team checked whether any records had been counted twice.','The improvement was encouraging, although we still needed a larger sample to be sure.']
 ];
 PQ_DATA_EN.dict=[
-['cat','dog','sun','book','tree','milk','fish','hand'],
-['water','school','house','green','happy','table','bread','tiger'],
-['beautiful','because','friend','people','morning','window','garden','yellow'],
-['knowledge','though','through','answer','island','science','enough','receive'],
-['I go to school every day.','The cat is under the table.','She reads a story before bed.','We play football on Friday.','The baby is sleeping now.','My father works in a hospital.','They visit their grandma on weekends.','The rain is good for the plants.'],
-['Knowledge is the best treasure.','The library is a quiet place to read.','I finished my homework before dinner.','The athletes drink a lot of water.','Honesty is the best policy.','Our family grows vegetables in the garden.','Practice makes perfect.','A friend in need is a friend indeed.'],
-['The students competed in the school science fair.','We enjoyed watching the sunrise over the mountain.','Success requires organization and hard work.','He set his alarm clock for six in the morning.','We tasted traditional dishes at the festival.','The museum displays ancient tools and coins.','She wrote a thoughtful letter to her teacher.','The engineer checked the bridge carefully.'],
-['Wise leadership needs vision and patience.','The new theory suggests the universe is expanding.','Scientific honesty requires documenting sources accurately.','The nature reserve protects rare animals and plants.','Strategic planning needs a careful reading of reality.','Volunteers helped the families after the storm.','The committee announced the results on Monday.','Curiosity drives scientists to ask difficult questions.'],
-['Tolerance is a pillar of human coexistence.','The researchers drew conclusions from reliable data.','Contemporary challenges require cooperation across disciplines.','The government launched an ambitious recycling initiative.','Journalists must verify information before publishing it.','The expedition discovered unusual creatures in the deep sea.','Sustainable development balances growth with environmental protection.','The philosopher questioned assumptions that everyone accepted.']
+['cat','dog','sun','bed','hat','pen','cup','box'],
+['milk','fish','hand','desk','lamp','park','nest','belt'],
+['chair','bread','green','train','night','school','pencil','window'],
+['weekend','teacher','behind','morning','classroom','picture','number','garden'],
+['The bus is late.','I found my key.','We can sit here.','The room is cold.','Please close the door.','My bike is blue.','She has two books.','The cup is empty.'],
+['I left my lunch at home.','We play outside after class.','My sister drew a big map.','The shop opens at nine.','Can you help me carry this?','She put her shoes by the door.','They meet at the park on Friday.','I will bring my notebook tomorrow.'],
+['We stayed inside because of the rain.','The match started earlier than we expected.','Please write your name on the first page.','The camera was still in my school bag.','My neighbor helped us fix the broken gate.','The music stopped when I opened the window.','I counted the chairs before the guests arrived.','Take the second exit after the bridge.'],
+['The librarian reminded us to return the books.','The school collected empty bottles for recycling.','She wrote down the instructions while listening.','The visitors asked to see the oldest building.','They agreed to compare their results on Monday.','The class measured the temperature twice.','The audience waited quietly for the performance.','We borrowed a ladder to reach the top shelf.'],
+['The committee postponed the meeting until Thursday.','The students recorded their observations in a table.','Different materials respond to heat in different ways.','The team repeated the experiment to check the results.','The caretaker repaired the handle instead of replacing the door.','The second solution worked better under the same conditions.','The report describes changes in rainfall over several years.','The survey results did not represent everyone in the school.']
 ];
 
 ;
@@ -844,12 +752,14 @@ function normArRead(s){ /* للمطابقة الصوتية: متساهل مع ا
     .replace(/[أإآٱا]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
     .replace(/[^\u0621-\u064A0-9\s]/g,' ').replace(/\s+/g,' ').trim();
 }
-function normArDict(s){ /* للإملاء: صارم — الهمزات والتاء المربوطة مهمة */
-  return String(s).replace(AR_DIAC,'')
-    .replace(/[^\u0621-\u064A0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+function normArDict(s){
+  return String(s).normalize('NFC').replace(AR_DIAC,'').replace(/[أإآٱ]/g,'ا')
+    .replace(/ئ/g,'ء').replace(/[ىي]/g,'ي')
+    .replace(/[^\u0621-\u064A0-9\s]/g,' ').trim().split(/\s+/)
+    .map(function(word){return word.replace(/ة$/,'ه');}).join(' ');
 }
 function normEn(s){
-  return String(s).toLowerCase().replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim();
+  return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim();
 }
 function lcsLen(a,b){
   var m=a.length,n=b.length;if(!m||!n)return 0;
@@ -885,7 +795,7 @@ function speak(text,lang,rate){
     var v=pickVoice(lang);if(v)u.voice=v;
     var done=false;function fin(ok){if(!done){done=true;res(ok);}}
     u.onend=function(){fin(true);};u.onerror=function(){fin(false);};
-    setTimeout(function(){fin(true);},Math.max(4000,text.length*260));
+    setTimeout(function(){fin(false);},Math.max(8000,text.length*300));
     try{speechSynthesis.speak(u);}catch(e){fin(false);}
   });
 }
@@ -893,20 +803,50 @@ function ttsAvailable(){return ('speechSynthesis' in window);}
 
 /* ===== التعرف على الكلام (نموذج جوجل في كروم) ===== */
 function srAvailable(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
-function listenOnce(lang,onResult,onError){
+function recognitionSession(lang, events){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){onError('unsupported');return null;}
-  var rec=new SR();
-  rec.lang=lang==='ar'?'ar-SA':'en-US';
-  rec.interimResults=false;rec.maxAlternatives=1;rec.continuous=false;
-  var settled=false;
-  rec.onresult=function(ev){if(settled)return;settled=true;
-    var txt='';try{txt=ev.results[ev.results.length-1][0].transcript;}catch(e){}
-    onResult(txt);};
-  rec.onerror=function(ev){if(settled)return;settled=true;onError(ev&&ev.error?ev.error:'error');};
-  rec.onend=function(){if(!settled){settled=true;onError('no-speech');}};
-  try{rec.start();}catch(e){onError('error');}
-  return rec;
+  var rec=null, prefix='', parts=[], ended=false, stopping=false, running=false, announced=false;
+  var timer=null, flush=null, restart=null;
+  function transcript(){return [prefix].concat(parts).join(' ').replace(/\s+/g,' ').trim();}
+  function finish(err){if(ended)return;ended=true;clearTimeout(timer);clearTimeout(flush);clearTimeout(restart);
+    if(err)events.error(err);else events.done(transcript());}
+  function submit(){finish(transcript()?null:'no-speech');}
+  function stop(){
+    if(ended||stopping)return;stopping=true;clearTimeout(restart);events.finishing();
+    if(!running){submit();return;}
+    flush=setTimeout(function(){submit();try{rec.abort();}catch(e){}},2500);
+    try{rec.stop();}catch(e){submit();}
+  }
+  function startSegment(){
+    if(ended||stopping)return;
+    try{
+      rec=new SR();var current=rec;
+      rec.lang=lang==='ar'?'ar-SA':'en-US';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=true;
+      rec.onstart=function(){if(ended||stopping||rec!==current)return;running=true;
+        if(!announced){announced=true;events.started();timer=setTimeout(stop,90000);}};
+      rec.onresult=function(ev){if(ended||rec!==current)return;parts.length=ev.results.length;
+        for(var i=ev.resultIndex;i<ev.results.length;i++)parts[i]=ev.results[i][0].transcript.trim();
+        events.update(transcript());};
+      rec.onerror=function(ev){if(ev.error==='no-speech')return;
+        if(stopping&&transcript())submit();else finish(ev.error||'error');};
+      rec.onend=function(){if(ended||rec!==current)return;running=false;
+        if(stopping){submit();return;}
+        prefix=transcript();parts=[];
+        if(!announced){finish('no-speech');return;}
+        restart=setTimeout(startSegment,300);};
+      rec.start();
+    }catch(e){finish('error');}
+  }
+  return {start:startSegment,stop:stop,cancel:function(){ended=true;clearTimeout(timer);clearTimeout(flush);clearTimeout(restart);if(rec)try{rec.abort();}catch(e){}}};
+}
+function matchedWords(target, heard, lang){
+  var norm=lang==='ar'?normArRead:normEn;
+  var expected=target.trim().split(/\s+/).map(norm), got=norm(heard).split(' ').filter(Boolean);
+  var m=expected.length,n=got.length,dp=Array.from({length:m+1},function(){return Array(n+1).fill(0);});
+  for(var i=m-1;i>=0;i--)for(var j=n-1;j>=0;j--)dp[i][j]=expected[i]===got[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+  var match=Array(m).fill(false);i=0;j=0;
+  while(i<m&&j<n){if(expected[i]===got[j]){match[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  return match;
 }
 
 /* ===== توليد أسئلة الرياضيات ===== */
@@ -926,7 +866,8 @@ function mcqNum(correct,maker){
     var parts=c.split('/'),n=+parts[0],d=+parts[1];
     while(opts.length<4&&k<20){tryAdd(fracStr(n+k,d));if(opts.length<4)tryAdd(fracStr(n,d+k));if(opts.length<4)tryAdd(fracStr(Math.max(1,n-k),d));k++;}
   }
-  return {options:shuffle(opts),answer:opts.indexOf(String(correct))};
+  var ordered=shuffle(opts);
+  return {options:ordered,answer:ordered.indexOf(String(correct))};
 }
 function frac(n,d){return n+'/'+d;}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -934,28 +875,28 @@ function fracStr(n,d){var g=gcd(n,d);n/=g;d/=g;return d===1?String(n):frac(n,d);
 
 var MATH_OPS_GEN=[
   function(){var a=rndRange(2,9),b=rndRange(2,9),add=Math.random()<0.5;
-    if(add)return {q:a+' + '+b+' = ؟',mcq:mcqNum(a+b,function(c){return c+rndRange(-3,3)||c+1;})};
-    if(a<b){var t=a;a=b;b=t;}return {q:a+' − '+b+' = ؟',mcq:mcqNum(a-b,function(c){return Math.max(0,c+rndRange(-3,3))+(rnd(2)?0:1);})};},
+    if(add)return {q:a+' + '+b+' = ?',mcq:mcqNum(a+b,function(c){return c+rndRange(-3,3)||c+1;})};
+    if(a<b){var t=a;a=b;b=t;}return {q:a+' − '+b+' = ?',mcq:mcqNum(a-b,function(c){return Math.max(0,c+rndRange(-3,3))+(rnd(2)?0:1);})};},
   function(){var a=rndRange(15,88),b=rndRange(11,66),add=Math.random()<0.5;
-    if(add)return {q:a+' + '+b+' = ؟',mcq:mcqNum(a+b,function(c){return c+rndRange(-10,10)||c+2;})};
-    if(a<b){var t=a;a=b;b=t;}return {q:a+' − '+b+' = ؟',mcq:mcqNum(a-b,function(c){return Math.max(1,c+rndRange(-10,10));})};},
-  function(){var a=rndRange(3,10),b=rndRange(3,10);return {q:a+' × '+b+' = ؟',mcq:mcqNum(a*b,function(c){return c+[1,-1,a,-a,2,-2][rnd(6)]||c+3;})};},
-  function(){var b=rndRange(3,9),q=rndRange(3,12),a=b*q;return {q:a+' ÷ '+b+' = ؟',mcq:mcqNum(q,function(c){return Math.max(1,c+rndRange(-3,3));})};},
-  function(){if(Math.random()<0.5){var a=rndRange(13,96),b=rndRange(3,9);return {q:a+' × '+b+' = ؟',mcq:mcqNum(a*b,function(c){return Math.max(1,c+[b,-b,10,-10,b*2][rnd(5)]);})};}
-    var b2=rndRange(3,9),q2=rndRange(12,60),a2=b2*q2;return {q:a2+' ÷ '+b2+' = ؟',mcq:mcqNum(q2,function(c){return Math.max(1,c+rndRange(-5,5));})};},
+    if(add)return {q:a+' + '+b+' = ?',mcq:mcqNum(a+b,function(c){return c+rndRange(-10,10)||c+2;})};
+    if(a<b){var t=a;a=b;b=t;}return {q:a+' − '+b+' = ?',mcq:mcqNum(a-b,function(c){return Math.max(1,c+rndRange(-10,10));})};},
+  function(){var a=rndRange(3,10),b=rndRange(3,10);return {q:a+' × '+b+' = ?',mcq:mcqNum(a*b,function(c){return c+[1,-1,a,-a,2,-2][rnd(6)]||c+3;})};},
+  function(){var b=rndRange(3,9),q=rndRange(3,12),a=b*q;return {q:a+' ÷ '+b+' = ?',mcq:mcqNum(q,function(c){return Math.max(1,c+rndRange(-3,3));})};},
+  function(){if(Math.random()<0.5){var a=rndRange(13,96),b=rndRange(3,9);return {q:a+' × '+b+' = ?',mcq:mcqNum(a*b,function(c){return Math.max(1,c+[b,-b,10,-10,b*2][rnd(5)]);})};}
+    var b2=rndRange(3,9),q2=rndRange(12,60),a2=b2*q2;return {q:a2+' ÷ '+b2+' = ?',mcq:mcqNum(q2,function(c){return Math.max(1,c+rndRange(-5,5));})};},
   function(){var kind=rnd(3);
-    if(kind===0){var a=rndRange(2,9),b=rndRange(3,9),c=rndRange(2,9);return {q:a+' + '+b+' × '+c+' = ؟',mcq:mcqNum(a+b*c,function(cc){return cc=== (a+b)*c?cc+2:(a+b)*c;})};}
-    if(kind===1){var a2=rndRange(2,9),b2=rndRange(2,9),c2=rndRange(2,9);return {q:'( '+a2+' + '+b2+' ) × '+c2+' = ؟',mcq:mcqNum((a2+b2)*c2,function(cc){return a2+b2*c2;})};}
-    var a3=rndRange(4,9),b3=rndRange(3,9),c3=rndRange(2,9);return {q:a3+' × '+b3+' − '+c3+' = ؟',mcq:mcqNum(a3*b3-c3,function(cc){return Math.max(1,cc+rndRange(-6,6));})};},
+    if(kind===0){var a=rndRange(2,9),b=rndRange(3,9),c=rndRange(2,9);return {q:a+' + '+b+' × '+c+' = ?',mcq:mcqNum(a+b*c,function(cc){return cc=== (a+b)*c?cc+2:(a+b)*c;})};}
+    if(kind===1){var a2=rndRange(2,9),b2=rndRange(2,9),c2=rndRange(2,9);return {q:'( '+a2+' + '+b2+' ) × '+c2+' = ?',mcq:mcqNum((a2+b2)*c2,function(cc){return a2+b2*c2;})};}
+    var a3=rndRange(4,9),b3=rndRange(3,9),c3=rndRange(2,9);return {q:a3+' × '+b3+' − '+c3+' = ?',mcq:mcqNum(a3*b3-c3,function(cc){return Math.max(1,cc+rndRange(-6,6));})};},
   function(){var d=[2,3,4,6,8][rnd(5)];var n1=rndRange(1,d-1),n2=rndRange(1,d-1),sub=Math.random()<0.4&&n1>n2;
-    if(sub){return {q:frac(n1,d)+' − '+frac(n2,d)+' = ؟',mcq:mcqNum(fracStr(n1-n2,d),function(c){return fracStr(n1+n2,d);})};}
-    return {q:frac(n1,d)+' + '+frac(n2,d)+' = ؟',mcq:mcqNum(fracStr(n1+n2,d),function(c){return fracStr(Math.abs(n1-n2)||1,d);})};},
-  function(){if(Math.random()<0.5){var a=(rndRange(1,9))/10,b=(rndRange(1,9))/10;return {q:a.toFixed(1)+' + '+b.toFixed(1)+' = ؟',mcq:mcqNum((a+b).toFixed(1),function(c){return (parseFloat(c)+0.1*(rnd(3)-1||1)).toFixed(1);})};}
-    var p=[10,20,25,50][rnd(4)],base=[20,40,60,80,100,120,200][rnd(7)];return {q:p+'٪ من '+base+' = ؟ (اكتب الرقم)',mcq:mcqNum(p*base/100,function(c){return c/2;})};},
+    if(sub){return {q:frac(n1,d)+' − '+frac(n2,d)+' = ?',mcq:mcqNum(fracStr(n1-n2,d),function(c){return fracStr(n1+n2,d);})};}
+    return {q:frac(n1,d)+' + '+frac(n2,d)+' = ?',mcq:mcqNum(fracStr(n1+n2,d),function(c){return fracStr(Math.abs(n1-n2)||1,d);})};},
+  function(){if(Math.random()<0.5){var a=(rndRange(1,9))/10,b=(rndRange(1,9))/10;return {q:a.toFixed(1)+' + '+b.toFixed(1)+' = ?',mcq:mcqNum((a+b).toFixed(1),function(c){return (parseFloat(c)+0.1*(rnd(3)-1||1)).toFixed(1);})};}
+    var p=[10,20,25,50][rnd(4)],base=[20,40,60,80,100,120,200][rnd(7)];return {q:'كم يساوي '+p+'٪ من '+base+'؟',mcq:mcqNum(p*base/100,function(c){return c/2;})};},
   function(){var kind=rnd(3);
     if(kind===0){var a=rndRange(11,25);return {q:a+'² = ؟',mcq:mcqNum(a*a,function(c){return c+a;})};}
-    if(kind===1){var b=rndRange(3,8),e=rndRange(2,3);return {q:b+'^'+e+' = ؟',mcq:mcqNum(Math.pow(b,e),function(c){return c*b;})};}
-    var x=rndRange(3,9),y=rndRange(3,9),z=rndRange(11,30);return {q:z+' − '+x+' × '+y+' + '+x+' = ؟',mcq:mcqNum(z-x*y+x,function(c){return Math.abs(c)+4;})};}
+    if(kind===1){var b=rndRange(3,8),e=rndRange(2,3);return {q:b+'^'+e+' = ?',mcq:mcqNum(Math.pow(b,e),function(c){return c*b;})};}
+    var x=rndRange(3,9),y=rndRange(3,9),z=rndRange(11,30);return {q:z+' − '+x+' × '+y+' + '+x+' = ?',mcq:mcqNum(z-x*y+x,function(c){return Math.abs(c)+4;})};}
 ];
 
 var NAMES_B=['أحمد','خالد','يوسف','عمر','سامي','كريم'];
@@ -963,20 +904,20 @@ var NAMES_G=['ليان','سارة','مريم','نور','جنى','سلمى'];
 function anyName(){return Math.random()<0.5?NAMES_B[rnd(NAMES_B.length)]:NAMES_G[rnd(NAMES_G.length)];}
 var MATH_WORD_GEN=[
   function(){var n=anyName(),a=rndRange(3,12),b=rndRange(2,9);
-    if(Math.random()<0.5)return {q:'مع '+n+' '+a+' أقلام، فاشترى '+b+' أقلام جديدة. كم قلمًا أصبح معه؟',mcq:mcqNum(a+b,function(c){return Math.abs(c-1);})};
-    a=Math.max(a,b+1);return {q:'كان مع '+n+' '+a+' تفاحة، فأكل '+b+' منها. كم تفاحة بقيت معه؟',mcq:mcqNum(a-b,function(c){return c+2;})};},
+    if(Math.random()<0.5)return {q:'مع '+n+' '+a+' من الأقلام. ثم اشترى '+b+' أخرى. كم قلمًا معه الآن؟',mcq:mcqNum(a+b,function(c){return Math.abs(c-1);})};
+    a=Math.max(a,b+1);return {q:'في سلة '+n+' '+a+' تفاحة في البداية. بعد تناول '+b+' منها، كم تفاحة بقيت؟',mcq:mcqNum(a-b,function(c){return c+2;})};},
   function(){var n=anyName(),a=rndRange(25,80),b=rndRange(12,45);
-    if(Math.random()<0.5)return {q:'ادّخر '+n+' '+a+' درهمًا، ثم أضاف إليها '+b+' درهمًا. كم أصبح معه؟',mcq:mcqNum(a+b,function(c){return Math.abs(c-10);})};
+    if(Math.random()<0.5)return {q:'في حصالة '+n+' '+a+' درهمًا. أُضيف إليها '+b+' درهمًا. كم درهمًا فيها الآن؟',mcq:mcqNum(a+b,function(c){return Math.abs(c-10);})};
     a=Math.max(a,b+5);return {q:'كان مع '+n+' '+a+' درهمًا، فاشترى لعبة بـ '+b+' درهمًا. كم بقي معه؟',mcq:mcqNum(a-b,function(c){return c+5;})};},
   function(){var a=rndRange(3,9),b=rndRange(4,12);
-    var items=[['علبة','قلمًا'],['كيسًا','برتقالة'],['رفًّا','كتابًا']][rnd(3)];
-    return {q:'اشترت المعلمة '+a+' '+items[0]+'، في كل واحد '+b+' '+items[1]+'. كم العدد الكلي؟',mcq:mcqNum(a*b,function(c){return c+a;})};},
+    var items=[['علب','أقلام'],['أكياس','برتقالات'],['رفوف','كتب']][rnd(3)];
+    return {q:'في الصف '+a+' من '+items[0]+'. يحتوي كلٌّ منها على '+b+' من '+items[1]+'. ما العدد الكلي؟',mcq:mcqNum(a*b,function(c){return c+a;})};},
   function(){var b=rndRange(3,9),q=rndRange(4,12),a=b*q;
     return {q:'وزّع المعلم '+a+' بطاقة على '+b+' طلاب بالتساوي. كم بطاقة أخذ كل طالب؟',mcq:mcqNum(q,function(c){return c+1;})};},
   function(){var n=anyName(),a=rndRange(40,120),b=rndRange(10,30),c=rndRange(5,20);
     return {q:'كان مع '+n+' '+a+' درهمًا. اشترى كتابًا بـ '+b+' درهمًا ودفترًا بـ '+c+' دراهم. كم بقي معه؟',mcq:mcqNum(a-b-c,function(cc){return a-b;})};},
   function(){var a=rndRange(4,9),b=rndRange(5,12),c=rndRange(2,8);
-    return {q:'اشترت '+anyName()+' '+a+' علب عصير، في كل علبة '+b+' أكواب صغيرة، فشربت منها '+c+' أكواب. كم كوبًا بقي؟',mcq:mcqNum(a*b-c,function(cc){return a*b;})};},
+    return {q:'في الرحلة '+a+' علب عصير. تكفي كل علبة لملء '+b+' أكواب. شرب الطلاب '+c+' أكواب. كم كوبًا بقي؟',mcq:mcqNum(a*b-c,function(cc){return a*b;})};},
   function(){var d=[3,4,6][rnd(3)];var whole=d*rndRange(2,6);var n=whole/d;
     var fracName={2:'نصفهم',3:'ثلثهم',4:'ربعهم',6:'سدسهم'}[d];
     return {q:'في الصف '+whole+' طالبًا، يشارك '+fracName+' في النشاط المدرسي. كم عدد المشاركين؟',mcq:mcqNum(n,function(c){return c+1;})};},
@@ -1070,6 +1011,8 @@ function parseCode(code){
 
 /* ===== العرض الرئيسي ===== */
 function render(){
+  stopTestAudio();stopTestAudio=function(){};
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
   var root=$('#app');root.innerHTML='';
   if(screen==='login')renderLogin(root);
   else if(screen==='home')renderHome(root);
@@ -1238,7 +1181,7 @@ function skipSkill(){
 function testHeader(card,skill,st){
   var head=el('div',{cls:'test-head'});
   head.appendChild(el('h2',{text:skill.name}));
-  head.appendChild(el('span',{cls:'lvl-pill',text:'المستوى '+st.lvl+' من '+MAX_LEVEL+' — المحاولة '+(st.strikes+1)+' من '+STRIKES_MAX}));
+  head.appendChild(el('span',{cls:'lvl-pill',text:'المستوى '+st.lvl+' من '+MAX_LEVEL+' | سؤال المستوى '+(st.strikes+1)+' من '+STRIKES_MAX}));
   card.appendChild(head);
   var mb=el('div',{cls:'pbar'});mb.appendChild(el('span'));mb.firstChild.style.width=Math.round(100*st.achieved/MAX_LEVEL)+'%';
   card.appendChild(mb);
@@ -1293,11 +1236,12 @@ function shuffleOpts(variant){ /* يعيد {options, answer} بعد خلط ال�
 
 /* سؤال اختيار من متعدد واحد */
 function renderMCQ(card,skill,qText,pack){
-  var qb=el('div',{cls:'q-block'});
-  qb.appendChild(el('div',{cls:'q-text'+(skill.lang==='en'?' en':''),text:qText}));
+  var qb=el('div',{cls:'q-block',lang:skill.lang});
+  var formula=/^[0-9(]/.test(qText)&&qText.endsWith('= ?');
+  qb.appendChild(el('div',{cls:'q-text'+((skill.lang==='en'||formula)?' en':''),text:qText}));
   var answered=false;
   pack.options.forEach(function(opt,i){
-    var b=el('button',{cls:'opt'+(skill.lang==='en'?' en':''),text:opt});
+    var b=el('button',{cls:'opt'+(skill.lang==='en'?' en':''),dir:/^-?\d/.test(opt)?'ltr':skill.lang==='en'?'ltr':'rtl',text:opt});
     b.addEventListener('click',function(){
       if(answered)return;answered=true;
       var ok=(i===pack.answer);
@@ -1312,50 +1256,22 @@ function renderMCQ(card,skill,qText,pack){
   card.appendChild(qb);
 }
 
-/* فهم المقروء: نص + 3 أسئلة */
+/* فهم المقروء: نص وسؤال واحد */
 function renderRead(card,skill,variant){
-  var p=el('div',{cls:'passage'+(skill.lang==='en'?' en':'')});
+  var p=el('div',{cls:'passage'+(skill.lang==='en'?' en':''),lang:skill.lang});
   if(variant.t)p.appendChild(el('div',{cls:'q-text',text:variant.t}));
   p.appendChild(el('div',{text:variant.p}));
   card.appendChild(p);
-  var answers=new Array(variant.q.length).fill(-1);
-  var blocks=[];
-  variant.q.forEach(function(qq,qi){
-    var qb=el('div',{cls:'q-block'});
-    qb.appendChild(el('div',{cls:'q-text'+(skill.lang==='en'?' en':''),text:(qi+1)+'. '+qq.q}));
-    var pack=shuffleOpts(qq);
-    pack.options.forEach(function(opt,oi){
-      var b=el('button',{cls:'opt'+(skill.lang==='en'?' en':''),text:opt});
-      b.addEventListener('click',function(){
-        if(blocks[qi].done)return;
-        answers[qi]=oi;
-        var btns=qb.querySelectorAll('.opt');
-        for(var k=0;k<btns.length;k++)btns[k].style.borderColor='';
-        b.style.borderColor='var(--teal)';b.style.background='var(--teal-light)';
-        checkAll();
-      });
-      qb.appendChild(b);
-    });
-    card.appendChild(qb);blocks.push({el:qb,pack:pack,done:false});
-  });
-  var finBtn=el('button',{cls:'btn big mt',text:'إنهاء الإجابة'});
-  finBtn.disabled=true;
-  function checkAll(){finBtn.disabled=!answers.every(function(a){return a>=0;});}
-  finBtn.addEventListener('click',function(){
-    var correct=0;
-    blocks.forEach(function(bl,qi){
-      bl.done=true;
-      var btns=bl.el.querySelectorAll('.opt');
-      btns[bl.pack.answer].classList.add('correct');
-      if(answers[qi]===bl.pack.answer)correct++;
-      else btns[answers[qi]].classList.add('wrong');
-    });
-    finBtn.remove();
-    var passed=correct>=2;
-    card.appendChild(feedbackBox(passed,'أجبت بشكل صحيح عن '+correct+' من '+variant.q.length+'. '+(passed?'ناجح في هذا المستوى!':'لم تُجتز هذا المستوى.')));
-    card.appendChild(continueBtn(passed));
-  });
-  card.appendChild(finBtn);
+  var item=variant.q[0];
+  renderMCQ(card,skill,item.q,shuffleOpts(item));
+}
+function arabicAudioNotice(card,skill){
+  if(skill.lang==='ar')card.appendChild(feedbackBox(null,'الصوت العربي مولّد آليًا، وقد لا ينطق بعض الكلمات نطقًا صحيحًا. إذا لم تتضح كلمة، أعد الاستماع وأخبر معلمك عند الحاجة.'));
+}
+function playAudio(btn,text,skill,rate){
+  btn.disabled=true;
+  speak(text,skill.lang,rate).then(function(ok){btn.disabled=false;
+    if(!ok&&btn.isConnected)btn.textContent='تعذّر تشغيل الصوت؛ أعد المحاولة';});
 }
 
 /* الاستماع: نص مسموع + سؤال */
@@ -1364,52 +1280,69 @@ function renderListen(card,skill,variant){
     card.appendChild(feedbackBox('info','النطق غير متاح في هذا المتصفح. جرّب متصفح كروم.'));
     skipBlock(card);return;
   }
+  arabicAudioNotice(card,skill);
   var box=el('div',{cls:'step-card center'});
   box.appendChild(el('p',{cls:'q-text',text:'اضغط للاستماع ثم أجب عن السؤال'}));
   var playBtn=el('button',{cls:'btn',text:'🔊 استمع'});
-  playBtn.addEventListener('click',function(){speak(variant.say,skill.lang,0.85);});
+  playBtn.addEventListener('click',function(){playAudio(playBtn,variant.say,skill,0.8);});
   box.appendChild(playBtn);
   card.appendChild(box);
   renderMCQ(card,skill,variant.q,shuffleOpts(variant));
 }
 
 /* القراءة الجهرية عبر المايك */
+var stopTestAudio=function(){};
 function renderAloud(card,skill,variant){
   if(!srAvailable()){
-    card.appendChild(feedbackBox('info','التعرف على الكلام غير مدعوم في هذا المتصفح. هذا الاختبار يحتاج متصفح كروم مع اتصال بالإنترنت (يستخدم نموذج جوجل للتعرف على الكلام).'));
+    card.appendChild(feedbackBox(null,'التعرّف على الكلام غير متاح هنا. جرّب كروم مع اتصال بالإنترنت ومايكروفون.'));
     skipBlock(card);return;
   }
-  card.appendChild(el('p',{cls:'q-text',text:'اقرأ الجملة التالية بصوت واضح:'}));
-  card.appendChild(el('div',{cls:'say-box'+(skill.lang==='en'?' en':''),text:variant}));
-  var micBtn=el('button',{cls:'mic-btn',text:'🎤'});
-  var status=el('div',{cls:'center muted',text:'اضغط المايك وابدأ القراءة'});
-  var heard=el('div',{cls:'heard hidden'});
-  card.appendChild(micBtn);card.appendChild(status);card.appendChild(heard);
-  var rec=null;
-  micBtn.addEventListener('click',function(){
-    if(rec){try{rec.stop();}catch(e){}rec=null;micBtn.classList.remove('rec');status.textContent='اضغط المايك وابدأ القراءة';return;}
-    micBtn.classList.add('rec');status.textContent='أستمع إليك... اقرأ الآن';
-    heard.classList.add('hidden');
-    rec=listenOnce(skill.lang,function(txt){
-      rec=null;micBtn.classList.remove('rec');
-      var acc=accuracy(variant,txt,skill.lang);
-      heard.classList.remove('hidden');
-      heard.textContent='سمعتك تقول: '+txt;
-      var ring=el('div',{cls:'acc-ring',text:'نسبة الدقة: '+acc+'٪'});
-      ring.style.color=acc>=PASS_ACC?'var(--green)':'var(--red)';
-      card.appendChild(ring);
-      var passed=acc>=PASS_ACC;
-      card.appendChild(feedbackBox(passed,passed?'قراءة موفقة! تجاوزت '+PASS_ACC+'٪':'الدقة أقل من '+PASS_ACC+'٪. '+(testCtx.st.strikes+1<STRIKES_MAX?'حاول مع جملة أخرى في نفس المستوى.':'')));
-      card.appendChild(continueBtn(passed));
-      micBtn.disabled=true;status.textContent='';
-    },function(err){
-      rec=null;micBtn.classList.remove('rec');
-      if(err==='not-allowed'||err==='service-not-allowed')status.textContent='الرجاء السماح باستخدام المايكروفون ثم المحاولة مجددًا.';
-      else if(err==='no-speech')status.textContent='لم أسمع شيئًا. اضغط المايك وحاول مرة أخرى.';
-      else if(err==='network')status.textContent='مشكلة في الاتصال بالإنترنت (التعرف يحتاج إنترنت). حاول مجددًا.';
-      else status.textContent='حدث خطأ. حاول مرة أخرى.';
-    });
+  card.appendChild(el('div',{cls:'read-label',text:'اقرأ هذا النص بصوت مرتفع'}));
+  var sentence=el('div',{cls:'say-box'+(skill.lang==='en'?' en':''),lang:skill.lang,text:variant});
+  card.appendChild(sentence);
+  var round=el('p',{cls:'center muted',text:'قراءة النص: المحاولة ١ من ٢'});
+  var mic=el('button',{cls:'mic-btn',type:'button','aria-pressed':'false',text:'🎙 بدء القراءة'});
+  var status=el('p',{cls:'center muted',role:'status',text:'اضغط بدء القراءة. خذ وقتك، واضغط إنهاء عند الانتهاء.'});
+  var heard=el('p',{cls:'heard',dir:'auto',lang:skill.lang,text:'سيظهر كلامك هنا أثناء القراءة.'});
+  var feedback=el('div',{role:'status'});
+  [round,mic,status,heard,feedback].forEach(function(e){card.appendChild(e);});
+  var rec=null,attempts=0,best=0;
+  function idle(){rec=null;mic.classList.remove('rec');mic.setAttribute('aria-pressed','false');mic.disabled=false;
+    mic.textContent=attempts?'🎙 أعد القراءة':'🎙 بدء القراءة';}
+  function score(txt){
+    attempts++;idle();
+    var acc=accuracy(variant,txt,skill.lang);best=Math.max(best,acc);
+    var passed=best>=PASS_ACC;
+    heard.textContent=txt;
+    feedback.replaceChildren(feedbackBox(acc>=PASS_ACC,'مطابقة الكلمات حسب التعرّف الآلي: '+acc+'٪'+(attempts===2?' | أفضل مطابقة: '+best+'٪':'')));
+    if(acc<100&&attempts===1){
+      var marks=matchedWords(variant,txt,skill.lang);sentence.replaceChildren();
+      variant.trim().split(/\s+/).forEach(function(w,i){if(i)sentence.append(' ');sentence.appendChild(el(marks[i]?'span':'mark',{text:w}));});
+      round.textContent='قراءة النص: المحاولة ٢ من ٢';
+      status.textContent=marks.includes(false)?'راجع الكلمات الملوّنة التي لم يتعرّف عليها المتصفح، ثم أعد قراءة النص كاملًا.':'أعد قراءة النص من دون إضافة كلمات أخرى.';
+      mic.focus();return;
+    }
+    mic.disabled=true;status.textContent=passed?'أحسنت!':'انتهت محاولتا هذا النص.';
+    var next=continueBtn(passed);feedback.appendChild(next);next.focus();
+  }
+  function failed(err){
+    idle();
+    var messages={'not-allowed':'اسمح باستخدام المايكروفون ثم أعد المحاولة.','service-not-allowed':'خدمة التعرّف غير متاحة. جرّب كروم عبر اتصال آمن.','audio-capture':'تأكد من توصيل المايكروفون ثم أعد المحاولة.','network':'تعذّر الاتصال بخدمة التعرّف. أعد المحاولة.','no-speech':'لم يتعرّف المتصفح على كلام. جرّب مجددًا.'};
+    status.textContent=(messages[err]||'تعذّر تشغيل التعرّف. أعد المحاولة.')+' لم تُحتسب محاولة.';
+  }
+  mic.addEventListener('click',function(){
+    if(rec){rec.stop();return;}
+    mic.disabled=true;mic.textContent='جارٍ فتح المايكروفون…';
+    status.textContent='بانتظار تفعيل المايكروفون';
+    heard.textContent='سيظهر كلامك هنا أثناء القراءة.';
+    try{rec=recognitionSession(skill.lang,{started:function(){
+      mic.disabled=false;mic.classList.add('rec');mic.setAttribute('aria-pressed','true');
+      mic.textContent='⏹ إنهاء القراءة';status.textContent='المايكروفون يعمل. اقرأ بهدوء، ثم اضغط إنهاء.';
+    },finishing:function(){mic.disabled=true;status.textContent='جارٍ إنهاء التعرّف…';},
+    update:function(txt){heard.textContent=txt||'بانتظار كلامك…';},done:score,error:failed});rec.start();}
+    catch(e){failed('error');}
   });
+  stopTestAudio=function(){if(rec){rec.cancel();rec=null;}};
   skipBlock(card);
 }
 
@@ -1419,21 +1352,22 @@ function renderDict(card,skill,variant){
     card.appendChild(feedbackBox('info','النطق غير متاح في هذا المتصفح. جرّب متصفح كروم.'));
     skipBlock(card);return;
   }
+  arabicAudioNotice(card,skill);
   var box=el('div',{cls:'step-card center'});
   box.appendChild(el('p',{cls:'q-text',text:'استمع إلى ما تسمعه ثم اكتبه في المربع'}));
   var playBtn=el('button',{cls:'btn',text:'🔊 استمع'});
-  playBtn.addEventListener('click',function(){speak(variant,skill.lang,0.8);});
+  playBtn.addEventListener('click',function(){playAudio(playBtn,variant,skill,0.8);});
   var slowBtn=el('button',{cls:'btn secondary',text:'🐢 ببطء'});
   slowBtn.style.marginRight='8px';
-  slowBtn.addEventListener('click',function(){speak(variant,skill.lang,0.6);});
+  slowBtn.addEventListener('click',function(){playAudio(slowBtn,variant,skill,0.6);});
   box.appendChild(playBtn);box.appendChild(slowBtn);
   card.appendChild(box);
-  var input=el('input',{type:'text',placeholder:'اكتب هنا ما سمعتَه'});
+  var input=el('input',{type:'text',placeholder:'اكتب هنا ما سمعتَه',spellcheck:'false',autocorrect:'off',autocomplete:'off'});
   if(skill.lang==='en'){input.classList.add('en');input.dir='ltr';}
   card.appendChild(input);
   var checkBtn=el('button',{cls:'btn big mt',text:'تحقق'});
   function doCheck(){
-    var val=input.value;if(!val.trim())return;
+    var val=input.value;if(!val.trim()||checkBtn.disabled)return;
     var ok=(skill.lang==='ar'?normArDict(val):normEn(val))===(skill.lang==='ar'?normArDict(variant):normEn(variant));
     checkBtn.disabled=true;input.disabled=true;
     card.appendChild(feedbackBox(ok,ok?'إملاء صحيح، ممتاز!':'غير صحيح. الصحيح: «'+variant+'»'));
@@ -1719,9 +1653,9 @@ function demoSetup(){
   var mode=m[1];
   if(mode==='teacher'){
     var samples=[
-      {v:1,c:'5-1',n:'ابراهيم عصام محمد',i:'20200001777',d:'2026-12-11',s:{ar_read:7,ar_aloud:6,ar_dict:5,ar_listen:8,en_read:5,en_aloud:4,en_dict:4,en_listen:6,math_ops:8,math_word:7,sci:7}},
-      {v:1,c:'5-1',n:'احمد راشد على',i:'20190042430',d:'2026-12-11',s:{ar_read:4,ar_aloud:3,ar_dict:3,ar_listen:5,en_read:2,en_aloud:2,en_dict:2,en_listen:3,math_ops:6,math_word:4,sci:5}},
-      {v:1,c:'8-1',n:'طالب تجريبي رابع',i:'20240000005',d:'2026-12-11',s:{ar_read:9,ar_aloud:8,ar_dict:7,ar_listen:9,en_read:7,en_aloud:6,en_dict:6,en_listen:7,math_ops:9,math_word:8,sci:8}}
+      {v:1,c:'5-1',n:'ليان سامر حمدان',i:'20260001001',d:'2026-12-11',s:{ar_read:7,ar_aloud:6,ar_dict:5,ar_listen:8,en_read:5,en_aloud:4,en_dict:4,en_listen:6,math_ops:8,math_word:7,sci:7}},
+      {v:1,c:'5-1',n:'آدم فارس النجار',i:'20260001002',d:'2026-12-11',s:{ar_read:4,ar_aloud:3,ar_dict:3,ar_listen:5,en_read:2,en_aloud:2,en_dict:2,en_listen:3,math_ops:6,math_word:4,sci:5}},
+      {v:1,c:'8-1',n:'طالب تجريبي رابع',i:'20260001006',d:'2026-12-11',s:{ar_read:9,ar_aloud:8,ar_dict:7,ar_listen:9,en_read:7,en_aloud:6,en_dict:6,en_listen:7,math_ops:9,math_word:8,sci:8}}
     ];
     var store={};samples.forEach(function(r){store[r.i+'|'+r.c]=r;});saveTeacherStore(store);
     screen='teacher';return true;
