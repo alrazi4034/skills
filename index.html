@@ -202,6 +202,10 @@ table.report tr:nth-child(even){background:#faf8f3}
 
 .matrix-overflow{overflow-x:auto}.matrix-overflow table{min-width:650px}.matrix-overflow th[scope=row]{background:#edf5f2;color:var(--ink)}
 
+.skill-row .skill-name{border:0;background:none;text-align:start;color:inherit;font:inherit;font-weight:750;cursor:inherit;padding:0}
+.breakdown tr.report-group th{background:#e6f4ef;color:var(--teal-dark);text-align:start}
+@media(max-width:560px){.skill-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.skill-row .nm{grid-column:1}.skill-row .mini{width:100%;min-width:0}.skill-row .st{min-width:0}}
+
 .logos{display:flex;justify-content:center;align-items:center;gap:28px;margin-bottom:12px}
 .logos img{max-height:64px;max-width:140px;object-fit:contain}
 </style>
@@ -213,7 +217,7 @@ table.report tr:nth-child(even){background:#faf8f3}
     <img src="school_logo.png" alt="شعار المدرسة" onerror="this.style.display='none'">
   </div>
   <h1>منصة مدرسة الرازي لقياس المهارات</h1>
-  <p>قياس مهارات القراءة والكتابة والاستماع باللغتين العربية والإنجليزية، وأساسيات الحساب والعلوم</p>
+  <p>قياس مهارات اللغة العربية واللغة الإنجليزية والحساب للصفوف من الخامس إلى الثامن</p>
 </div>
 <div class="wrap" id="app"></div>
 <script src="students.js"></script>
@@ -781,87 +785,10 @@ PQ_DATA_EN.dict=[
 ];
 
 ;
-/* بنك العلوم — ٩ مستويات × ٥ أسئلة */
-window.PQ_DATA_SCI=[
-/* ١: الحواس والجسم والحيوانات */
-[
-{q:'بأي عضو نشم الروائح؟',o:['العين','الأنف','الأذن','اليد'],a:1},
-{q:'أي هذه حيوان؟',o:['الشجرة','الوردة','العصفور','العشب'],a:2},
-{q:'ماذا يحتاج النبات لينمو؟',o:['الماء والشمس','الحلوى','الظلام فقط','الملح'],a:0},
-{q:'كم عدد حواس الإنسان؟',o:['ثلاث','أربع','خمس','ست'],a:2},
-{q:'أي هذه من الطيور؟',o:['السمكة','النعامة','القط','الفراشة'],a:1}
-],
-/* ٢: جسم الإنسان والغذاء */
-[
-{q:'ما العضو الذي يضخ الدم في الجسم؟',o:['الرئة','القلب','المعدة','الكبد'],a:1},
-{q:'أي هذه الأغذية يقوي العظام؟',o:['الحليب','الحلوى','الشيبس','المشروبات الغازية'],a:0},
-{q:'ماذا نستخدم للتنفس؟',o:['المعدة','الرئتين','الجلد','الأسنان'],a:1},
-{q:'الفواكه والخضروات غنية بـ:',o:['الفيتامينات','الدهون المضرة','الأملاح الزائدة','السكريات المصنعة'],a:0},
-{q:'ما وظيفة الأسنان؟',o:['السمع','مضغ الطعام','الإبصار','الشم'],a:1}
-],
-/* ٣: المادة وحالاتها والماء */
-[
-{q:'ما حالات المادة الثلاث؟',o:['صلبة وسائلة وغازية','باردة وساخنة وفاترة','كبيرة وصغيرة ومتوسطة','خفيفة وثقيلة ومتوسطة'],a:0},
-{q:'عندما يتحول الماء السائل إلى بخار يسمى ذلك:',o:['التكاثف','التبخر','التجمد','الذوبان'],a:1},
-{q:'عند تبريد الماء جدًا يتحول إلى:',o:['بخار','جليد','غاز','سحاب'],a:1},
-{q:'أي هذه مادة صلبة؟',o:['الماء','الهواء','الحجر','البخار'],a:2},
-{q:'تتكون السحب عندما يتكاثف بخار الماء في:',o:['البحر','الجو','الأرض','الأنهار'],a:1}
-],
-/* ٤: الطقس والكائنات والبيئة */
-[
-{q:'ما المصدر الرئيس للطاقة على الأرض؟',o:['القمر','الشمس','الرياح','النار'],a:1},
-{q:'ما الكائنات التي تصنع غذاءها بنفسها؟',o:['الحيوانات','النباتات الخضراء','الفطريات','الإنسان'],a:1},
-{q:'إعادة التدوير تعني:',o:['حرق النفايات','تحويل المواد المستعملة إلى منتجات جديدة','رمي النفايات في البحر','دفن النفايات'],a:1},
-{q:'ما الغاز الذي تمتصه النباتات لصنع الغذاء؟',o:['الأكسجين','ثاني أكسيد الكربون','النيتروجين','الهيدروجين'],a:1},
-{q:'السلسلة الغذائية تبدأ دائمًا تقريبًا بـ:',o:['الأسد','النبات','الإنسان','الطير'],a:1}
-],
-/* ٥: الطاقة والكهرباء والنظام البيئي */
-[
-{q:'في الدائرة الكهربائية البسيطة يضيء المصباح عندما:',o:['تكون الدائرة مفتوحة','تكون الدائرة مغلقة','يكون السلك مقطوعًا','لا توجد بطارية'],a:1},
-{q:'أي هذه مصدر طاقة متجددة؟',o:['الفحم','النفط','الطاقة الشمسية','الغاز الطبيعي'],a:2},
-{q:'المغناطيس يجذب الأشياء المصنوعة من:',o:['الخشب','البلاستيك','الحديد','الورق'],a:2},
-{q:'التوازن البيئي يعني:',o:['زيادة عدد المفترسات','استقرار العلاقات بين الكائنات وبيئتها','اختفاء النباتات','زيادة التلوث'],a:1},
-{q:'الموصل الجيد للكهرباء من هذه المواد هو:',o:['المطاط','النحاس','الزجاج','الخشب الجاف'],a:1}
-],
-/* ٦: المجموعة الشمسية والقوى */
-[
-{q:'كم عدد كواكب المجموعة الشمسية؟',o:['سبعة','ثمانية','تسعة','عشرة'],a:1},
-{q:'سبب تعاقب الليل والنهار:',o:['دوران القمر حول الأرض','دوران الأرض حول محورها','دوران الأرض حول الشمس','حركة النجوم'],a:1},
-{q:'القوة التي تجذب الأشياء نحو الأرض تسمى:',o:['الاحتكاك','الجاذبية','المغناطيسية','الطفو'],a:1},
-{q:'الكوكب الأقرب إلى الشمس هو:',o:['الزهرة','الأرض','عطارد','المريخ'],a:2},
-{q:'تعاقب فصول السنة سببه:',o:['بعد الأرض عن الشمس فقط','ميل محور الأرض أثناء دورانها حول الشمس','دوران القمر','بركانية الأرض'],a:1}
-],
-/* ٧: الخلية والكائنات الدقيقة والقوى */
-[
-{q:'الوحدة الأساسية لبناء جسم الكائن الحي هي:',o:['الذرة','الخلية','العضو','النسيج'],a:1},
-{q:'أي هذه العضيات مسؤولة عن إنتاج الطاقة في الخلية؟',o:['النواة','الميتوكوندريا','الجدار الخلوي','الفجوة'],a:1},
-{q:'البكتيريا المفيدة تساعد الإنسان في:',o:['هضم الطعام داخل الأمعاء','إحداث الزلازل','تلوث الماء','إتلاف الأسنان دائمًا'],a:0},
-{q:'لتقليل الاحتكاك بين سطحين نستخدم:',o:['سطحًا خشنًا','زيتًا أو مزلقًا','ماءً مالحًا','ورق صنفرة'],a:1},
-{q:'الجراثيم تنتقل إلى الإنسان غالبًا عبر:',o:['اليدين غير المغسولتين','الشعر النظيف','النوم المبكر','الرياضة'],a:0}
-],
-/* ٨: الكيمياء المبسطة والوراثة */
-[
-{q:'الذرة تتكون من بروتونات ونيوترونات و:',o:['إلكترونات','خلايا','جزيئات','فوتونات فقط'],a:0},
-{q:'التفاعل الكيميائي يختلف عن الفيزيائي بأنه:',o:['لا يغير المادة','ينتج مادة جديدة','يتعلق بالحرارة فقط','يحدث في المختبر فقط'],a:1},
-{q:'الصفات الوراثية تنتقل من الآباء إلى الأبناء عبر:',o:['الدم فقط','الجينات','الطعام','الرياضة'],a:1},
-{q:'الصدأ هو تفاعل الحديد مع:',o:['الضوء','الأكسجين والماء','الرمل','الملح فقط'],a:1},
-{q:'الرقم الهيدروجيني (pH) يقيس:',o:['كثافة السائل','حموضة أو قاعدية المحلول','حرارة المادة','لون المادة'],a:1}
-],
-/* ٩: تكامل المفاهيم */
-[
-{q:'الاحتراق الكامل للوقود ينتج غالبًا:',o:['أكسجين وهيدروجين','ثاني أكسيد الكربون وبخار ماء','نيتروجين فقط','فحم جديد'],a:1},
-{q:'الانتقاء الطبيعي في نظرية التطور يعني:',o:['اختيار المزارعين للمحاصيل','بقاء الأفراد الأكثر ملاءمة لبيئتهم وتوارث صفاتهم','تغير المناخ فقط','هجرة الحيوانات'],a:1},
-{q:'عندما يتساوى الضغط داخل وعاء مغلق مع خارجه فإن الغاز يكون في حالة:',o:['انفجار','اتزان','تمدد دائم','تجمد'],a:1},
-{q:'الطيف الكهرومغناطيسي يشمل الضوء المرئي و:',o:['الصوت','الأشعة السينية وموجات الراديو','الموجات المائية','الرياح'],a:1},
-{q:'لإثبات فرضية علمية يجب أن تكون:',o:['شائعة بين الناس','قابلة للاختبار والقياس والتكرار','قديمة جدًا','معقدة الصياغة'],a:1}
-]
-];
-
-;
 /* تحرير الخيارات: الإجابات والمشتتات بصيغ متوازية وطول متقارب. */
 (function(){
 var original=new Map();
-var banks={ar:PQ_DATA_AR.read,al:PQ_DATA_AR.listen,en:PQ_DATA_EN.read,el:PQ_DATA_EN.listen,sc:PQ_DATA_SCI};
+var banks={ar:PQ_DATA_AR.read,al:PQ_DATA_AR.listen,en:PQ_DATA_EN.read,el:PQ_DATA_EN.listen};
 function set(bank,level,i,str){var row=banks[bank][level][i];var item=Array.isArray(row.q)?row.q[0]:row;original.set(item,{options:item.o,answer:item.a});item.o=str.split('|');item.a=0;}
 function batch(bank,level,rows){rows.forEach(function(row,i){if(row)set(bank,level,i,row);});}
 batch('ar',3,[
@@ -979,24 +906,8 @@ batch('el',8,[
 `It had to run for a month.|The machine was repaired the very day the news came out.|The radio station had reported a similar repair last month.|The interviewee made no reference to the machine working later.`,
 `Changing the time can cut cost.|The farm used less water after installing a newer set of water pumps.|The price of electricity was the same at every time of day.|The farm stopped running any of its pumps for the full season.`,
 `Clearer explanations|The fact that the student finished fewer books last month|The count of books finished in both months together|Whether the student completed a different number of books`]);
-batch('sc',0,[null,null,'الماء والضوء|ماء مالح بلا ضوء|رمل جاف بلا ماء|سكر في الظلام']);
-batch('sc',3,[null,'النباتات الخضراء|حيوانات تعيش قرب سطح الماء|فطريات تنمو على الخشب|حشرات تتغذى على الأوراق',
-`صنع منتجات من مواد مستعملة|حرق كل المخلفات في مكان واحد|جمع المواد المستعملة ثم طمرها كلها|نقل النفايات دون إعادة استعمالها`,null]);
-batch('sc',4,[null,null,null,'استقرار النظام البيئي|ازدياد عدد المفترسات في كل موسم|اختفاء النباتات تدريجيًا من بيئة معينة|زيادة مصادر التلوث قرب موطن الكائنات']);
-batch('sc',5,[null,'دوران الأرض حول محورها|دوران القمر حول الأرض مرة في الشهر|دوران الأرض حول الشمس مرة في السنة|حركة النجوم حول مركز المجرة خلال السنة',null,null,
-`ميل محور الأرض أثناء دورانها حول الشمس|ازدياد المسافة من الأرض إلى الشمس في فصل الصيف عند جميع السكان|دوران القمر حول الأرض عند انتقاله من طور الهلال إلى طور البدر|انتشار البراكين في مناطق متباعدة من سطح الأرض خلال العام`]);
-batch('sc',6,[null,null,'المساعدة في الهضم|إحداث الزلازل قرب المناطق الجبلية|تلويث ماء الشرب في كل الحالات|إتلاف مينا الأسنان بالضرورة',null,'أيدٍ غير مغسولة|هواء نقي بعيد عن الملوثات|شعر مغسول قبل الذهاب للمدرسة|أسطح طهّرت على نحو صحيح']);
-batch('sc',7,[null,null,null,'ماء وأكسجين|ضوء الشمس من دون رطوبة|رمل جاف لا يحتوي على ماء|ملح جاف بلا ماء ولا أكسجين',
-`حموضة المحلول أو قاعديته|كمية الحرارة اللازمة لرفع درجة حرارته|كثافة السائل عند درجة حرارة محددة|كتلة خليط السائل مع الوعاء الزجاجي`]);
-batch('sc',8,[
-`ثاني أكسيد الكربون وبخار الماء|أكسجين وهيدروجين جزيئيان فقط|نيتروجين نقي وغازات لا تحتوي على كربون|كتل من الفحم تبقى في الوعاء بعد احتراق الوقود`,
-`تكاثر أوفر للأفراد الأقدر على التكيف|اختيار المزارعين للصفات التي يرغبون فيها ثم إكثار المحاصيل|انتقال أفراد النوع جميعًا إلى مكان آخر في فصل من السنة|تغيّر الطقس في موطن حيوان دون اختلاف بين فرص التكاثر`,null,
-`الأشعة السينية وموجات الراديو|موجات الصوت التي تنتشر في الهواء|الموجات التي تتكون على سطح البحيرات|تيارات الهواء التي تصل إلى الغلاف الجوي`,
-`قابلة للاختبار|قديمة بما يكفي لتكون مشهورة|مكتوبة بصيغة معقدة يصعب تفسيرها|مقبولة لدى أغلب الناس دون قياس`]);
-var keep={"ar":[26,21,29,28,17,18,19,38,32,33,31,34,44,37,41,40],"al":[21,17,29,22,19,20,43,32,40,33,38,37,35,36],"en":[9,17,16,19,22,18,15,27,25,21,30,42,37,32,34,39],"el":[23,27,15,28,22,34,38,43,32,37,31,44],"sc":[16,38,39,32]};
+var keep={"ar":[26,21,29,28,17,18,19,38,32,33,31,34,44,37,41,40],"al":[21,17,29,22,19,20,43,32,40,33,38,37,35,36],"en":[9,17,16,19,22,18,15,27,25,21,30,42,37,32,34,39],"el":[23,27,15,28,22,34,38,43,32,37,31,44]};
 Object.keys(keep).forEach(function(key){keep[key].forEach(function(i){var row=banks[key][Math.floor(i/5)][i%5], item=Array.isArray(row.q)?row.q[0]:row, before=original.get(item);item.o=before.options;item.a=before.answer;});});
-// الدليل العلمي يدعم الفرضية ولا يثبتها نهائيًا.
-PQ_DATA_SCI[8][4].q='لكي تُفحص فرضية علمية باستخدام الأدلة، يجب أن تكون:';
 })();
 
 ;
@@ -1337,20 +1248,6 @@ S|maintain|keep up|take apart|put aside|cut back
 A|voluntary|compulsory|optional|unpaid|independent
 S|clarify|make clearer|make longer|keep secret|state again without explaining`
 ],'en');
-function logicItem(i){
-  var a,b,c,x,seq,options;
-  if(i===0){var shapes=['●','▲','■','◆'],s=shuffle(shapes);return {q:'ما الشكل التالي؟',visual:[s[0],s[1],s[0],s[1],s[0],'?'].join('  '),mcq:{options:s,answer:1}};}
-  if(i===1){var letters=shuffle(['●','▲','■','◆']);a=letters[0];b=letters[1];c=letters[2];var patterns=[[a,b,c,a,b,c,a],[a,a,b,a,a,b,a],[a,b,b,a,b,b,a]];var ix=rnd(3);seq=patterns[ix];return {q:'ما الشكل التالي؟',visual:seq.join('  ')+'  ?',mcq:{options:letters,answer:ix===1?0:1}};}
-  a=rndRange(2,9);b=rndRange(2,5);
-  if(i===2){seq=[a,a+b,a+2*b,a+3*b];x=a+4*b;}
-  if(i===3){c=rndRange(3,8);var start=8*c+a;seq=[start,start-c,start-2*c,start-3*c];x=start-4*c;}
-  if(i===4){seq=[a,a*b,a*b*b,a*b*b*b];x=a*Math.pow(b,4);}
-  if(i===5){c=b+rndRange(1,5);seq=[a,a+b,a+b+c,a+2*b+c,a+2*b+2*c];x=a+3*b+2*c;}
-  if(i===6){seq=[a,a+b,a+2*b+1,a+3*b+3,a+4*b+6];x=a+5*b+10;}
-  if(i===7){c=rndRange(15,30);var e=rndRange(6,10);seq=[a,c,a+b,c-e,a+2*b,c-2*e];x=a+3*b;return {q:'يتناوب نمطان: أحدهما يزيد والآخر ينقص. ما العدد التالي؟',visual:seq.join('، ')+'، ?',mcq:mcqNum(x,function(n){return n+rndRange(-7,7);})};}
-  if(i===8){x=a+b;seq=[a,b,x,b+x,b+2*x];x=2*b+3*x;}
-  return {q:'أي عدد يكمل النمط؟',visual:seq.join('  ·  ')+'  ·  ?',mcq:mcqNum(x,function(n){return n+rndRange(-7,7);})};
-}
 function comparison(a,b){var options=shuffle(['<','>','=','لا يمكن التحديد']);return {q:'ما العلامة المناسبة في الفراغ؟',visual:a+'   □   '+b,mcq:{options:options,answer:options.indexOf(a>b?'>':a<b?'<':'=')}};}
 function comparisonFractions(n,d,m,e){var options=shuffle(['<','>','=','لا يمكن التحديد']);return {q:'قارن بين الكسرين. ما العلامة المناسبة؟',visual:frac(n,d)+'   □   '+frac(m,e),mcq:{options:options,answer:options.indexOf(n*e>m*d?'>':n*e<m*d?'<':'=')}};}
 function senseItem(i){
@@ -1394,8 +1291,6 @@ var EXPECTATIONS={
  math_ops:  [[4,6,7,8],[4,6,8,9],[5,7,8,9],[6,7,8,9]],
  math_word: [[3,5,6,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
  num_sense: [[3,5,6,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
- logic:     [[2,4,6,7],[3,5,6,7],[3,5,7,8],[4,6,7,8]],
- sci:       [[3,5,6,7],[4,6,7,8],[5,7,8,9],[5,7,8,9]]
 };
 /* أوصاف مختصرة لما يقيسه كل مستوى. */
 var LEVEL_SKILLS={
@@ -1412,8 +1307,6 @@ var LEVEL_SKILLS={
  math_ops:'جمع وطرح بسيطان أو قيمة منزلية|جمع وطرح أكبر أو تقريب|حقائق الضرب أو نصف العدد|قسمة صحيحة أو كسور متكافئة|ضرب وقسمة أو تبسيط نسبة|ترتيب العمليات أو تحويل وحدة|جمع وطرح كسور أو تحويل كسر إلى عشري|أعداد عشرية أو نسب مئوية|أسس أو كسور بمقامات مختلفة',
  math_word:'مسألة جمع أو طرح من خطوة|حساب مالي بسيط|مجموع مجموعات متساوية أو محيط مربع|توزيع متساوٍ أو مدة زمنية|مسألة متعددة الخطوات أو تحويل كتلة|حساب كمية متبقية أو تناسب|إيجاد جزء كسري من كمية|حساب خصم أو سعر بعد الخصم|سرعة ومسافة أو محيط ومساحة',
  num_sense:'مقارنة عددين صحيحين|تقريب لأقرب عشرة|تقدير مجموع بالتقريب|مقارنة كسور بمقام واحد|تحديد كسر على خط الأعداد|مقارنة كسور بمقامات مختلفة|تقدير فرق بالتقريب|ترتيب كسور متساوية المقام|ترتيب كسور بمقامات مختلفة',
- logic:'إكمال نمط شكلي متناوب|إكمال نمط شكلي دوري|إكمال متتالية بزيادة ثابتة|إكمال متتالية بنقص ثابت|تمييز قاعدة ضرب متكرر|متابعة زيادتين متناوبتين|استنتاج زيادات تتغير تدريجيًا|متابعة متتاليتين متداخلتين|استنتاج حد من الحدين السابقين',
- sci:'تمييز الحواس والكائنات|التعرّف إلى وظائف الجسم والغذاء|تمييز حالات المادة وتحولاتها|ربط الكائنات بالبيئة ومصادر الطاقة|فهم دائرة بسيطة ومفاهيم النظام البيئي|ربط حركة الأرض والقوى بالظواهر|تمييز مفاهيم الخلية والكائنات الدقيقة|تمييز مفاهيم الكيمياء والوراثة|تطبيق مفاهيم علمية متعددة'
 };
 Object.keys(LEVEL_SKILLS).forEach(function(id){LEVEL_SKILLS[id]=LEVEL_SKILLS[id].split('|');});
 
@@ -1423,26 +1316,22 @@ var MAX_LEVEL=9, READ_PASS={ar:70,en:70}, STREAK_TO_PASS=2, STRIKES_MAX=3;
 var GROUPS=[
   {id:'ar',name:'مهارات اللغة العربية'},
   {id:'en',name:'مهارات اللغة الإنجليزية'},
-  {id:'math',name:'مهارات الحساب'},
-  {id:'sci',name:'مهارات العلوم'},
-  {id:'think',name:'التفكير المنطقي'}
+  {id:'math',name:'مهارات الحساب'}
 ];
 var SKILLS=[
-  {id:'ar_read',group:'ar',name:'فهم المقروء',type:'read',lang:'ar'},
-  {id:'ar_aloud',group:'ar',name:'القراءة الجهرية بالمايك',type:'aloud',lang:'ar'},
-  {id:'ar_dict',group:'ar',name:'الإملاء',type:'dict',lang:'ar'},
-  {id:'ar_listen',group:'ar',name:'الاستماع',type:'listen',lang:'ar'},
-  {id:'ar_vocab',group:'ar',name:'المفردات العربية',type:'vocab',lang:'ar'},
-  {id:'en_read',group:'en',name:'فهم المقروء بالإنجليزية',type:'read',lang:'en'},
+  {id:'ar_read',group:'ar',name:'فهم النص المقروء',type:'read',lang:'ar'},
+  {id:'ar_aloud',group:'ar',name:'القراءة الجهرية',type:'aloud',lang:'ar'},
+  {id:'ar_dict',group:'ar',name:'الإملاء والكتابة من السماع',type:'dict',lang:'ar'},
+  {id:'ar_listen',group:'ar',name:'فهم المسموع',type:'listen',lang:'ar'},
+  {id:'ar_vocab',group:'ar',name:'المفردات: المرادفات والأضداد',type:'vocab',lang:'ar'},
+  {id:'en_read',group:'en',name:'فهم النص المقروء بالإنجليزية',type:'read',lang:'en'},
   {id:'en_aloud',group:'en',name:'القراءة الجهرية بالإنجليزية',type:'aloud',lang:'en'},
-  {id:'en_dict',group:'en',name:'الإملاء بالإنجليزية',type:'dict',lang:'en'},
-  {id:'en_listen',group:'en',name:'الاستماع بالإنجليزية',type:'listen',lang:'en'},
-  {id:'en_vocab',group:'en',name:'المفردات الإنجليزية',type:'vocab',lang:'en'},
-  {id:'math_ops',group:'math',name:'العمليات الحسابية',type:'mathops',lang:'ar'},
-  {id:'math_word',group:'math',name:'المسائل اللفظية',type:'mathword',lang:'ar'},
-  {id:'num_sense',group:'math',name:'الحس العددي',type:'sense',lang:'ar'},
-  {id:'logic',group:'think',name:'الأنماط والمتتاليات',type:'logic',lang:'ar'},
-  {id:'sci',group:'sci',name:'مفاهيم العلوم',type:'sci',lang:'ar'}
+  {id:'en_dict',group:'en',name:'الإملاء والكتابة من السماع بالإنجليزية',type:'dict',lang:'en'},
+  {id:'en_listen',group:'en',name:'فهم المسموع بالإنجليزية',type:'listen',lang:'en'},
+  {id:'en_vocab',group:'en',name:'المفردات الإنجليزية: المرادفات والأضداد',type:'vocab',lang:'en'},
+  {id:'math_ops',group:'math',name:'الحساب والعمليات العددية',type:'mathops',lang:'ar'},
+  {id:'math_word',group:'math',name:'حلّ المسائل اللفظية',type:'mathword',lang:'ar'},
+  {id:'num_sense',group:'math',name:'الحسّ العددي والتقدير',type:'sense',lang:'ar'}
 ];
 function skillById(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)return SKILLS[i];return null;}
 function bankFor(skill){
@@ -1451,25 +1340,25 @@ function bankFor(skill){
   if(skill.type==='aloud')return skill.lang==='ar'?PQ_DATA_AR.aloud:PQ_DATA_EN.aloud;
   if(skill.type==='dict')return skill.lang==='ar'?PQ_DATA_AR.dict:PQ_DATA_EN.dict;
   if(skill.type==='listen')return skill.lang==='ar'?PQ_DATA_AR.listen:PQ_DATA_EN.listen;
-  if(skill.type==='sci')return PQ_DATA_SCI;
   return null;
 }
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='login';
-function progKey(){return 'razi_prog_v8_'+session.sid;}
+function progKey(){return 'razi_prog_v9_'+session.sid;}
 function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{}};});return p;}
 function saveProg(){try{localStorage.setItem(progKey(),JSON.stringify(prog));}catch(e){}}
 function loadProg(){
   try{
     var saved=localStorage.getItem(progKey());
     if(saved){prog=JSON.parse(saved);return true;}
+    var v8=localStorage.getItem('razi_prog_v8_'+session.sid);
     var v7=localStorage.getItem('razi_prog_v7_'+session.sid);
     var v6=localStorage.getItem('razi_prog_v6_'+session.sid);
-    var earlier=v7||v6||localStorage.getItem('razi_prog_v5_'+session.sid);
+    var earlier=v8||v7||v6||localStorage.getItem('razi_prog_v5_'+session.sid);
     if(earlier){
       var old=JSON.parse(earlier);prog=freshProg();
-      SKILLS.forEach(function(k){if(k.type!=='dict'&&(k.id!=='en_aloud'||v7)&&old.skills&&old.skills[k.id])prog.skills[k.id]=old.skills[k.id];});
+      SKILLS.forEach(function(k){if((k.type!=='dict'||v8)&&(k.id!=='en_aloud'||v8||v7)&&old.skills&&old.skills[k.id])prog.skills[k.id]=old.skills[k.id];});
       saveProg();return true;
     }
   }catch(e){}
@@ -1507,7 +1396,7 @@ function checksum(str){
 }
 function makeCode(){
   var s={};SKILLS.forEach(function(k){var st=prog.skills[k.id];s[k.id]=st.status==='skipped'?'s':(st.achieved||0);});
-  var payload={v:1,r:8,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
+  var payload={v:1,r:9,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
   var json=JSON.stringify(payload);
   return 'الاسم: '+session.name+'\nالصف: '+session.cls+'\nرقم الطالب: '+session.sid+'\n'+'RAZI1-'+b64urlEncode(json)+checksum(json);
 }
@@ -1583,7 +1472,7 @@ function renderLogin(root){
     loadProg();screen='home';render();
   });
   card.appendChild(startBtn);
-  card.appendChild(el('p',{cls:'note center',text:'لتجاوز كل مستوى، أجب عن سؤالين متتاليين إجابة صحيحة. إذا بدأت في النسخة السابعة، يُعاد الإملاء فقط لأن ترتيب المستويات تغيّر.'}));
+  card.appendChild(el('p',{cls:'note center',text:'لتجاوز كل مستوى، أجب عن سؤالين متتاليين إجابة صحيحة. تُحفظ نتيجة المهارات النشطة فقط.'}));
   card.appendChild(el('p',{cls:'note center',text:'ملاحظة: اختبارا القراءة الجهرية والاستماع والإملاء يعملان بشكل أفضل في متصفح كروم مع سماعة ومايكروفون.'}));
   var fl=el('div',{cls:'footer-link'});
   var tl=el('button',{cls:'btn ghost',text:'دخول المعلم'});
@@ -1615,7 +1504,7 @@ function renderHome(root){
     ks.forEach(function(k){
       var st=prog.skills[k.id];
       var row=el('div',{cls:'skill-row'});
-      row.appendChild(el('span',{cls:'nm',text:k.name}));
+      row.appendChild(el(st.status==='active'?'button':'span',{cls:'nm skill-name',type:st.status==='active'?'button':null,text:k.name.replace(/ بالإنجليزية$|الإنجليزية:/,'').replace(/^المفردات المرادفات/,'المفردات: المرادفات')}));
       var stTxt,stBadge;
       if(st.status==='done'&&st.stoppedAt){stTxt='توقف عند المستوى '+st.stoppedAt;stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
       else if(st.status==='done'){stTxt='أتمّ كل المستويات';stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
@@ -1730,10 +1619,9 @@ function renderTest(root){
   testCtx.recorded=false;
   testHeader(card,skill,st);
   var pending=st.pending;
-  if(['mathops','mathword','sense','logic'].includes(skill.type)){
+  if(['mathops','mathword','sense'].includes(skill.type)){
     if(!pending){
-      var fn=skill.type==='sense'?function(){return senseItem(st.lvl-1);}:skill.type==='logic'?function(){return logicItem(st.lvl-1);}:
-        (skill.type==='mathops'?MATH_OPS_GEN:MATH_WORD_GEN)[st.lvl-1], gen=fn();
+      var fn=skill.type==='sense'?function(){return senseItem(st.lvl-1);}:(skill.type==='mathops'?MATH_OPS_GEN:MATH_WORD_GEN)[st.lvl-1], gen=fn();
       var seen=st.mathSeen||(st.mathSeen={}),list=seen[st.lvl]||(seen[st.lvl]=[]);
       for(var i=0;i<25&&list.includes(gen.q+'|'+(gen.visual||''));i++)gen=fn();
       list.push(gen.q+'|'+(gen.visual||''));pending=st.pending=gen;saveProg();
@@ -1746,7 +1634,7 @@ function renderTest(root){
     else if(skill.type==='listen')renderListen(card,skill,variant);
     else if(skill.type==='aloud')renderAloud(card,skill,variant);
     else if(skill.type==='dict')renderDict(card,skill,variant);
-    else if(skill.type==='sci'||skill.type==='vocab')renderMCQ(card,skill,variant.q,shuffleOpts(variant));
+    else if(skill.type==='vocab')renderMCQ(card,skill,variant.q,shuffleOpts(variant));
   }
   card.appendChild(exitBtn());
 }
@@ -2011,20 +1899,21 @@ function renderResults(root){
 function buildResultTable(){
   var values={};SKILLS.forEach(function(k){var st=prog.skills[k.id];values[k.id]=st.status==='skipped'?'s':st.achieved;});
   var grade=gradeOf(session.cls);
-  return el('div',{cls:'mt'},el('p',{cls:'note',text:gradeGuide(grade)}),skillBreakdown(values,grade,8));
+  return el('div',{cls:'mt'},el('p',{cls:'note',text:gradeGuide(grade)}),skillBreakdown(values,grade,9));
 }
 function gradeGuide(g){
   if(!g)return 'تعذّر تحديد الصف؛ تُعرض المستويات بلا تقدير صفي.';
   return 'الصف '+g+' | توقعات تجريبية للمدرسة، تختلف باختلاف المهارة وليست معايير رسمية.';
 }
 function skillBreakdown(values,grade,edition){
-  var t=el('table',{cls:'report breakdown'}),thead=el('thead'),tbody=el('tbody');
+  var t=el('table',{cls:'report breakdown'}),thead=el('thead'),tbody=el('tbody'),lastGroup=null;
   var tr=el('tr');['المهارة','المستوى المجتاز','مهارة مستهدفة في صفك','التقدير الصفي'].forEach(function(x){tr.appendChild(el('th',{scope:'col',text:x}));});
   thead.appendChild(tr);t.appendChild(thead);
   SKILLS.forEach(function(k){var v=values[k.id],c=classify(v,grade,k.id,edition), target=expectation(k.id,grade);
-    var label=k.group==='ar'&&k.id!=='ar_vocab'?k.name+' (عربي)':k.name;
+    if(lastGroup!==k.group){var group=GROUPS.find(function(g){return g.id===k.group;});tbody.appendChild(el('tr',{cls:'report-group'},el('th',{colspan:'4',text:group.name})));lastGroup=k.group;}
+    var label=k.group==='ar'?k.name+' (عربي)':k.name;
     var goal=target?describeLevel(k.id,target[1]):'—';
-    tbody.appendChild(el('tr',{},el('td',{text:label}),el('td',{dir:'ltr',text:typeof v==='number'?v+' / '+MAX_LEVEL:'—'}),el('td',{text:goal}),el('td',{cls:'lvl-cell '+c.clsName,text:c.txt})));
+    tbody.appendChild(el('tr',{cls:'report-skill'},el('td',{text:label}),el('td',{dir:'ltr',text:typeof v==='number'?v+' / '+MAX_LEVEL:'—'}),el('td',{text:goal}),el('td',{cls:'lvl-cell '+c.clsName,text:c.txt})));
   });t.appendChild(tbody);return t;
 }
 function gradeOf(cls){var key=String(cls).replace(/[٠-٩۰-۹]/g,function(d){return '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10;});var m=key.match(/^\s*(?:الصف\s+)?([5-8])(?=\D|$)/);return m?Number(m[1]):0;}
@@ -2033,7 +1922,7 @@ function describeLevel(id,level){return LEVEL_SKILLS[id]&&LEVEL_SKILLS[id][Math.
 function classify(level,grade,id,edition){
   if(level==='s')return {txt:'مُتخطًّى',clsName:'lvl-mid',rank:null};
   if(!Number.isInteger(level)||level<0||level>MAX_LEVEL)return {txt:'غير مقاسة',clsName:'lvl-mid',rank:null};
-  if(edition!==8&&(id==='ar_dict'||id==='en_dict'))return {txt:'إملاء سابق؛ غير قابل للمقارنة',clsName:'',rank:null};
+  if(!(edition>=8)&&(id==='ar_dict'||id==='en_dict'))return {txt:'إملاء سابق؛ غير قابل للمقارنة',clsName:'',rank:null};
   var limits=expectation(id,grade);
   if(!limits)return {txt:'لا تقدير صفي',clsName:'',rank:null};
   var rank=limits.filter(function(n){return level>=n;}).length;
@@ -2112,14 +2001,14 @@ function renderTeacher(root){
   card.appendChild(back);
   root.appendChild(card);
 }
-function resultEdition(r){return r.r===8?'النسخة ٨':r.r===7?'النسخة ٧':r.r===6?'النسخة ٦':r.r===5?'النسخة ٥':'النسخ السابقة';}
+function resultEdition(r){return r.r===9?'النسخة ٩':r.r===8?'النسخة ٨':r.r===7?'النسخة ٧':r.r===6?'النسخة ٦':r.r===5?'النسخة ٥':'النسخ السابقة';}
 function importCodes(text){
   var found=String(text).match(/RAZI1-[A-Za-z0-9\-_]+/g)||[];
   var store=teacherStore();var okN=0,badN=0;
   found.forEach(function(code){
     var rec=parseCode(code);
     if(!rec){badN++;return;}
-    var key=rec.i+'|'+rec.c+(rec.r===8?'|8':rec.r===7?'|7':rec.r===6?'|6':rec.r===5?'|5':'');
+    var key=rec.i+'|'+rec.c+(rec.r===9?'|9':rec.r===8?'|8':rec.r===7?'|7':rec.r===6?'|6':rec.r===5?'|5':'');
     if(!store[key]||String(rec.d)>=String(store[key].d)){store[key]=rec;}
     okN++;
   });
@@ -2136,7 +2025,7 @@ function buildTeacherTable(recs){
   recs.forEach(function(rec){
     var g=gradeOf(rec.c);
     var r=el('tr');
-    r.appendChild(el('td',{text:rec.n}));r.appendChild(el('td',{text:rec.c}));r.appendChild(el('td',{text:rec.r===8?'٨':rec.r===7?'٧':rec.r===6?'٦':rec.r===5?'٥':'سابقة'}));
+    r.appendChild(el('td',{text:rec.n}));r.appendChild(el('td',{text:rec.c}));r.appendChild(el('td',{text:rec.r===9?'٩':rec.r===8?'٨':rec.r===7?'٧':rec.r===6?'٦':rec.r===5?'٥':'سابقة'}));
     SKILLS.forEach(function(k){
       var v=rec.s[k.id],c=classify(v,g,k.id,rec.r);
       r.appendChild(el('td',{cls:'lvl-cell '+c.clsName,text:c.txt,title:typeof v==='number'?'المستوى المجتاز: '+v:'لا يوجد مستوى مجتاز'}));
@@ -2180,9 +2069,9 @@ function demoSetup(){
   var mode=m[1];
   if(mode==='teacher'){
     var samples=[
-      {v:1,c:'5-1',n:'ليان سامر حمدان',i:'20260001001',d:'2026-12-11',s:{ar_read:7,ar_aloud:6,ar_dict:5,ar_listen:8,en_read:5,en_aloud:4,en_dict:4,en_listen:6,math_ops:8,math_word:7,sci:7}},
-      {v:1,c:'5-1',n:'آدم فارس النجار',i:'20260001002',d:'2026-12-11',s:{ar_read:4,ar_aloud:3,ar_dict:3,ar_listen:5,en_read:2,en_aloud:2,en_dict:2,en_listen:3,math_ops:6,math_word:4,sci:5}},
-      {v:1,c:'8-1',n:'طالب تجريبي رابع',i:'20260001006',d:'2026-12-11',s:{ar_read:9,ar_aloud:8,ar_dict:7,ar_listen:9,en_read:7,en_aloud:6,en_dict:6,en_listen:7,math_ops:9,math_word:8,sci:8}}
+      {v:1,c:'5-1',n:'ليان سامر حمدان',i:'20260001001',d:'2026-12-11',s:{ar_read:7,ar_aloud:6,ar_dict:5,ar_listen:8,en_read:5,en_aloud:4,en_dict:4,en_listen:6,math_ops:8,math_word:7}},
+      {v:1,c:'5-1',n:'آدم فارس النجار',i:'20260001002',d:'2026-12-11',s:{ar_read:4,ar_aloud:3,ar_dict:3,ar_listen:5,en_read:2,en_aloud:2,en_dict:2,en_listen:3,math_ops:6,math_word:4}},
+      {v:1,c:'8-1',n:'طالب تجريبي رابع',i:'20260001006',d:'2026-12-11',s:{ar_read:9,ar_aloud:8,ar_dict:7,ar_listen:9,en_read:7,en_aloud:6,en_dict:6,en_listen:7,math_ops:9,math_word:8}}
     ];
     var store=teacherStore();samples.forEach(function(r){if(!store[r.i+'|'+r.c])store[r.i+'|'+r.c]=r;});saveTeacherStore(store);
     screen='teacher';return true;
@@ -2228,8 +2117,6 @@ var REMEDIAL={
  math_ops:['مثّل العمليات بمكعبات أو على خط الأعداد، ثم اكتب العملية وتحقق بالتقدير.','حل ٤ من ٥ عمليات من المستوى التالي مع توضيح خطوة.'],
  math_word:['ضع خطًا تحت المطلوب والأعداد، ارسم نموذجًا، ثم اختر العملية.','حل ٤ من ٥ مسائل قصيرة مع تفسير الاختيار.'],
  num_sense:['رتّب أعدادًا أو كسورًا على خط أعداد، ثم قدّر الناتج قبل الحساب.','صنّف أو قدّر ٤ حالات صحيحة من ٥.'],
- logic:['أكمل نمطًا بسيطًا، ثم اشرح قاعدته قبل تمديده ثلاث خطوات.','أكمل ٤ أنماط جديدة من ٥ مع شرح القاعدة.'],
- sci:['صنّف أمثلة من الحياة اليومية، ثم اربط كل مثال بالمفهوم العلمي الذي يوضحه.','٤ تصنيفات صحيحة من ٥ مع ذكر سبب واحد.']
 };
 function remedialSkills(rec,grade){
   return SKILLS.filter(function(k){var rank=classify(rec.s[k.id],grade,k.id,rec.r).rank;return rank!==null&&rank<2;})
