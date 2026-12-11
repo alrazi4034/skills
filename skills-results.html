@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نتائج المعلم · منصة المهارات</title>
+<style>:root{--ink:#1f2a44;--mu:#5c6479;--bg:#f6f1e7;--card:#fffdf8;--ac:#0f766e;--ac2:#0b5a54;--ln:#e3dac7;--rd:#b91c1c;--gd:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",Tahoma,Arial,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px}h1{margin:.2em 0;font-size:26px}h2{font-size:21px;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin:12px 0}
+.mu{color:var(--mu);font-size:15px}.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:var(--ink)}
+.btn{font:700 17px "Segoe UI",Tahoma,Arial,sans-serif;border:0;border-radius:12px;padding:12px 22px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ac2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.lt{background:#fff;color:var(--ink);border:2px solid var(--ln);box-shadow:none}.wide{width:100%;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.dots{display:flex;gap:4px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--ln)}.dots i.ok{background:var(--ac)}.dots i.now{background:#d9a521}
+.passage{font-size:21px;line-height:2.1;background:#fff;border-inline-start:6px solid var(--ac);padding:12px 16px;border-radius:10px}
+.q{font-weight:800;margin:14px 0 8px}.opt{display:block;width:100%;text-align:start;font:inherit;background:#fff;border:2px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt.sel{border-color:var(--ac);background:#e6f4f1;font-weight:700}.err{color:var(--rd);font-weight:700;min-height:24px}
+.score{display:inline-block;color:#fff;border-radius:18px;padding:10px 28px;text-align:center}.score b{display:block;font-size:44px;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:start}.ok{color:var(--gd)}.no{color:var(--rd)}
+.code{direction:ltr;text-align:left;font:12px ui-monospace,monospace;background:#f1efe8;border:2px dashed #b8ad92;border-radius:12px;padding:10px;word-break:break-all;max-height:130px;overflow:auto;user-select:all}
+.lang{background:none;border:1px solid var(--ln);border-radius:99px;padding:3px 12px;cursor:pointer;font:inherit;font-size:14px}
+@media print{.noprint{display:none!important}}
+</style><script>document.write('<script src="skills-settings.js?v='+Date.now()+'" charset="utf-8"><\/script>');</script></head><body><div id="app"></div>
+<script>
+'use strict';
+/* ===== CORE: result code (same scheme as the portal), scoring, adaptive step ===== */
+const K='AlraziAIT#4034';
+function h(str) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0; i < str.length; i++) { var ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0'); }
+
+const b64u=b=>{let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const xr=(b)=>{const x=new Uint8Array(b.length);for(let i=0;i<b.length;i++)x[i]=b[i]^K.charCodeAt(i%K.length)^((i*13)&255);return x};
+const enc=o=>b64u(xr(new TextEncoder().encode(JSON.stringify(o))));
+const dec=s=>JSON.parse(new TextDecoder().decode(xr(ub64(s))));
+const clean=s=>String(s==null?'':s).replace(/[|\r\n\t]+/g,' ').trim();
+function makeCode(act,cls,name,data){const body=['AIT',clean(act),clean(cls),clean(name),enc(data)].join('|');return body+'|'+h(body).slice(0,6)}
+function readCode(c){const p=String(c).trim().split('|');if(p.length!==6||p[0]!=='AIT')return{bad:'format'};
+  if(h(p.slice(0,5).join('|')).slice(0,6)!==p[5])return{bad:'hash'};
+  try{return{act:p[1],cls:p[2],name:p[3],d:dec(p[4])}}catch(e){return{bad:'payload'}}}
+/* grade norms (ESTIMATES: need calibration with 20-30 students per grade) */
+const NORM={5:[.38,.14],6:[.43,.14],7:[.48,.14],8:[.53,.14]};
+const gradeOf=c=>{const m=String(c).match(/(\d+)/);let g=m?+m[1]:6;if(g>12)g=+String(g)[0];return Math.min(8,Math.max(5,g))};
+const stdScore=(raw,g)=>{if(raw>=.999)return 100;const n=NORM[g]||NORM[6],z=(raw-n[0])/n[1];
+  const v=z>=0?78+22*Math.tanh(.37*z):78+78*Math.tanh(.228*z);return Math.max(1,Math.min(99,Math.round(v)))};
+/* [min, teacher label, student label (AR), student label (EN), colour] */
+const BANDS=[[90,'ذكي','مفكّر ذكي','Smart thinker','#6d28d9'],[80,'أعلى من المتوسط','أعلى من المتوسط','Above average','#1d4ed8'],
+  [70,'متوسط منخفض','متوسط','Average','#15803d'],[50,'يحتاج دعم','يحتاج بعض التدريب','Needs some practice','#b45309'],
+  [0,'ضعيف','يحتاج مزيداً من التدريب','Needs more practice','#b91c1c']];
+const bandOf=v=>BANDS.find(b=>v>=b[0]);
+/* adaptive engine: 12 levels, parallel forms; wrong -> a DIFFERENT form of the same level;
+   level failed = all forms wrong; stop after 2 CONSECUTIVE failed levels */
+const NL=12,STOP=2;
+const newState=(cls,name)=>({cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
+const pickForm=(S,n)=>{const f=[...Array(n).keys()].filter(i=>!S.used.includes(i));return f[Math.floor(Math.random()*f.length)]};
+function step(S,ok,n){S.high=Math.max(S.high,S.lv);
+  if(ok){S.passed++;S.failRun=0;S.lv++;S.used=[]}
+  else{S.used.push(S.cur);if(S.used.length>=n){S.failed.push(S.lv);S.failRun++;S.used=[];S.lv++;if(S.failRun>=STOP){S.done=true;S.stop='fail2'}}}
+  if(S.lv>NL)S.done=true;S.cur=null}
+
+/* ===== BANK: Arabic reading. o[0] is ALWAYS the correct option (shuffled at run time). 12 levels x 2 forms (A,B) ===== */
+const SKILLS={ar_read:{ic:'📖',ar:'القراءة والفهم بالعربية',en:'Arabic reading',levels:[
+/*1 جملة قصيرة*/[{p:'ذهبَ أحمدُ إلى المدرسةِ صباحاً.',q:'إلى أين ذهبَ أحمد؟',o:['المدرسة','السوق','الحديقة','المسجد']},{p:'تشربُ القطةُ الحليبَ كلَّ يومٍ.',q:'ماذا تشربُ القطة؟',o:['الحليب','الماء','العصير','الشاي']}],
+/*2 جملتان*/[{p:'في الحديقةِ شجرةٌ كبيرةٌ، وتحتَها طفلٌ يقرأُ كتاباً.',q:'ماذا يفعلُ الطفل؟',o:['يقرأ كتاباً','يلعب بالكرة','يسقي الشجرة','ينام']},{p:'اشترى سالمٌ تفاحاً أحمرَ من السوقِ ووضعَهُ في السلّةِ.',q:'أين وضعَ سالمٌ التفاح؟',o:['في السلة','في الحقيبة','على الطاولة','في الثلاجة']}],
+/*3 تفاصيل*/[{p:'يستيقظُ راشدٌ في السادسةِ صباحاً. يغسلُ وجهَهُ ويتناولُ فطورَهُ. ثم يركبُ الحافلةَ إلى المدرسةِ.',q:'ماذا يفعلُ راشدٌ بعد الفطور؟',o:['يركب الحافلة','يغسل وجهه','ينام مرة أخرى','يلعب في الحديقة']},{p:'في الصيفِ تشتدُّ الحرارةُ في الإمارات. يذهبُ الناسُ إلى الشاطئِ ليسبحوا. ويشربون الماءَ كثيراً.',q:'لماذا يذهبُ الناسُ إلى الشاطئ؟',o:['ليسبحوا','ليدرسوا','ليزرعوا','لينتظروا الحافلة']}],
+/*4 السبب*/[{p:'تأخّرَ خالدٌ عن الطابورِ الصباحيِّ لأنَّ حافلتَهُ تعطّلتْ في الطريقِ. اعتذرَ لمعلّمِهِ وجلسَ في مقعدِهِ.',q:'لماذا تأخّرَ خالد؟',o:['لأن حافلته تعطلت','لأنه نام طويلاً','لأنه نسي حقيبته','لأنه كان مريضاً']},{p:'أُغلقَ الشاطئُ اليومَ لأنَّ الأمواجَ عاليةٌ جداً. قالَ المنقذُ إنَّ السباحةَ خطرةٌ في هذا الوقتِ.',q:'لماذا أُغلقَ الشاطئ؟',o:['لأن الأمواج عالية','لأن اليوم عطلة','لأن الجو بارد','لأن المنقذ غائب']}],
+/*5 الفكرة الرئيسة*/[{p:'النحلةُ حشرةٌ نافعةٌ. تجمعُ رحيقَ الأزهارِ وتصنعُ منه العسلَ، وتنقلُ حبوبَ اللقاحِ بين الأزهارِ فتساعدُ النباتاتِ على الإثمارِ.',q:'ما الفكرةُ الرئيسةُ للنص؟',o:['النحلة حشرة نافعة','العسل لذيذ','الأزهار جميلة','النحل يعيش في خلية']},{p:'الرياضةُ تقوّي الجسمَ وتحميهِ من الأمراضِ. وتمنحُ صاحبَها نشاطاً ونوماً هادئاً. لذلك ينصحُ الأطباءُ بممارستِها كلَّ يومٍ.',q:'ما الفكرةُ الرئيسةُ للنص؟',o:['فوائد الرياضة','نصائح الأطباء في الطعام','أهمية النوم','أنواع الأمراض']}],
+/*6 معنى كلمة*/[{p:'كانَ الطالبُ مجتهداً في دروسِهِ، يراجعُها كلَّ مساءٍ ولا يترُكُ واجباً دونَ حلٍّ.',q:'ما معنى كلمة «مجتهداً» في النص؟',o:['يبذل جهداً كبيراً','يحب اللعب','يتأخر كثيراً','يخاف المعلم']},{p:'وقفَ الجنديُّ شجاعاً أمامَ الخطرِ، ولم يتراجعْ حتى أنقذَ زملاءَهُ.',q:'ما معنى كلمة «شجاعاً» في النص؟',o:['قوياً لا يخاف','ضعيفاً','غاضباً','حزيناً']}],
+/*7 ترتيب الأحداث*/[{p:'أرادتِ المدرسةُ زراعةَ حديقةٍ صغيرةٍ. في الأسبوعِ الأولِ حفرَ الطلابُ التربةَ، وفي الثاني وضعوا البذورَ، وفي الثالثِ بدؤوا بسقايتِها يومياً.',q:'ماذا فعلَ الطلابُ في الأسبوعِ الثاني؟',o:['وضعوا البذور','حفروا التربة','سقوا النبات','قطفوا الثمار']},{p:'يُصنعُ الورقُ من الخشبِ. أولاً تُقطعُ الأشجارُ، ثم تُنقلُ إلى المصنعِ وتُطحنُ، وأخيراً يُصنعُ منها الورقُ.',q:'ما الخطوةُ الأخيرةُ في صناعةِ الورق؟',o:['صنع الورق','قطع الأشجار','نقل الأشجار إلى المصنع','طحن الخشب']}],
+/*8 الاستنتاج*/[{p:'دخلَ سعيدٌ البيتَ وهو يرتجفُ، وعلى معطفِهِ قطراتُ ماءٍ، وأسرعَ إلى المدفأةِ.',q:'ماذا نستنتجُ من النص؟',o:['الجو بارد وماطر','الجو حار','سعيد جائع','سعيد متعب من الدراسة']},{p:'نظرَ الفلّاحُ إلى السماءِ المليئةِ بالغيومِ السوداءِ، فأسرعَ يجمعُ محصولَهُ من الحقلِ.',q:'ماذا توقّعَ الفلّاح؟',o:['نزول المطر','طلوع الشمس','قدوم الضيوف','انتهاء الموسم']}],
+/*9 المقارنة*/[{p:'الجملُ يتحمّلُ العطشَ أياماً طويلةً ويعيشُ في الصحراءِ، أمّا الحصانُ فيحتاجُ إلى الماءِ يومياً ويفضّلُ المراعيَ الخضراءَ.',q:'ما الفرقُ بين الجملِ والحصان؟',o:['الجمل يتحمل العطش أكثر','الحصان يعيش في الصحراء','الجمل يفضل المراعي الخضراء','كلاهما يتحمل العطش أياماً']},{p:'في الماضي كانَ الناسُ يسافرونَ بالجمالِ أياماً طويلةً بينَ المدنِ، أمّا اليومَ فتقطعُ الطائراتُ المسافةَ نفسَها في ساعاتٍ قليلةٍ.',q:'ما وجهُ الاختلافِ بين السفرِ في الماضي واليوم؟',o:['السفر اليوم أسرع بكثير','السفر اليوم أبطأ','لا فرق في المدة','السفر في الماضي أسرع']}],
+/*10 هدف الكاتب*/[{p:'تُلقى ملايينُ الأطنانِ من البلاستيكِ في البحارِ كلَّ عامٍ، فتختنقُ السلاحفُ وتموتُ الأسماكُ. لذلك يجبُ أن نقلّلَ استعمالَ الأكياسِ البلاستيكيةِ ونعيدَ تدويرَها.',q:'ما هدفُ الكاتبِ من النص؟',o:['حثّ القارئ على تقليل البلاستيك','وصف أنواع الأسماك','رواية قصة سلحفاة','الإعلان عن منتج جديد']},{p:'تحذّرُ الأرصادُ الجويةُ من عاصفةٍ رمليةٍ غداً، وتنصحُ الجميعَ بالبقاءِ في البيوتِ وإغلاقِ النوافذِ وتجنّبِ القيادةِ.',q:'ما هدفُ هذا النص؟',o:['تحذير الناس ونصحهم','وصف جمال الصحراء','الإعلان عن رحلة','شرح أسباب العواصف']}],
+/*11 فهم المثل والعنوان*/[{p:'«القطرةُ بعدَ القطرةِ تصنعُ نهراً»، هكذا قالَ الجدُّ لحفيدِهِ وهو يضعُ في حصّالتِهِ درهماً كلَّ يومٍ.',q:'ماذا يقصدُ الجدُّ بقولِهِ؟',o:['القليل المتواصل يصبح كثيراً','الأنهار تبدأ من المطر','يجب ألا نضيّع الماء','الحصّالة تحمي النقود']},{p:'لا يصلُ المرءُ إلى القمةِ بالحظِّ وحدَهُ؛ فكلُّ ناجحٍ بدأَ بخطوةٍ صغيرةٍ ثم واصلَ العملَ كلَّ يومٍ دونَ استسلامٍ.',q:'ما العنوانُ الأنسبُ لهذا النص؟',o:['النجاح يحتاج إلى مثابرة','فوائد الحظ','رحلة إلى القمة','الخطوات الصغيرة في الرياضة']}],
+/*12 التفكير الناقد*/[{p:'يقولُ بعضُهم إنَّ الألعابَ الإلكترونيةَ مضيعةٌ للوقتِ. غيرَ أنَّ دراساتٍ تشيرُ إلى أنَّ بعضَها ينمّي سرعةَ التفكيرِ والتركيزَ إذا استُخدمتْ باعتدالٍ.',q:'أيُّ عبارةٍ تعبّرُ عن رأيِ الكاتبِ؟',o:['فوائد الألعاب مشروطة بالاعتدال','الألعاب كلها مضرة','الألعاب أفضل من الدراسة','لا علاقة للألعاب بالتفكير']},{p:'تعلّمُ لغةٍ جديدةٍ لا يعني حفظَ الكلماتِ فقط؛ فمَن يتحدثُ بها ويقرأُ بها كلَّ يومٍ يتقدّمُ أسرعَ ممّن يكتفي بالحفظِ.',q:'ما الفكرةُ التي يدعمُها الكاتب؟',o:['الممارسة اليومية أهم من الحفظ وحده','الحفظ يكفي لإتقان اللغة','تعلم اللغات صعب جداً','الكلمات الجديدة غير مهمة']}]
+]}};
+const itemId=(k,L,F)=>k+'.'+L+'.'+'AB'[F];
+const itemOf=id=>{const [k,L,F]=id.split('.');const s=SKILLS[k];return s&&s.levels[L-1]?s.levels[L-1]['AB'.indexOf(F)]:null};
+
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TEACHER_HASH='773f6a2a';/* same teacher code as the portal */
+const isTeacher=c=>h('razi-iq|'+c).slice(0,8)===TEACHER_HASH;
+const ERR={format:'صيغة الكود غير صحيحة',hash:'الكود تالف أو معدَّل (فشل التحقق hash6)',payload:'تعذر فك الحمولة'};
+function gate(){app.innerHTML=`<h1>📊 نتائج المعلم</h1><div class="card" style="max-width:420px"><label>رمز المعلم</label><input id="tc" type="password" autocomplete="off"><div class="err" id="er"></div><button class="btn wide" id="lg">دخول</button></div>`;
+  const go=()=>{if(isTeacher($('#tc').value.trim()))page();else $('#er').textContent='رمز خاطئ'};$('#lg').onclick=go;$('#tc').onkeydown=e=>e.key==='Enter'&&go()}
+function page(){app.innerHTML=`<h1>📊 نتائج المعلم · القراءة بالعربية</h1>
+ <div class="card"><label>ألصق الأكواد (كود في كل سطر)</label><textarea id="ta" rows="4" style="direction:ltr"></textarea><button class="btn wide" id="dc">فك وعرض</button></div><div id="out"></div>
+ <div class="card"><h2>⚙️ الإعدادات (PIN الصفوف)</h2><label>رابط Microsoft Forms</label><input id="fu" style="direction:ltr" placeholder="https://forms.office.com/...">
+ ${[5,6,7,8].map(g=>`<label>الصف ${g}</label><div style="display:flex;gap:8px"><input id="p${g}" maxlength="4" inputmode="numeric" placeholder="PIN من 4 أرقام" style="direction:ltr"><select id="s${g}"><option value="open">مفتوح</option><option value="closed">مغلق</option></select></div>`).join('')}
+ <button class="btn wide" id="dl">تنزيل skills-settings.js</button><p class="mu">ارفع الملف بجانب skills.html (استبدل القديم).</p></div>`;
+ const cur=window.SKILLS_SETTINGS||{};$('#fu').value=cur.formUrl||'';[5,6,7,8].forEach(g=>{const c=(cur.grades||{})[g]||{};$('#p'+g).value=c.pin||'';$('#s'+g).value=c.status||'open'});
+ $('#dl').onclick=()=>{const o={version:1,updated:new Date().toISOString(),formUrl:$('#fu').value.trim(),grades:{}};[5,6,7,8].forEach(g=>o.grades[g]={pin:$('#p'+g).value.trim(),status:$('#s'+g).value});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['/* Skills platform settings */\nwindow.SKILLS_SETTINGS = '+JSON.stringify(o,null,1)+';\n'],{type:'text/javascript'}));a.download='skills-settings.js';a.click()};
+ $('#dc').onclick=()=>{$('#out').innerHTML=$('#ta').value.split('\n').map(s=>s.trim()).filter(Boolean).map(show).join('')||''}}
+function show(code){const r=readCode(code);if(r.bad)return `<div class="card err">✖ ${ERR[r.bad]}</div>`;
+  const d=r.d,sk=SKILLS[d.sk],g=gradeOf(r.cls),raw=((d.lv||{})[d.sk]||0)/NL,std=stdScore(raw,g),b=bandOf(std),x=d.x||{},log=String(d.r||'').split(';').filter(Boolean).map(e=>e.split(','));
+  const ok=log.filter(e=>+e[1]===100).length,warn=std!==d.p?'<span class="err"> ⚠️ المؤشر المخزَّن يختلف عن المحسوب</span>':'';
+  return `<div class="card"><h2 dir="auto">${esc(r.name)} · ${esc(r.cls)}</h2><p>✔ الكود سليم · ${sk?sk.ar:esc(d.sk)}</p>
+  <p><b style="color:${b[4]}">المؤشر ${std} · ${b[1]}</b>${warn} (مقارنةً بمتوسط الصف ${g} التقديري)</p>
+  <p>إجابات صحيحة: <b>${ok} من ${log.length}</b> · المستويات المجتازة: ${(d.lv||{})[d.sk]||0}/${NL} · أعلى مستوى وصل إليه: <b>${x.hl}</b> · المدة: ${Math.round((d.du||0)/60)} دقيقة</p>
+  ${x.st?`<p class="err">توقف التقييم: لم يجتز مستويين متتاليين (المستويات التي لم يجتزها: ${(x.fl||[]).join('، ')}).</p>`:''}
+  <details><summary>الإجابات سؤالاً سؤالاً</summary><table>${log.map((e,i)=>{const it=itemOf(e[0]),L=e[0].split('.')[1],c=+e[1]===100;return it?`<tr><td>${i+1}</td><td>م${L}</td><td dir="rtl">${esc(it.q)}</td><td dir="rtl" class="${c?'ok':'no'}">${c?'✔':'✖'} ${esc(it.o[+e[3]])}</td><td dir="rtl">${c?'':'الصحيح: '+esc(it.o[0])}</td></tr>`:''}).join('')}</table></details>
+  <p class="mu">مؤشر أداء داخلي وليس IQ معيارياً. المتوسطات تقديرية وتحتاج معايرة من 20 إلى 30 طالباً لكل صف.</p></div>`}
+gate();
+
+</script></body></html>
