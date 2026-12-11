@@ -171,6 +171,36 @@ table.report tr:nth-child(even){background:#faf8f3}
 .mic-btn.rec:not(:disabled),.mic-btn.rec:not(:disabled):hover,.mic-btn.rec:not(:disabled):focus{background:#922b21;color:#fff;box-shadow:0 0 0 4px #fbd5cf}
 .mic-btn:focus-visible{outline:3px solid #263d39;outline-offset:4px}
 .mic-btn{transition:none}
+.task-visual{margin:14px 0;padding:12px;background:#ecf6f2;border-radius:10px;text-align:center;font-weight:800;white-space:pre-wrap;font-size:clamp(17px,4vw,25px)}
+.number-line{position:relative;border-top:2px solid #285c50;margin:32px 14px 42px;height:2px}
+.number-tick{position:absolute;top:-7px;padding-top:13px;min-width:1ch;transform:translateX(-50%);text-align:center;font-weight:700}
+.number-tick:before{content:'';position:absolute;top:0;left:50%;height:13px;border-left:2px solid #285c50}
+.code-box{white-space:pre-wrap;max-height:185px;direction:rtl;text-align:start}
+.breakdown td:first-child,.breakdown th:first-child{text-align:start}
+.report-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:18px}
+.report-kicker{font-weight:800;color:var(--teal-dark);margin-bottom:5px}
+.report-meta{margin-top:8px;font-weight:700}
+.remedial-plan{margin-top:16px;color:var(--ink)}
+.remedial-row{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.5;font-size:14px;break-inside:avoid}
+.report-open{white-space:nowrap;padding:6px 10px;font-size:13px}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;min-height:0!important;color:#121d1a}
+  body:has(.report-page) .topbar,.report-page .report-actions{display:none!important}
+  body:has(.report-page) .wrap{max-width:none;padding:0;margin:0}
+  .report-page{margin:0;padding:0;max-width:none;border:0;box-shadow:none;border-radius:0;font-size:10pt}
+  .report-page h2{font-size:17pt}.report-page h3{font-size:13pt}
+  .report-page .note,.report-page .remedial-row{font-size:9pt;margin-top:3px}
+  .report-page table.report{font-size:9pt;margin-top:7px;break-inside:avoid}
+  .report-page table.report th,.report-page table.report td{padding:3px 6px}
+  .report-page table.report th{background:#e8f0ec!important;color:#101b17!important;font-size:9pt}
+  .report-page .remedial-plan{margin-top:8px}.report-page .remedial-row{padding:4px 0}
+}
+.lvl-advanced{color:#5a338a}
+.breakdown td:nth-child(3){text-align:start}
+@media print{.report-page .breakdown td:nth-child(3){width:32%}}
+
+.matrix-overflow{overflow-x:auto}.matrix-overflow table{min-width:650px}.matrix-overflow th[scope=row]{background:#edf5f2;color:var(--ink)}
 
 .logos{display:flex;justify-content:center;align-items:center;gap:28px;margin-bottom:12px}
 .logos img{max-height:64px;max-width:140px;object-fit:contain}
@@ -828,6 +858,148 @@ window.PQ_DATA_SCI=[
 ];
 
 ;
+/* تحرير الخيارات: الإجابات والمشتتات بصيغ متوازية وطول متقارب. */
+(function(){
+var original=new Map();
+var banks={ar:PQ_DATA_AR.read,al:PQ_DATA_AR.listen,en:PQ_DATA_EN.read,el:PQ_DATA_EN.listen,sc:PQ_DATA_SCI};
+function set(bank,level,i,str){var row=banks[bank][level][i];var item=Array.isArray(row.q)?row.q[0]:row;original.set(item,{options:item.o,answer:item.a});item.o=str.split('|');item.a=0;}
+function batch(bank,level,rows){rows.forEach(function(row,i){if(row)set(bank,level,i,row);});}
+batch('ar',3,[
+`ليظهر العلم بوضوح|ليحجب ضوء الشمس|ليغطي جزءًا من الستار|ليفتح النافذة للطلاب`,null,
+`التدريب في الصالة|اللعب في الملعب المبتل|التدريب في ساحة المدرسة|تأجيل التدريب إلى يوم آخر`,
+`الوعاء الأعرض|قاعدة الزجاجة الرفيعة|الماء داخل الزجاجة|وضع الزجاجة على جانبها`,
+`من الاسم عليها|من لون الغطاء عليها|من موضعها قرب الباب|من حجمها مقارنة بعلبته`]);
+batch('ar',4,[
+`آثر الرجل بالمقعد|لم ير المقعد عند صعوده|أخذ المقعد قبل الرجل|اختار أن يذهب سيرًا`,
+`تكرار الزخرفة|إخفاء بعض ألوان الخيوط|اختيار طول مناسب للنول|تغيير الخيوط بعد كل صف`,
+`ترتيب مواعيد الإعادة|ترتيب الكتب حسب مؤلفيها|اكتشاف أكثر الكتب استعارة|تسجيل عناوين القصص الجديدة`,
+`قد تنتمي الحلقة إلى اللعبة|ربما وقعت من باب الصف|ربما تضيق عن الفراغ في اللعبة|قد تكون من لعبة سليمة أخرى`,
+`وضع سلة قرب الطابعة|وضع سلة للطعام قرب باب النادي|إيقاف الطباعة وقت الاستراحة|نقل الطابعة إلى غرفة المعلمين`]);
+batch('ar',5,[null,'ليصبح الخوص مرنًا|ليغيّر لون الخوص قبل النسج|ليمنع النخل من الجفاف|ليقصّ الخوص إلى أجزاء',
+`أدّى المهمتين على التوالي|دوّن الأسماء وهو يحمل اللوحات|استعمل سجلًا أصغر للمشاركين|طلب من أحد زملائه حمل اللوحات`,
+`وُضع في خانة أخرى|نفد قبل بداية الدرس|أُزيلت بطاقات أسماء الألوان|بقيت الخزانة مغلقة ذلك اليوم`,
+`الاستدلال من النص|زيادة سرعة القراءة في النادي|اختيار أطول قصة في المكتبة|اتفاق القراء على وصف البطل`]);
+batch('ar',6,[null,'هل المقاعد المناسبة متاحة؟|كم مقعدًا أُضيف إلى مجموع المقاعد؟|هل تحسّن شكل الصفوف قرب المدخل؟|كم استغرق العمل في هذه القاعة؟',
+`أن حفظ الملف يكفي|أن التحويل قد يتطلب مراجعة الملفات|أن النسخة الأصلية توثّق ما تغيّر|أن المؤسسات تستطيع حفظ رسائل رقمية`,
+`أن الصمت قد يكون أوضح|أن السكوت إهانة في كل حوار|أن الكلام يصل دائمًا إلى المعنى أسرع|أن الجواب الأفضل يجب أن يكون مكتوبًا`,
+`صرنا نخدم ما صُمّم لخدمتنا|ندفع للأجهزة رغم أن التطبيقات مجانية|يزداد انتباهنا كلما كثرت الإشعارات|نشاهد المقاطع الأقصر مدة أطول دائمًا`]);
+batch('ar',7,[
+`استعادة الصلة بالطبيعة|رفع قيمة العقار حول الغابات الصغيرة|جذب الزوار إلى أحياء في المدينة|منافسة المدن في عدد الحدائق الجديدة`,
+`كيف نثق بما نراه؟|كيف نُسرّع نشر اللقطة الصحفية؟|من يملك حق تعديل صورة منشورة؟|متى يصير التصوير هواية بدل مهنة؟`,
+`للماء رحلة عبر الزمن|لأن الكوب يصنع من مواد الأرض|لأن الماء يأتي دائمًا من المحيطات|لأن المياه القديمة تبقى بلا حركة`,
+`لأنه يُظهر شجاعة|لأنه يساعده على كسب المال|لأنه ينهي النقاش من دون إصلاح|لأنه يمحو الخطأ من ذاكرة الناس`,
+`القهوة غيّرت أماكن اللقاء|التجارة البحرية لم تنقل سوى القهوة|تحولت أسواق أوروبا إلى أماكن للعبادة|القهوة مشروب يشربه الناس للترفيه فحسب`]);
+batch('ar',8,[
+`كيف نستخدمها دون فقد المهارات؟|هل نستخدم التقنية أم نرفض استخدامها كليًا؟|كم يبلغ عدد من يستعملون التقنية اليوم؟|متى تنتهي التقنية القديمة ويظهر بديل أحدث؟`,
+`لأنه يمنع ادعاء اليقين|لأن العلم يستطيع إثبات كل فرضية يطرحها|لأن الأسئلة المفتوحة لا تعني الباحثين في العلوم|لأن الموضوع لا يحتاج إلى الملاحظة أو القياس`,
+`للثقة والعدالة أثر في السعادة|تتحدد سعادة كل فرد بقراراته وحدها|تشتري الدول السعادة بزيادة الثروة فحسب|يزيد المناخ البارد السعادة في كل المجتمعات`,
+`تأمّل في الثقة عبر المجاز|تقرير هندسي عن أحجام الجسور وتكاليفها|قصة بوليسية عن حادث وقع على جسر|إعلان ترويجي لمشروع يربط ضفتي وادٍ`,
+`ينقص شيء من روح الأصل|يتعمد المترجم إخفاء هوية الكاتب الحقيقي|لا يجوز ترجمة الأدب بين لغتين مختلفتين|ينقل النص كل الإشارات الثقافية كما هي`]);
+batch('al',3,[null,null,'لتجف الأرض|ليمنع الزوار من دخول المكتبة|ليعيد زرع الحديقة أمام الباب|ليغير اتجاه السير قرب النافذة',null,'لزميل متأخر|لمعلم صف ينتظر خارج الفصل|لصاحب المخبز الذي اشترى منه|لنفسه كي يأكلها في وقت لاحق']);
+batch('al',4,[
+`صار غياب العلبة واضحًا|صار فتح العلبة أصعب على أصدقائه|عرفوا صاحب الأدوات الموجودة على الطاولة|عرفوا وقت إعادة الأدوات إلى الصف`,
+`ليسهل ثنيه|ليزداد وزن الخوص قبل استخدامه|ليتكسّر بسهولة أكثر عند ثنيه|ليصبح الخوص أقصر قبل تشكيله`,
+`توضيح موعد إغلاق الصنبور|إخفاء عنوان لوحة ترشيد الماء|شرح طريقة صنع الصنبور في المصنع|الدلالة على موقع الباب داخل الصف`,
+`الخلط بين جدولين|تأخر الحافلة عن موعد وصولها|تزامن التدريب مع أكثر من مباراة|عدم وجود لاعبين يكفون لتشكيل فريق`]);
+batch('al',5,[
+`لعدالة المقارنة|لتقليل وزن الجسر المصنوع من الورق|لتغيير المادة التي صنعوا منها الجسر|لمنع الطلاب من إعادة التجربة لاحقًا`,null,
+`قلّت أخطاء الإعادة|توقف الطلاب عن استعارة الكتب من الرفوف|تغيّر الموعد الذي تُفتح فيه المكتبة|زاد عدد الكتب الموضوعة عند الباب الخطأ`,null,
+`نقله بجانب العنوان|إزالة الموعد من كل النسخ الجديدة|إضافة اسم الطالب صاحب الملصق|تغيير الموعد إلى بداية يوم الدراسة`]);
+batch('al',6,[null,
+`ليتحقق من استمرار الزيادة|لينقل حصة السباحة إلى مسبح جديد خارج المدرسة|ليتأكد من غياب جميع الطلاب خلال العطلة|ليغيّر عدد المدربين قبل الحصة الأولى`,
+`الظل ورؤية مكان اللعب|زيادة الرمل وتقليل عدد مقاعد الجلوس|إخفاء مكان اللعب وتوفير طريق للسيارات|تقليل عدد الأطفال وتوسيع ساحة الجلوس`,
+`ذكريات بحّار|شرح مراحل بناء السفينة القديمة|قائمة بمواعيد الرحلات في المتحف|وصف طريقة حفظ التسجيلات القديمة`,null]);
+batch('al',7,[
+`قد يكون تذكير المعلم مؤثرًا|لأن مكان التسليم كان واضحًا منذ اليوم الأول|لأن كمية الورق تناقصت بعدما أضيف العنوان|لأن المعلم أوقف الحملة في جميع الصفوف`,
+`الممر يحمي التربة|الممر يحجب أشجار القرم عن نظر الزوّار|الممر يساعد فقط على تجنب الوحل|الممر جديد ويستبدل ممرًا قديمًا على الساحل`,
+`تقليل أثر الازدحام|معرفة عدد السائقين الذين يعملون على المسارين|اختيار حافلة أكبر للمسار المزدحم|تبديل المحطات لتصبح المسافة أقصر`,
+`ارتفاع عدد زوار بعد الظهر|الجدول يحسب زوار الصباح وحدهم|انخفض عدد زوار المعرض في الفترتين|أُعدّ الجدول عن معرض نظّمه نادٍ آخر`,
+`الأقصر قد يكون أوضح|الملخص الأطول ينقل الفكرة دائمًا بوضوح أكبر|عدّ الكلمات وحده يكفي لاختبار فهم الزملاء|لم يتمكن أي زميل من شرح الفكرة الرئيسة`]);
+batch('al',8,[
+`ضعف تمثيل زوار الأوقات الأخرى|غياب الزوار الذين يأتون في وقت الظهر|استعمال الاستبيان لمعرفة أسعار الكتب المعروضة|جمع عدد كبير من الردود من مكتبة مجاورة`,
+`أُغلق المبنى فترةً|لم يقس الفريق الاستهلاك قبل إصلاح الأنابيب|ازداد استهلاك الماء بعدما أعيد فتح المبنى|توقّف الإصلاح قبل أن تصلحه الجهة المسؤولة`,
+`أثر الزيارات المنظمة|كيفية زيادة ساعات العمل في الأسبوع التالي|معرفة اسم أول مدرسة شاركت في الزيارات|حساب عدد الأشخاص الذين يعملون في المعرض`,
+`شهر من العمل بلا عطل|انتهاء الإصلاح في موعد لا يتجاوز المساء|دفع المستمعين رسومًا عند الإعلان عن الخبر|تغيير الاسم المسجل للجهاز قبل تشغيله`,
+`لكل مرحلة صيغة أنسب|أسباب الخطوات لا ينبغي أن يقرأها أي طالب|يُعطى الطلاب شرح الأسباب فقط عند بدء النشاط|يجب رفض تقديم التعليمات المكتوبة في الحصص`]);
+batch('en',1,[null,null,null,null,'It is still closed.|He left his money at home.|There are too many people inside.|He is waiting for the shopkeeper to leave.']);
+batch('en',3,[
+`A crossing with lights|A bus stop next to his house|A shorter way to get home|A shop that opens in the evening`,
+`Her brother can sleep.|The headphones show the keys in the dark.|They let her play without any electricity.|They help her brother learn the tune.`,
+`To help its owner find it|To keep it dry until the rain stopped|To hide it from people passing by|To leave it ready to wear the next morning`,
+`Seeing her friends|Spending Saturday outdoors in the park|Meeting on Friday instead of Saturday|Inviting everyone to the park for lunch`,
+`She had the right ingredients.|The first recipe used no eggs at all.|The second made a larger cake than the first.|It showed a way to make butter from milk.`]);
+batch('en',4,[null,
+`Checking the soil first|Using a larger cup at each watering|Moving the plant to a sunnier place|Giving it more water every morning`,
+`She started with short passes.|She asked him to wait outside the game.|She completed the difficult passes for him.|She replaced the ball they used in practice.`,
+`The birds were less disturbed.|The path was better for watching fish.|The class no longer needed to count birds.|The edge made it easier to count distant birds.`]);
+batch('en',5,[
+`They checked a slow clock.|The bell rang twice that morning.|All three clocks ran five minutes slow.|The school changed the start time of lunch.`,
+`He split the work with a break.|He had fewer tasks to finish the second day.|He gave a friend some of his work to do.|He skipped checking his work after finishing it.`,
+`To keep the gifts affordable|To let students buy more expensive gifts|To avoid exchanging anything during the event|To give them more time to shop after class`,
+`The bright red color|The number of people standing in the photo|The position of the largest building|The age and condition of the photograph`]);
+batch('en',6,[
+`They show what is missing.|They record who last removed each tool.|They prevent members from borrowing tools.|They protect sharp tools while they are stored.`,
+`It matches the trip's place and time.|It predicts less rain for the whole city.|It gives directions to reach the coast by noon.|It tells the hiker to return before lunch.`,
+`Offer longer courses|Move classes to another building every month|Charge everyone the same amount for yearly classes|Reduce the number of courses to one per month`,
+`An arrow to the slot|A list of staff available on different days|A sign with the names of local libraries|A clock showing when visitors arrived that day`,
+`When passengers needed rides|Which days had the highest fuel costs|How to choose a smaller vehicle for noon trips|Where the school planned to move its clubs`]);
+batch('en',7,[
+`Use similar wind conditions.|Fly one design for twice as long as the other.|Paint both kites before testing the first design.|Give each team a different place to launch its kite.`,
+`One entrance was not counted.|The count included people who walked past both entrances.|Both entrances were closed during school hours.|The counters included the people already working in the garden.`,
+`Register at reception|Sign a second document when leaving the building|Write a visitor's name on the school sign|Return all documents before talking to reception`,
+`More washing, less cup waste|Less washing in exchange for buying more cups each week|Lower prices in exchange for throwing away more plastic|More spending to reduce the number of dishes staff wash`,
+`Insight into other views|A decision to change sides at the end|Proof that her classmates had misunderstood the issue|A reason to stop taking part in classroom debates`]);
+batch('en',8,[
+`It missed other playground users.|It counted students who had never used the playground.|It asked every student the same question about reading.|It surveyed only students who had already answered no.`,null,
+`More midday riders offset the drop.|Both reports must have counted precisely the same trips.|There were fewer passengers on every trip during the day.|The second report actually counted cars rather than bus riders.`,
+`To transfer the steps to a new design|To confirm the student had already completed the entire repair|To give a reason for leaving all photographs out of the guide|To show that all bicycle models contain exactly the same parts`,
+`More came back without more late returns.|The library collected more fines than it did under the old rule.|No borrower returned a book late once the reminders were added.|The library could stop keeping any records of who borrowed books.`]);
+batch('el',2,[null,null,null,'The dinosaur room|The museum gift shop|The main museum entrance|The museum cafe downstairs']);
+batch('el',3,[
+`At three thirty|At two in the afternoon|At three in the afternoon|At four in the afternoon`,null,null,
+`To rebuild it later|To show his classmates how to use the camera|To make a video to sell the finished model|To choose where to give the model away`]);
+batch('el',4,[null,null,
+`A place to hide|A new source of food for the birds|A way to make the fence much taller|A way to keep the soil warm at night`,
+`Weekend buses run less often.|The driver asks passengers for the date before they board.|The buses are all painted a different color each day.|The timetable lists only weekday buses at the sports center.`,null]);
+batch('el',5,[
+`It was saved for tomorrow.|The visitors had tried it and had not liked the food.|One of the trays had broken before they served it.|Staff had to throw the food away as soon as everyone left.`,null,
+`Leaves drying too fast|Tomatoes getting no light in the morning|A shortage of large pots for the plants|Fruit falling before it was ready to pick`,
+`Paying only when she visits|Getting the lowest possible price for the entire term|Booking the same court at the same hour every week|Paying in advance before she decides when to go`]);
+batch('el',6,[null,
+`To judge each idea on its merits|To stop anyone from adding new ideas to the group list|To find out who finished writing their suggestion first|To record which team members gave the shortest answers`,
+`One stop caused delays.|Most riders wanted the route extended to a different neighborhood.|Passengers never used the stop that took the longest.|The quickest routes were the ones with the most stops.`,null,
+`Discuss their mistakes.|Compare scores with students who have already finished.|Finish the exercise before anyone else in the class.|Avoid reading their answers when they make mistakes.`]);
+batch('el',7,[
+`One was hard to read in sunlight.|Both clocks needed replacement batteries before they could be tested.|The park did not have enough visitors to give any comments.|Most visitors wanted the town to remove both clock designs.`,null,
+`Beginners may spot overlooked problems.|Experienced members should never be asked to organize boxes.|New members use equipment more easily if boxes have no labels.|Beginners need fewer instructions than more experienced people.`,
+`Who answered the survey?|How many people listened to the podcast that day?|Where did the host record the survey explanation?|Which host talked for longer about the podcast results?`,
+`To seat people nearer the stage|To prepare for a meal being served during the music|To make space for a smaller stage at the back of the hall|To have fewer seats for people attending the performance`]);
+batch('el',8,[
+`The building was open less.|The price of buying the lights was missing from the report.|The automatic switches were never installed in the building.|The bills were actually higher after the lights were installed.`,null,
+`It had to run for a month.|The machine was repaired the very day the news came out.|The radio station had reported a similar repair last month.|The interviewee made no reference to the machine working later.`,
+`Changing the time can cut cost.|The farm used less water after installing a newer set of water pumps.|The price of electricity was the same at every time of day.|The farm stopped running any of its pumps for the full season.`,
+`Clearer explanations|The fact that the student finished fewer books last month|The count of books finished in both months together|Whether the student completed a different number of books`]);
+batch('sc',0,[null,null,'الماء والضوء|ماء مالح بلا ضوء|رمل جاف بلا ماء|سكر في الظلام']);
+batch('sc',3,[null,'النباتات الخضراء|حيوانات تعيش قرب سطح الماء|فطريات تنمو على الخشب|حشرات تتغذى على الأوراق',
+`صنع منتجات من مواد مستعملة|حرق كل المخلفات في مكان واحد|جمع المواد المستعملة ثم طمرها كلها|نقل النفايات دون إعادة استعمالها`,null]);
+batch('sc',4,[null,null,null,'استقرار النظام البيئي|ازدياد عدد المفترسات في كل موسم|اختفاء النباتات تدريجيًا من بيئة معينة|زيادة مصادر التلوث قرب موطن الكائنات']);
+batch('sc',5,[null,'دوران الأرض حول محورها|دوران القمر حول الأرض مرة في الشهر|دوران الأرض حول الشمس مرة في السنة|حركة النجوم حول مركز المجرة خلال السنة',null,null,
+`ميل محور الأرض أثناء دورانها حول الشمس|ازدياد المسافة من الأرض إلى الشمس في فصل الصيف عند جميع السكان|دوران القمر حول الأرض عند انتقاله من طور الهلال إلى طور البدر|انتشار البراكين في مناطق متباعدة من سطح الأرض خلال العام`]);
+batch('sc',6,[null,null,'المساعدة في الهضم|إحداث الزلازل قرب المناطق الجبلية|تلويث ماء الشرب في كل الحالات|إتلاف مينا الأسنان بالضرورة',null,'أيدٍ غير مغسولة|هواء نقي بعيد عن الملوثات|شعر مغسول قبل الذهاب للمدرسة|أسطح طهّرت على نحو صحيح']);
+batch('sc',7,[null,null,null,'ماء وأكسجين|ضوء الشمس من دون رطوبة|رمل جاف لا يحتوي على ماء|ملح جاف بلا ماء ولا أكسجين',
+`حموضة المحلول أو قاعديته|كمية الحرارة اللازمة لرفع درجة حرارته|كثافة السائل عند درجة حرارة محددة|كتلة خليط السائل مع الوعاء الزجاجي`]);
+batch('sc',8,[
+`ثاني أكسيد الكربون وبخار الماء|أكسجين وهيدروجين جزيئيان فقط|نيتروجين نقي وغازات لا تحتوي على كربون|كتل من الفحم تبقى في الوعاء بعد احتراق الوقود`,
+`تكاثر أوفر للأفراد الأقدر على التكيف|اختيار المزارعين للصفات التي يرغبون فيها ثم إكثار المحاصيل|انتقال أفراد النوع جميعًا إلى مكان آخر في فصل من السنة|تغيّر الطقس في موطن حيوان دون اختلاف بين فرص التكاثر`,null,
+`الأشعة السينية وموجات الراديو|موجات الصوت التي تنتشر في الهواء|الموجات التي تتكون على سطح البحيرات|تيارات الهواء التي تصل إلى الغلاف الجوي`,
+`قابلة للاختبار|قديمة بما يكفي لتكون مشهورة|مكتوبة بصيغة معقدة يصعب تفسيرها|مقبولة لدى أغلب الناس دون قياس`]);
+var keep={"ar":[26,21,29,28,17,18,19,38,32,33,31,34,44,37,41,40],"al":[21,17,29,22,19,20,43,32,40,33,38,37,35,36],"en":[9,17,16,19,22,18,15,27,25,21,30,42,37,32,34,39],"el":[23,27,15,28,22,34,38,43,32,37,31,44],"sc":[16,38,39,32]};
+Object.keys(keep).forEach(function(key){keep[key].forEach(function(i){var row=banks[key][Math.floor(i/5)][i%5], item=Array.isArray(row.q)?row.q[0]:row, before=original.get(item);item.o=before.options;item.a=before.answer;});});
+// الدليل العلمي يدعم الفرضية ولا يثبتها نهائيًا.
+PQ_DATA_SCI[8][4].q='لكي تُفحص فرضية علمية باستخدام الأدلة، يجب أن تكون:';
+})();
+
+;
 /* ===== أدوات مساعدة ===== */
 function $(s){return document.querySelector(s);}
 function el(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='html')e.innerHTML=attrs[k];else if(k==='cls')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(typeof c==='string')c=document.createTextNode(c);e.appendChild(c);}return e;}
@@ -852,10 +1024,24 @@ function normArDict(s){
 function normEn(s){
   return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim();
 }
-function lcsLen(a,b){
+// English read-aloud only: explicit sound-confusion pairs, no general fuzzy spelling.
+// Pairs are symmetric but not transitive; omitted or unrelated words still count.
+var EN_READ_PAIRS=new Map();
+(function(){
+  var pairs=['desk/disk','desk/disc','disk/disc','desks/disks','desks/discs','disks/discs'];
+  pairs.forEach(function(pair){var p=pair.split('/');
+    if(!EN_READ_PAIRS.has(p[0]))EN_READ_PAIRS.set(p[0],new Set());
+    if(!EN_READ_PAIRS.has(p[1]))EN_READ_PAIRS.set(p[1],new Set());
+    EN_READ_PAIRS.get(p[0]).add(p[1]);EN_READ_PAIRS.get(p[1]).add(p[0]);
+  });
+})();
+function sameReadWord(a,b,lang){
+  return a===b||(lang==='en'&&EN_READ_PAIRS.has(a)&&EN_READ_PAIRS.get(a).has(b));
+}
+function lcsLen(a,b,lang){
   var m=a.length,n=b.length;if(!m||!n)return 0;
   var prev=new Array(n+1).fill(0),cur=new Array(n+1).fill(0);
-  for(var i=1;i<=m;i++){for(var j=1;j<=n;j++){cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);}var t=prev;prev=cur;cur=t;}
+  for(var i=1;i<=m;i++){for(var j=1;j<=n;j++){cur[j]=sameReadWord(a[i-1],b[j-1],lang)?prev[j-1]+1:Math.max(prev[j],cur[j-1]);}var t=prev;prev=cur;cur=t;}
   return prev[n];
 }
 function accuracy(target,said,lang){
@@ -864,7 +1050,7 @@ function accuracy(target,said,lang){
   var tw=nt.split(' ').filter(Boolean),sw=ns.split(' ').filter(Boolean);
   if(!tw.length)return 0;
   if(!sw.length)return 0;
-  var m=lcsLen(tw,sw);
+  var m=lcsLen(tw,sw,lang);
   return Math.round(100*m/Math.max(tw.length,sw.length));
 }
 
@@ -934,38 +1120,38 @@ function matchedWords(target, heard, lang){
   var norm=lang==='ar'?normArRead:normEn;
   var expected=target.trim().split(/\s+/).map(norm), got=norm(heard).split(' ').filter(Boolean);
   var m=expected.length,n=got.length,dp=Array.from({length:m+1},function(){return Array(n+1).fill(0);});
-  for(var i=m-1;i>=0;i--)for(var j=n-1;j>=0;j--)dp[i][j]=expected[i]===got[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+  for(var i=m-1;i>=0;i--)for(var j=n-1;j>=0;j--)dp[i][j]=sameReadWord(expected[i],got[j],lang)?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
   var match=Array(m).fill(false);i=0;j=0;
-  while(i<m&&j<n){if(expected[i]===got[j]){match[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  while(i<m&&j<n){if(sameReadWord(expected[i],got[j],lang)){match[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
   return match;
 }
 
 /* ===== توليد أسئلة الرياضيات ===== */
 function mcqNum(correct,maker){
-  var seen=new Set(),opts=[];
+  var c=String(correct),seen=new Set(),opts=[];
   function tryAdd(v){
-    if(v==null)return false;
-    var s=String(v);if(!/^-?\d+(?:\.\d+|\/\d+)?$/.test(s))return false;
-    var p=s.split('/'),value=Number(p[0])/(p.length===2?Number(p[1]):1);
-    if(!Number.isFinite(value)||seen.has(value))return false;
-    seen.add(value);opts.push(s);return true;
+    if(v==null)return;
+    var s=String(v);if(s.length!==c.length||!/^-?\d+(?:\.\d+|\/\d+)?$/.test(s))return;
+    var parts=s.split('/'),value=Number(parts[0])/(parts.length===2?Number(parts[1]):1);
+    if(!Number.isFinite(value)||seen.has(value))return;
+    seen.add(value);opts.push(s);
   }
-  tryAdd(correct);
-  var guard=0;
-  while(opts.length<4&&guard<40){guard++;tryAdd(maker(correct));}
-  var c=String(correct),k=1;
-  if(/^-?\d+(\.\d+)?$/.test(c)){
-    var num=parseFloat(c),dec=(c.split('.')[1]||'').length;
-    while(opts.length<4&&k<40){var up=num+k,down=num-k;
-      tryAdd(up.toFixed(dec));
-      if(opts.length<4){if(down>=0||num<0)tryAdd(down.toFixed(dec));else tryAdd((num+k+1).toFixed(dec));}
-      k++;}
-  }else if(/^\d+\/\d+$/.test(c)){
-    var parts=c.split('/'),n=+parts[0],d=+parts[1];
-    while(opts.length<4&&k<20){tryAdd(fracStr(n+k,d));if(opts.length<4)tryAdd(fracStr(n,d+k));if(opts.length<4)tryAdd(fracStr(Math.max(1,n-k),d));k++;}
+  tryAdd(c);
+  for(var i=0;i<24&&opts.length<4;i++)tryAdd(maker(correct));
+  if(c.includes('/')){
+    var split=c.split('/'), n=Number(split[0]), d=Number(split[1]);
+    for(var j=1;opts.length<4;j++){
+      [frac(n+j,d),frac(Math.max(0,n-j),d),frac(n,d+j),frac(n,Math.max(1,d-j))].some(function(v){tryAdd(v);return opts.length===4;});
+    }
+  }else{
+    var num=Number(c),dec=(c.split('.')[1]||'').length,step=Math.pow(10,-dec);
+    for(var k=1;opts.length<4;k++){
+      tryAdd((num+k*step).toFixed(dec));
+      if(opts.length<4)tryAdd((num-k*step).toFixed(dec));
+    }
   }
   var ordered=shuffle(opts);
-  return {options:ordered,answer:ordered.indexOf(String(correct))};
+  return {options:ordered,answer:ordered.indexOf(c)};
 }
 function frac(n,d){return n+'/'+d;}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -1056,29 +1242,211 @@ MATH_OPS_GEN=mixGenerators(MATH_OPS_GEN,EXTRA_OPS);
 MATH_WORD_GEN=mixGenerators(MATH_WORD_GEN,EXTRA_WORD);
 
 ;
+function vocabBank(groups,lang){return groups.map(function(level){return level.trim().split('\n').map(function(line){var a=line.split('|'),ant=a[0]==='A';return {q:lang==='ar'?(ant?'ما ضدّ «':'ما مرادف «')+a[1]+'»؟':(ant?'Which word is opposite in meaning to ':'Which word is closest in meaning to ')+a[1]+'?',o:a.slice(2),a:0};});});}
+var VOCAB_AR=vocabBank([
+`S|فَرِح|سعيد|حزين|تعبان|جائع
+A|كبير|صغير|عريض|قديم|طويل
+A|قريب|بعيد|ثقيل|نظيف|مفتوح
+S|منزل|بيت|باب|سور|درج
+A|ليل|نهار|نجوم|ظلام|مساء`,
+`S|جلس|قعد|وقف|ركض|صعد
+A|صعب|سهل|مرتفع|قصير|معروف
+S|رحل|غادر|مكث|انتظر|توقف
+A|جاف|رطب|صلب|أملس|نظيف
+S|غاضب|ساخط|هادئ|مسرور|مطمئن`,
+`S|هادئ|ساكن|صاخب|لامع|قريب
+A|نافع|ضارّ|غريب|نادر|قديم
+S|بدأ|شرع|فرغ|أبطأ|عاد
+A|ظاهر|خفيّ|بارز|واسع|ثابت
+S|تحدّث|تكلّم|أنصت|تأمّل|توقّف`,
+`S|أبصر|رأى|سمع|بحث|نظر بعيدًا
+A|ازداد|نقص|تراكم|تمدّد|تحرّك
+S|ابتعد|نأى|اقترب|استقرّ|تقدّم نحوه
+A|مؤقّت|دائم|قصير|محدود|طارئ
+S|أنصت|أصغى|أعرض|همس|رفع الصوت`,
+`S|تفحّص|فحص بدقة|ألقى نظرة عابرة|أدار وجهه|توقّف عن النظر
+A|متردّد|حاسم|محتار|متأنٍّ|مرتبك
+S|واصَل|تابع|استراح|تراجع|عاد إلى البداية
+A|مشدود|مُرخى|مربوط|مُحكَم|مضبوط
+S|مِماثل|مشابه|مُغاير|مُتباعد|أقل اتساقًا`,
+`S|يُسهم|يشارك|ينفرد|يمنع المشاركة|يؤخر العمل
+A|سَطحيّ|عميق|عابر|مختصر|يسير
+S|بادر|بدأ من نفسه|انتظر دعوة غيره|تراجع عن قراره|تأخّر عن دوره
+A|مرن|جامد|قابل للثني|سهل التغيير|مطواع
+S|أجّل|أخّر الموعد|قدّم الموعد|ألغى العمل|ثبّت الموعد`,
+`S|تقصّى|تحرّى|تكهّن|أخفى الدليل|اكتفى بالظن
+A|متّسق|متناقض|متوافق|متكامل|مرتّب
+S|وَجيز|موجز|غامض|مفصّل|مطوّل
+A|سخيّ|بخيل|كريم|جواد|كثير العطاء
+S|استهلّ|افتتح|اختتم|استأنف بعد انقطاع|أرجأ إلى الغد`,
+`A|واضح|غامض|مباشر|صريح|جليّ
+S|تضافر|تعاون|تفرّق|تنازع|انفرد بالجهد
+A|نَضِبَ المورد|وفُرَ|نفد|قلّ تدريجيًا|توقّف جريانه
+S|استدرك|صحّح ما فاته|كرّر كلامه نفسه|أنكر وقوع الخطأ|أبدى رأيًا في أمر آخر
+A|مُتقارِب|مُتباعد|مُتشابه|مُتجانس|مُتساوٍ`,
+`S|دحض الحجة|أبطلها|أيّدها بدليل|أعاد عرضها|توقّف عند مصدرها
+A|قطعيّ|احتماليّ|حاسم|جازم|غير قابل للشك
+S|استشفّ المعنى|تبيّنه من قرائن|نقله حرفيًا من المصدر|حفظ ألفاظه دون فهم|أعلنه صراحة للقارئ
+A|جوهريّ|هامشيّ|أساسيّ|محوريّ|مركزيّ
+S|استقصى|بحث بحثًا شاملًا|اختار أول نتيجة ظهرت|ترك تتبّع التفاصيل|اكتفى بمراجعة العنوان`
+],'ar');
+var VOCAB_EN=vocabBank([
+`A|big|small|round|soft|wide
+A|hot|cold|warm|dry|red
+S|dad|father|mother|brother|uncle
+A|up|down|over|high|near
+S|mom|mother|sister|cousin|aunt`,
+`S|fast|quick|late|slow|weak
+A|open|shut|empty|ready|wide
+A|old (not new)|new|red|tall|small
+S|start|begin|finish|follow|break
+A|full|empty|heavy|large|complete`,
+`S|glad|happy|tired|quiet|angry
+A|early|late|busy|short|ready
+S|quiet|silent|bright|bumpy|noisy
+A|clean|dirty|bright|clear|smooth
+S|small|little|thick|strong|high`,
+`S|easy|simple|hard to do|ready to start|quick to break
+A|safe|dangerous|well known|far away|easy to use
+S|choose|pick|make|leave|count
+A|arrive|leave|enter|stop|come
+S|finish|complete|repeat|change|carry`,
+`S|repair|fix|replace|fold|measure
+A|noisy|quiet|busy|crowded|bright
+S|reply|answer|ask|repeat|listen
+A|lend (a book)|borrow|buy|keep|show
+S|mistake|error|reason|choice|practice`,
+`S|assist|help|follow|observe|record
+A|ordinary|unusual|everyday|typical|common
+S|collect|gather|deliver|scatter|discard
+A|accept|refuse|approve|agree to|receive gladly
+S|improve|make better|keep unchanged|make smaller|make harder`,
+`A|increase|decrease|multiply|rise|expand
+S|brief|short|accurate|detailed|lengthy
+A|include|exclude|contain|mention|combine
+S|require|need|allow|offer|suggest
+A|private|public|hidden|personal|restricted`,
+`S|observe|notice|change|predict|prevent
+A|permanent|temporary|long-lasting|fixed|unchanged
+S|purchase|buy|earn|trade|lend
+A|accurate|incorrect|precise|exact|correct
+S|hesitate|pause in doubt|act without delay|give a clear answer|make a firm decision`,
+`S|reliable|dependable|adaptable|recognizable|replaceable
+A|scarce|plentiful|uncommon|limited|hard to find
+S|maintain|keep up|take apart|put aside|cut back
+A|voluntary|compulsory|optional|unpaid|independent
+S|clarify|make clearer|make longer|keep secret|state again without explaining`
+],'en');
+function logicItem(i){
+  var a,b,c,x,seq,options;
+  if(i===0){var shapes=['●','▲','■','◆'],s=shuffle(shapes);return {q:'ما الشكل التالي؟',visual:[s[0],s[1],s[0],s[1],s[0],'?'].join('  '),mcq:{options:s,answer:1}};}
+  if(i===1){var letters=shuffle(['●','▲','■','◆']);a=letters[0];b=letters[1];c=letters[2];var patterns=[[a,b,c,a,b,c,a],[a,a,b,a,a,b,a],[a,b,b,a,b,b,a]];var ix=rnd(3);seq=patterns[ix];return {q:'ما الشكل التالي؟',visual:seq.join('  ')+'  ?',mcq:{options:letters,answer:ix===1?0:1}};}
+  a=rndRange(2,9);b=rndRange(2,5);
+  if(i===2){seq=[a,a+b,a+2*b,a+3*b];x=a+4*b;}
+  if(i===3){c=rndRange(3,8);var start=8*c+a;seq=[start,start-c,start-2*c,start-3*c];x=start-4*c;}
+  if(i===4){seq=[a,a*b,a*b*b,a*b*b*b];x=a*Math.pow(b,4);}
+  if(i===5){c=b+rndRange(1,5);seq=[a,a+b,a+b+c,a+2*b+c,a+2*b+2*c];x=a+3*b+2*c;}
+  if(i===6){seq=[a,a+b,a+2*b+1,a+3*b+3,a+4*b+6];x=a+5*b+10;}
+  if(i===7){c=rndRange(15,30);var e=rndRange(6,10);seq=[a,c,a+b,c-e,a+2*b,c-2*e];x=a+3*b;return {q:'يتناوب نمطان: أحدهما يزيد والآخر ينقص. ما العدد التالي؟',visual:seq.join('، ')+'، ?',mcq:mcqNum(x,function(n){return n+rndRange(-7,7);})};}
+  if(i===8){x=a+b;seq=[a,b,x,b+x,b+2*x];x=2*b+3*x;}
+  return {q:'أي عدد يكمل النمط؟',visual:seq.join('  ·  ')+'  ·  ?',mcq:mcqNum(x,function(n){return n+rndRange(-7,7);})};
+}
+function comparison(a,b){var options=shuffle(['<','>','=','لا يمكن التحديد']);return {q:'ما العلامة المناسبة في الفراغ؟',visual:a+'   □   '+b,mcq:{options:options,answer:options.indexOf(a>b?'>':a<b?'<':'=')}};}
+function comparisonFractions(n,d,m,e){var options=shuffle(['<','>','=','لا يمكن التحديد']);return {q:'قارن بين الكسرين. ما العلامة المناسبة؟',visual:frac(n,d)+'   □   '+frac(m,e),mcq:{options:options,answer:options.indexOf(n*e>m*d?'>':n*e<m*d?'<':'=')}};}
+function senseItem(i){
+  var a,b,x,d,n,k,opts;
+  if(i===0){a=rndRange(10,89);b=a+rndRange(-4,4);return comparison(a,b);}
+  if(i===1){a=rndRange(3,25)*10+rndRange(1,9);x=Math.floor((a+5)/10)*10;return basicMath('أي مضاعف للعشرة هو الأقرب إلى العدد '+a+'؟ (عند التعادل نقرّب إلى الأعلى.)',x,[x-10,x+10,x+20]);}
+  if(i===2){a=rndRange(1,7)*100+rndRange(11,39);b=rndRange(1,5)*100+rndRange(11,39);x=100*(Math.round(a/100)+Math.round(b/100));return basicMath('قرّب '+a+' و'+b+' إلى أقرب مئة لكل منهما، ثم اجمع. ما الناتج التقريبي؟',x,[x-100,x+100,x+200]);}
+  if(i===3){d=rndRange(5,9);n=rndRange(1,d-2);return comparisonFractions(n,d,Math.max(1,Math.min(d-1,n+rndRange(-2,2))),d);}
+  if(i===4){d=rndRange(5,9);n=rndRange(2,d-3);k=shuffle(['أ','ب','ج','د']);var marks={};k.forEach(function(label,j){marks[n-1+j]=label;});opts=shuffle(k);return {q:'أي نقطة على خط الأعداد تمثّل الكسر الموضح؟',visual:frac(n,d),line:{n:d,marks:marks},mcq:{options:opts,answer:opts.indexOf(k[1])}};}
+  if(i===5){d=rndRange(3,9);var e=d+rndRange(1,4);return comparisonFractions(rndRange(1,d-1),d,rndRange(1,e-1),e);}
+  if(i===6){a=rndRange(2,8)*100+rndRange(11,39);b=rndRange(2,6)*100+rndRange(11,39);x=100*(Math.round(a/100)-Math.round(b/100));return basicMath('قرّب كلًا من '+a+' و'+b+' إلى أقرب مئة، ثم اطرح الثاني من الأول. ما الناتج؟',x,[x-100,x+100,x+200]);}
+  if(i===7){d=rndRange(5,9);n=rndRange(1,d-3);opts=shuffle([n,n+1,n+2]);return {q:'في أي ترتيب تقع الكسور من اليسار إلى اليمين على خط الأعداد؟',line:{n:d,marks:{}},visual:opts.map(function(z){return frac(z,d);}).join('  ·  '),mcq:orderFractions([n,n+1,n+2].map(function(z){return frac(z,d);}))};}
+  var offset=rndRange(0,3);var triples=[['1/4','1/3','1/2'],['1/3','1/2','2/3'],['1/5','1/4','1/3'],['1/2','2/3','3/4']];var trio=triples[offset];return {q:'رتّب هذه الكسور على خط الأعداد من اليسار إلى اليمين.',line:{n:4,marks:{}},visual:shuffle(trio).join('  ·  '),mcq:orderFractions(trio)};
+}
+function orderFractions(a){var patterns=[[0,1,2],[0,2,1],[1,2,0],[2,0,1]];var options=shuffle(patterns.map(function(p){return p.map(function(i){return a[i];}).join('  →  ');}));return {options:options,answer:options.indexOf(a.join('  →  '))};}
+/* إملاء الحروف: نقرأ اسم الحرف صراحة كي لا يحاول المتصفح تخمين حرف منفرد. */
+function letterItems(alphabet,labels,keys){return Array.from(keys).map(function(key){return {letter:key,say:labels[alphabet.indexOf(key)]};});}
+var AR_LETTERS='ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+var AR_LETTER_NAMES='أَلِف|بَاء|تَاء|ثَاء|جِيم|حَاء|خَاء|دَال|ذَال|رَاء|زَاي|سِين|شِين|صَاد|ضَاد|طَاء|ظَاء|عَيْن|غَيْن|فَاء|قَاف|كَاف|لَام|مِيم|نُون|هَاء|وَاو|يَاء'.split('|');
+function arLetters(keys){return letterItems(AR_LETTERS,AR_LETTER_NAMES,keys).map(function(x){x.say='اُكْتُبْ حَرْفَ '+x.say+'.';return x;});}
+function enLetters(keys){return Array.from(keys).map(function(k){return {letter:k,say:'Write the letter '+k.toUpperCase()+'.'};});}
+var OLD_AR_DICT=PQ_DATA_AR.dict,OLD_EN_DICT=PQ_DATA_EN.dict;
+PQ_DATA_AR.dict=[arLetters('ابدرسمهن'),arLetters('تثحخضظغق'),OLD_AR_DICT[0],OLD_AR_DICT[1],OLD_AR_DICT[4],OLD_AR_DICT[5],OLD_AR_DICT[6],OLD_AR_DICT[7],OLD_AR_DICT[8]];
+PQ_DATA_EN.dict=[enLetters('afhlmors'),enLetters('bcdgptvz'),OLD_EN_DICT[0],OLD_EN_DICT[2],OLD_EN_DICT[4],OLD_EN_DICT[5],OLD_EN_DICT[6],OLD_EN_DICT[7],OLD_EN_DICT[8]];
+
+;
+/* إعداد المدرسة التجريبي (غير رسمي). كل قيمة: [قيد التطوير، يحقق المتوقع، ممتاز، متقدم].
+   الأعمدة بالترتيب: الصف الخامس، السادس، السابع، الثامن. عدّل بعد مراجعة المعلمين وتجربة الطلاب.
+   أوصاف المستويات أدناه تربط الأرقام بما تقيسه الأسئلة بالفعل؛ ليست معايير منهج وزارة. */
+var EXPECTATIONS={
+ ar_read:   [[3,5,7,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
+ ar_aloud:  [[3,5,6,7],[3,5,7,8],[4,6,7,8],[4,6,8,9]],
+ ar_dict:   [[3,5,7,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
+ ar_listen: [[3,5,6,8],[3,5,7,8],[4,6,7,8],[4,6,8,9]],
+ ar_vocab:  [[3,5,7,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
+ en_read:   [[2,4,6,7],[3,5,6,8],[3,5,7,8],[4,6,7,9]],
+ en_aloud:  [[2,4,5,7],[2,4,6,7],[3,5,6,8],[3,5,7,8]],
+ en_dict:   [[3,4,6,7],[3,5,6,7],[3,5,7,8],[4,6,8,9]],
+ en_listen: [[2,4,5,7],[3,5,6,7],[3,5,7,8],[4,6,7,8]],
+ en_vocab:  [[2,4,5,7],[3,5,6,7],[3,5,7,8],[4,6,7,9]],
+ math_ops:  [[4,6,7,8],[4,6,8,9],[5,7,8,9],[6,7,8,9]],
+ math_word: [[3,5,6,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
+ num_sense: [[3,5,6,8],[4,6,7,8],[4,6,8,9],[5,7,8,9]],
+ logic:     [[2,4,6,7],[3,5,6,7],[3,5,7,8],[4,6,7,8]],
+ sci:       [[3,5,6,7],[4,6,7,8],[5,7,8,9],[5,7,8,9]]
+};
+/* أوصاف مختصرة لما يقيسه كل مستوى. */
+var LEVEL_SKILLS={
+ ar_read:'فهم جملة بسيطة|فهم جملتين قصيرتين|التقاط تفاصيل مرتبطة|ربط التفاصيل بالسياق|استنتاج بسيط من فقرة|ربط السبب بالنتيجة|استنتاج فكرة مدعومة من فقرة|فهم الحجج واللغة المجازية|استخلاص الفكرة والموقف من نص مطوّل',
+ ar_aloud:'قراءة جملة قصيرة مشكولة|قراءة جمل مألوفة متصلة|قراءة جمل أطول بمفردات مألوفة|قراءة وصف قصير بمفردات متنوّعة|قراءة جمل مركّبة مشكولة|قراءة تراكيب أطول ومفردات أقل شيوعًا|قراءة تراكيب متنوّعة في جمل مشكولة|قراءة جمل كثيفة بالمفردات|قراءة جمل تحليلية مركبة',
+ ar_dict:'تمييز الحروف الشائعة وكتابتها|كتابة حروف متقاربة ومتشابهة|إملاء كلمات قصيرة مألوفة|إملاء كلمات متعددة المقاطع|إملاء جمل بسيطة|إملاء جمل أطول بمفردات مألوفة|إملاء جمل وروابط لغوية متنوعة|إملاء تراكيب وكلمات هجائية أصعب|إملاء جمل مركبة تتضمن الهمزة',
+ ar_listen:'التقاط كلمة أو معلومة من جملة|التقاط تفاصيل في كلام يومي|ترتيب الأحداث أو اختيار تفصيل|فهم سبب بسيط في جملتين|ربط المعلومة بفائدتها|استنتاج سبب أو مقصد|تمييز الاستنتاج من التفاصيل|فحص تفسير أو دليل مسموع|تقييم تفسير ضمن فقرة مسموعة',
+ ar_vocab:'معاني كلمات يومية|مرادفات وأضداد شائعة|تمييز علاقات معجمية مألوفة|اختيار مرادفات وأضداد أقل شيوعًا|تمييز معان متقاربة|فهم مفردات عامة أدق|تمييز علاقات معجمية مجردة|فهم مفردات متقدمة وتراكيب قصيرة|اختيار معنى دقيق في تعبير متقدم',
+ en_read:'فهم جمل إنجليزية شديدة القصر|استخراج تفصيل مألوف|فهم رسالة أو إعلان قصير|ربط سبب بنتيجة في فقرة يومية|استخلاص فكرة أو فائدة|تفسير تغيير أو دليل بسيط|تلخيص دلالة تفصيل في فقرة|تقييم مقارنة أو قرار|استنتاج قيد أو افتراض من نص',
+ en_aloud:'قراءة جملة إنجليزية قصيرة|قراءة عبارات يومية قصيرة|قراءة جمل مألوفة متصلة|قراءة جمل بتراكيب يومية|قراءة جمل أطول ومتنوعة|قراءة جمل بأفعال ومفردات أوسع|قراءة جمل مركبة مألوفة|قراءة تراكيب مركبة ومفردات أقل شيوعًا|قراءة جمل تحليلية مطوّلة',
+ en_dict:'كتابة أحرف إنجليزية شائعة|تمييز أسماء حروف متقاربة|إملاء كلمات قصيرة مألوفة|إملاء كلمات بمقاطع وأصوات مركبة|إملاء جمل يومية قصيرة|إملاء جمل مألوفة أطول|إملاء جمل متنوعة وروابط شائعة|إملاء مفردات مدرسية أقل شيوعًا|إملاء جمل ومفردات أكاديمية',
+ en_listen:'التقاط كلمة أساسية في جملة|فهم أمر أو تفصيل يومي|فهم ترتيب أو سبب بسيط|اتباع تعليمات وتفاصيل مركبة|التقاط سبب أو شرط عملي|استنتاج غرض أو قرار|تمييز ملاحظة من تفسير|استخلاص دليل أو مقارنة من فقرة|تقييم سبب أو شرط في خطاب مسموع',
+ en_vocab:'معاني كلمات إنجليزية يومية|مرادفات وأضداد بسيطة|تمييز معان مألوفة|اختيار مرادف أو ضد في كلمات يومية أوسع|تمييز أفعال ومفردات مألوفة|تمييز مرادفات وأضداد عامة أقل شيوعًا|تمييز معنى دقيق في مفردات مدرسية|اختيار المعنى الأدق في مفردات متقدمة|تمييز معاني كلمات أكثر تجريدًا',
+ math_ops:'جمع وطرح بسيطان أو قيمة منزلية|جمع وطرح أكبر أو تقريب|حقائق الضرب أو نصف العدد|قسمة صحيحة أو كسور متكافئة|ضرب وقسمة أو تبسيط نسبة|ترتيب العمليات أو تحويل وحدة|جمع وطرح كسور أو تحويل كسر إلى عشري|أعداد عشرية أو نسب مئوية|أسس أو كسور بمقامات مختلفة',
+ math_word:'مسألة جمع أو طرح من خطوة|حساب مالي بسيط|مجموع مجموعات متساوية أو محيط مربع|توزيع متساوٍ أو مدة زمنية|مسألة متعددة الخطوات أو تحويل كتلة|حساب كمية متبقية أو تناسب|إيجاد جزء كسري من كمية|حساب خصم أو سعر بعد الخصم|سرعة ومسافة أو محيط ومساحة',
+ num_sense:'مقارنة عددين صحيحين|تقريب لأقرب عشرة|تقدير مجموع بالتقريب|مقارنة كسور بمقام واحد|تحديد كسر على خط الأعداد|مقارنة كسور بمقامات مختلفة|تقدير فرق بالتقريب|ترتيب كسور متساوية المقام|ترتيب كسور بمقامات مختلفة',
+ logic:'إكمال نمط شكلي متناوب|إكمال نمط شكلي دوري|إكمال متتالية بزيادة ثابتة|إكمال متتالية بنقص ثابت|تمييز قاعدة ضرب متكرر|متابعة زيادتين متناوبتين|استنتاج زيادات تتغير تدريجيًا|متابعة متتاليتين متداخلتين|استنتاج حد من الحدين السابقين',
+ sci:'تمييز الحواس والكائنات|التعرّف إلى وظائف الجسم والغذاء|تمييز حالات المادة وتحولاتها|ربط الكائنات بالبيئة ومصادر الطاقة|فهم دائرة بسيطة ومفاهيم النظام البيئي|ربط حركة الأرض والقوى بالظواهر|تمييز مفاهيم الخلية والكائنات الدقيقة|تمييز مفاهيم الكيمياء والوراثة|تطبيق مفاهيم علمية متعددة'
+};
+Object.keys(LEVEL_SKILLS).forEach(function(id){LEVEL_SKILLS[id]=LEVEL_SKILLS[id].split('|');});
+
+;
 /* ===== سجل المهارات ===== */
-var MAX_LEVEL=9, PASS_ACC=70, STRIKES_MAX=3;
+var MAX_LEVEL=9, READ_PASS={ar:70,en:70}, STREAK_TO_PASS=2, STRIKES_MAX=3;
 var GROUPS=[
   {id:'ar',name:'مهارات اللغة العربية'},
   {id:'en',name:'مهارات اللغة الإنجليزية'},
   {id:'math',name:'مهارات الحساب'},
-  {id:'sci',name:'مهارات العلوم'}
+  {id:'sci',name:'مهارات العلوم'},
+  {id:'think',name:'التفكير المنطقي'}
 ];
 var SKILLS=[
   {id:'ar_read',group:'ar',name:'فهم المقروء',type:'read',lang:'ar'},
   {id:'ar_aloud',group:'ar',name:'القراءة الجهرية بالمايك',type:'aloud',lang:'ar'},
   {id:'ar_dict',group:'ar',name:'الإملاء',type:'dict',lang:'ar'},
   {id:'ar_listen',group:'ar',name:'الاستماع',type:'listen',lang:'ar'},
+  {id:'ar_vocab',group:'ar',name:'المفردات العربية',type:'vocab',lang:'ar'},
   {id:'en_read',group:'en',name:'فهم المقروء بالإنجليزية',type:'read',lang:'en'},
   {id:'en_aloud',group:'en',name:'القراءة الجهرية بالإنجليزية',type:'aloud',lang:'en'},
   {id:'en_dict',group:'en',name:'الإملاء بالإنجليزية',type:'dict',lang:'en'},
   {id:'en_listen',group:'en',name:'الاستماع بالإنجليزية',type:'listen',lang:'en'},
+  {id:'en_vocab',group:'en',name:'المفردات الإنجليزية',type:'vocab',lang:'en'},
   {id:'math_ops',group:'math',name:'العمليات الحسابية',type:'mathops',lang:'ar'},
   {id:'math_word',group:'math',name:'المسائل اللفظية',type:'mathword',lang:'ar'},
+  {id:'num_sense',group:'math',name:'الحس العددي',type:'sense',lang:'ar'},
+  {id:'logic',group:'think',name:'الأنماط والمتتاليات',type:'logic',lang:'ar'},
   {id:'sci',group:'sci',name:'مفاهيم العلوم',type:'sci',lang:'ar'}
 ];
 function skillById(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)return SKILLS[i];return null;}
 function bankFor(skill){
+  if(skill.type==='vocab')return skill.lang==='ar'?VOCAB_AR:VOCAB_EN;
   if(skill.type==='read')return skill.lang==='ar'?PQ_DATA_AR.read:PQ_DATA_EN.read;
   if(skill.type==='aloud')return skill.lang==='ar'?PQ_DATA_AR.aloud:PQ_DATA_EN.aloud;
   if(skill.type==='dict')return skill.lang==='ar'?PQ_DATA_AR.dict:PQ_DATA_EN.dict;
@@ -1089,10 +1457,24 @@ function bankFor(skill){
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='login';
-function progKey(){return 'razi_prog_'+session.sid;}
-function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,achieved:0,stoppedAt:null,status:'active',used:{}};});return p;}
+function progKey(){return 'razi_prog_v8_'+session.sid;}
+function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{}};});return p;}
 function saveProg(){try{localStorage.setItem(progKey(),JSON.stringify(prog));}catch(e){}}
-function loadProg(){try{var s=localStorage.getItem(progKey());if(s){prog=JSON.parse(s);return true;}}catch(e){}prog=freshProg();return false;}
+function loadProg(){
+  try{
+    var saved=localStorage.getItem(progKey());
+    if(saved){prog=JSON.parse(saved);return true;}
+    var v7=localStorage.getItem('razi_prog_v7_'+session.sid);
+    var v6=localStorage.getItem('razi_prog_v6_'+session.sid);
+    var earlier=v7||v6||localStorage.getItem('razi_prog_v5_'+session.sid);
+    if(earlier){
+      var old=JSON.parse(earlier);prog=freshProg();
+      SKILLS.forEach(function(k){if(k.type!=='dict'&&(k.id!=='en_aloud'||v7)&&old.skills&&old.skills[k.id])prog.skills[k.id]=old.skills[k.id];});
+      saveProg();return true;
+    }
+  }catch(e){}
+  prog=freshProg();return false;
+}
 function skillState(id){return prog.skills[id];}
 function allDone(){return SKILLS.every(function(k){var s=prog.skills[k.id];return s.status==='done'||s.status==='skipped';});}
 function groupProgress(gid){
@@ -1125,12 +1507,12 @@ function checksum(str){
 }
 function makeCode(){
   var s={};SKILLS.forEach(function(k){var st=prog.skills[k.id];s[k.id]=st.status==='skipped'?'s':(st.achieved||0);});
-  var payload={v:1,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
+  var payload={v:1,r:8,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
   var json=JSON.stringify(payload);
-  return 'RAZI1-'+b64urlEncode(json)+checksum(json);
+  return 'الاسم: '+session.name+'\nالصف: '+session.cls+'\nرقم الطالب: '+session.sid+'\n'+'RAZI1-'+b64urlEncode(json)+checksum(json);
 }
 function parseCode(code){
-  code=String(code).trim();
+  code=String(code).trim().split(/\r?\n/).pop().trim();
   var m=code.match(/^RAZI1-([A-Za-z0-9\-_]+?)([A-Za-z0-9\-_]{2})$/);
   if(!m)return null;
   try{var json=b64urlDecode(m[1]);if(checksum(json)!==m[2])return null;var p=JSON.parse(json);if(!p||p.v!==1||!p.s)return null;return p;}catch(e){return null;}
@@ -1146,6 +1528,7 @@ function render(){
   else if(screen==='test')renderTest(root);
   else if(screen==='results')renderResults(root);
   else if(screen==='teacher')renderTeacher(root);
+  else if(screen==='report')renderIndividualReport(root);
   window.scrollTo(0,0);
 }
 
@@ -1200,6 +1583,7 @@ function renderLogin(root){
     loadProg();screen='home';render();
   });
   card.appendChild(startBtn);
+  card.appendChild(el('p',{cls:'note center',text:'لتجاوز كل مستوى، أجب عن سؤالين متتاليين إجابة صحيحة. إذا بدأت في النسخة السابعة، يُعاد الإملاء فقط لأن ترتيب المستويات تغيّر.'}));
   card.appendChild(el('p',{cls:'note center',text:'ملاحظة: اختبارا القراءة الجهرية والاستماع والإملاء يعملان بشكل أفضل في متصفح كروم مع سماعة ومايكروفون.'}));
   var fl=el('div',{cls:'footer-link'});
   var tl=el('button',{cls:'btn ghost',text:'دخول المعلم'});
@@ -1278,29 +1662,25 @@ function startSkill(skillId){
 }
 function pickVariant(skill,st){
   if(skill.type==='mathops'||skill.type==='mathword')return null;
-  var bank=bankFor(skill);
-  var lvlArr=bank[Math.min(st.lvl,bank.length)-1];
-  var usedArr=st.used[st.lvl]||[];
-  var avail=[];
-  for(var i=0;i<lvlArr.length;i++)if(usedArr.indexOf(i)<0)avail.push(i);
-  if(!avail.length){st.used[st.lvl]=[];avail=lvlArr.map(function(_,j){return j;});}
-  var idx=avail[rnd(avail.length)];
-  usedArr=st.used[st.lvl]||[];usedArr.push(idx);st.used[st.lvl]=usedArr;
-  return lvlArr[idx];
+  var bank=bankFor(skill), level=bank[st.lvl-1];
+  var used=st.used[st.lvl]||(st.used[st.lvl]=[]);
+  var avail=level.map(function(_,i){return i;}).filter(function(i){return !used.includes(i);});
+  var idx=avail.length?avail[rnd(avail.length)]:used.shift();
+  used.push(idx);
+  return level[idx];
 }
-function applyResult(passed){
-  var st=testCtx.st;
+function levelResult(st,passed){
   if(passed){
+    st.streak=(st.streak||0)+1;
+    if(st.streak<STREAK_TO_PASS)return;
     st.achieved=st.lvl;
     if(st.lvl>=MAX_LEVEL){st.status='done';st.stoppedAt=null;}
-    else {st.lvl++;st.strikes=0;}
+    else {st.lvl++;st.strikes=0;st.streak=0;}
   }else{
+    st.streak=0;
     st.strikes++;
     if(st.strikes>=STRIKES_MAX){st.status='done';st.stoppedAt=st.lvl;}
   }
-  saveProg();
-  if(st.status==='done'){screen='home';}
-  render();
 }
 function skipSkill(){
   var st=testCtx.st;st.status='skipped';saveProg();screen='home';render();
@@ -1308,11 +1688,13 @@ function skipSkill(){
 function testHeader(card,skill,st){
   var head=el('div',{cls:'test-head'});
   head.appendChild(el('h2',{text:skill.name}));
-  head.appendChild(el('span',{cls:'lvl-pill',text:'المستوى '+st.lvl+' من '+MAX_LEVEL+' | سؤال المستوى '+(st.strikes+1)+' من '+STRIKES_MAX}));
+  head.appendChild(el('span',{cls:'lvl-pill',text:'المستوى '+st.lvl+' من '+MAX_LEVEL}));
   card.appendChild(head);
   var mb=el('div',{cls:'pbar'});mb.appendChild(el('span'));mb.firstChild.style.width=Math.round(100*st.achieved/MAX_LEVEL)+'%';
   card.appendChild(mb);
+  card.appendChild(el('p',{cls:'note level-status',text:levelStatus(st)}));
 }
+function levelStatus(st){return 'الصحيح المتتالي: '+(st.streak||0)+' من '+STREAK_TO_PASS+' | الأخطاء في هذا المستوى: '+st.strikes+' من '+STRIKES_MAX;}
 function exitBtn(){
   var b=el('button',{cls:'btn ghost',text:'خروج من الاختبار (يُحفظ تقدمك)'});
   b.addEventListener('click',function(){saveProg();screen='home';render();});
@@ -1332,27 +1714,39 @@ function feedbackBox(ok,text){
   return el('div',{cls:'feedback '+(ok===true?'ok':ok===false?'no':'info'),text:text});
 }
 function continueBtn(passed){
-  var b=el('button',{cls:'btn big mt',text:'متابعة'});
-  b.addEventListener('click',function(){applyResult(passed);});
+  var st=testCtx.st,prev=st.lvl;
+  if(!testCtx.recorded){testCtx.recorded=true;delete st.pending;levelResult(st,passed);saveProg();}
+  var count=$('.level-status'),cleared=st.lvl!==prev||(st.status==='done'&&!st.stoppedAt);
+  if(count)count.textContent=cleared?'اجتزت المستوى '+prev+' بإجابتين صحيحتين متتاليتين.':st.status==='done'?'توقّف القياس عند المستوى '+prev+' بعد ثلاثة أخطاء.':levelStatus(st);
+  var kind=st.status==='done'?'إنهاء المهارة':cleared?'انتقل للمستوى التالي':'السؤال التالي';
+  var b=el('button',{cls:'btn big mt',text:kind});
+  b.addEventListener('click',function(){if(st.status==='done')screen='home';render();},{once:true});
   return b;
 }
-
 function renderTest(root){
   var skill=testCtx.skill,st=testCtx.st;
   var card=el('div',{cls:'main-card'});
   root.appendChild(card);
+  testCtx.recorded=false;
   testHeader(card,skill,st);
-
-  if(skill.type==='mathops'||skill.type==='mathword'){
-    var gen=(skill.type==='mathops'?MATH_OPS_GEN:MATH_WORD_GEN)[st.lvl-1]();
-    renderMCQ(card,skill,gen.q,gen.mcq);
+  var pending=st.pending;
+  if(['mathops','mathword','sense','logic'].includes(skill.type)){
+    if(!pending){
+      var fn=skill.type==='sense'?function(){return senseItem(st.lvl-1);}:skill.type==='logic'?function(){return logicItem(st.lvl-1);}:
+        (skill.type==='mathops'?MATH_OPS_GEN:MATH_WORD_GEN)[st.lvl-1], gen=fn();
+      var seen=st.mathSeen||(st.mathSeen={}),list=seen[st.lvl]||(seen[st.lvl]=[]);
+      for(var i=0;i<25&&list.includes(gen.q+'|'+(gen.visual||''));i++)gen=fn();
+      list.push(gen.q+'|'+(gen.visual||''));pending=st.pending=gen;saveProg();
+    }
+    renderMCQ(card,skill,pending.q,pending.mcq,pending.visual,pending.line);
   }else{
-    var variant=pickVariant(skill,st);
+    if(!pending){pending=st.pending={variant:pickVariant(skill,st)};saveProg();}
+    var variant=pending.variant;
     if(skill.type==='read')renderRead(card,skill,variant);
     else if(skill.type==='listen')renderListen(card,skill,variant);
     else if(skill.type==='aloud')renderAloud(card,skill,variant);
     else if(skill.type==='dict')renderDict(card,skill,variant);
-    else if(skill.type==='sci')renderMCQ(card,skill,variant.q,shuffleOpts(variant));
+    else if(skill.type==='sci'||skill.type==='vocab')renderMCQ(card,skill,variant.q,shuffleOpts(variant));
   }
   card.appendChild(exitBtn());
 }
@@ -1362,13 +1756,24 @@ function shuffleOpts(variant){ /* يعيد {options, answer} بعد خلط ال�
 }
 
 /* سؤال اختيار من متعدد واحد */
-function renderMCQ(card,skill,qText,pack){
+function renderNumberLine(spec){
+  var line=el('div',{cls:'number-line',dir:'ltr',role:'img','aria-label':'خط من صفر إلى واحد مقسّم إلى '+spec.n+' أجزاء متساوية. '+Object.entries(spec.marks).map(function(x){return 'النقطة '+x[1]+' عند التدريج '+x[0];}).join('، ')});
+  for(var i=0;i<=spec.n;i++){
+    var tick=el('span',{cls:'number-tick',text:spec.marks[i]||((i===0||i===spec.n)?(i===0?'0':'1'):'')});
+    tick.style.left=(100*i/spec.n)+'%';line.appendChild(tick);
+  }
+  return line;
+}
+function renderMCQ(card,skill,qText,pack,visual,line){
   var qb=el('div',{cls:'q-block',lang:skill.lang});
   var formula=/^[0-9(]/.test(qText)&&qText.endsWith('= ?');
   qb.appendChild(el('div',{cls:'q-text'+((skill.lang==='en'||formula)?' en':''),text:qText}));
+  if(visual)qb.appendChild(el('div',{cls:'task-visual',dir:'ltr',text:visual}));
+  if(line)qb.appendChild(renderNumberLine(line));
+  if(pack.target)pack={options:pack.options,answer:pack.options.indexOf(pack.target)};
   var answered=false;
   pack.options.forEach(function(opt,i){
-    var b=el('button',{cls:'opt'+(skill.lang==='en'?' en':''),dir:/^-?\d/.test(opt)?'ltr':skill.lang==='en'?'ltr':'rtl',text:opt});
+    var b=el('button',{cls:'opt'+(skill.lang==='en'?' en':''),dir:/^[-<>==0-9]/.test(opt)?'ltr':skill.lang==='en'?'ltr':'rtl',text:opt});
     b.addEventListener('click',function(){
       if(answered)return;answered=true;
       var ok=(i===pack.answer);
@@ -1433,23 +1838,32 @@ function renderAloud(card,skill,variant){
   var heard=el('p',{cls:'heard',dir:'auto',lang:skill.lang,text:'سيظهر كلامك هنا أثناء القراءة.'});
   var feedback=el('div',{role:'status'});
   [round,mic,status,heard,feedback].forEach(function(e){card.appendChild(e);});
-  var rec=null,attempts=0,best=0;
+  var progress=testCtx.st.pending,passAt=READ_PASS[skill.lang];
+  card.appendChild(el('p',{cls:'note center',text:'الحد المطلوب لمطابقة الكلمات: '+passAt+'٪. المحاولتان للنص نفسه تُحسبان سؤالًا واحدًا.'}));
+  if(skill.lang==='en')card.appendChild(el('p',{cls:'note center'},'نتسامح مع بعض الأصوات المتقاربة في التصحيح، مثل ',el('bdi',{dir:'ltr',text:'desk / disk'}),'.'));
+  var rec=null,attempts=progress.first?1:0,best=progress.first?progress.first.acc:0;
   function idle(){rec=null;mic.classList.remove('rec');mic.setAttribute('aria-pressed','false');mic.disabled=false;
     mic.textContent=attempts?'🎙 أعد القراءة':'🎙 بدء القراءة';}
+  function highlight(marks){
+    sentence.replaceChildren();
+    variant.trim().split(/\s+/).forEach(function(w,i){if(i)sentence.append(' ');sentence.appendChild(el(marks[i]?'span':'mark',{text:w}));});
+    round.textContent='قراءة النص: المحاولة ٢ من ٢';
+    status.textContent=marks.includes(false)?'راجع الكلمات الملوّنة التي لم يتعرّف عليها المتصفح، ثم أعد قراءة النص كاملًا.':'أعد قراءة النص من دون إضافة كلمات أخرى.';
+  }
+  if(progress.first){
+    highlight(progress.first.marks);mic.textContent='🎙 أعد القراءة';
+  }
   function score(txt){
     attempts++;idle();
     var acc=accuracy(variant,txt,skill.lang);best=Math.max(best,acc);
-    var passed=best>=PASS_ACC;
+    var passed=best>=passAt;
     heard.textContent=txt;
-    feedback.replaceChildren(feedbackBox(acc>=PASS_ACC,'مطابقة الكلمات حسب التعرّف الآلي: '+acc+'٪'+(attempts===2?' | أفضل مطابقة: '+best+'٪':'')));
+    feedback.replaceChildren(feedbackBox(acc>=passAt,'مطابقة الكلمات حسب التعرّف الآلي: '+acc+'٪'+(attempts===2?' | أفضل مطابقة: '+best+'٪':'')));
     if(acc<100&&attempts===1){
-      var marks=matchedWords(variant,txt,skill.lang);sentence.replaceChildren();
-      variant.trim().split(/\s+/).forEach(function(w,i){if(i)sentence.append(' ');sentence.appendChild(el(marks[i]?'span':'mark',{text:w}));});
-      round.textContent='قراءة النص: المحاولة ٢ من ٢';
-      status.textContent=marks.includes(false)?'راجع الكلمات الملوّنة التي لم يتعرّف عليها المتصفح، ثم أعد قراءة النص كاملًا.':'أعد قراءة النص من دون إضافة كلمات أخرى.';
+      progress.first={acc:acc,marks:matchedWords(variant,txt,skill.lang)};saveProg();highlight(progress.first.marks);
       mic.focus();return;
     }
-    mic.disabled=true;status.textContent=passed?'أحسنت!':'انتهت محاولتا هذا النص.';
+    mic.disabled=true;mic.textContent='🎙 انتهت القراءة';status.textContent=passed?'أحسنت!':'انتهت محاولتا هذا النص.';
     var next=continueBtn(passed);feedback.appendChild(next);next.focus();
   }
   function failed(err){
@@ -1479,31 +1893,43 @@ function renderDict(card,skill,variant){
     card.appendChild(feedbackBox('info','النطق غير متاح في هذا المتصفح. جرّب متصفح كروم.'));
     skipBlock(card);return;
   }
+  var isLetter=typeof variant==='object',target=isLetter?variant.letter:variant,spoken=isLetter?variant.say:variant;
   arabicAudioNotice(card,skill);
   var box=el('div',{cls:'step-card center'});
-  box.appendChild(el('p',{cls:'q-text',text:'استمع إلى ما تسمعه ثم اكتبه في المربع'}));
+  box.appendChild(el('p',{cls:'q-text',text:isLetter?'استمع إلى اسم الحرف، ثم اكتب الحرف وحده.':'استمع إلى ما تسمعه ثم اكتبه في المربع'}));
   var playBtn=el('button',{cls:'btn',text:'🔊 استمع'});
-  playBtn.addEventListener('click',function(){playAudio(playBtn,variant,skill,0.8);});
-  var slowBtn=el('button',{cls:'btn secondary',text:'🐢 ببطء'});
+  playBtn.addEventListener('click',function(){playAudio(playBtn,spoken,skill,0.8);});
+  var slowBtn=el('button',{cls:'btn secondary',text:'تشغيل ببطء'});
   slowBtn.style.marginRight='8px';
-  slowBtn.addEventListener('click',function(){playAudio(slowBtn,variant,skill,0.6);});
+  slowBtn.addEventListener('click',function(){playAudio(slowBtn,spoken,skill,0.6);});
   box.appendChild(playBtn);box.appendChild(slowBtn);
   card.appendChild(box);
   var input=el('input',{type:'text',placeholder:'اكتب هنا ما سمعتَه',spellcheck:'false',autocorrect:'off',autocomplete:'off'});
+  if(isLetter)input.placeholder='حرف واحد فقط';
   if(skill.lang==='en'){input.classList.add('en');input.dir='ltr';}
   card.appendChild(input);
   var checkBtn=el('button',{cls:'btn big mt',text:'تحقق'});
   function doCheck(){
     var val=input.value;if(!val.trim()||checkBtn.disabled)return;
-    var ok=(skill.lang==='ar'?normArDict(val):normEn(val))===(skill.lang==='ar'?normArDict(variant):normEn(variant));
+    var ok=dictationMatches(val,target,skill.lang,isLetter);
     checkBtn.disabled=true;input.disabled=true;
-    card.appendChild(feedbackBox(ok,ok?'إملاء صحيح، ممتاز!':'غير صحيح. الصحيح: «'+variant+'»'));
+    card.appendChild(feedbackBox(ok,ok?'إملاء صحيح، ممتاز!':'غير صحيح. الصحيح: «'+target+'»'));
     card.appendChild(continueBtn(ok));
   }
   checkBtn.addEventListener('click',doCheck);
   input.addEventListener('keydown',function(e){if(e.key==='Enter')doCheck();});
   card.appendChild(checkBtn);
   skipBlock(card);
+}
+
+function dictationMatches(input,target,lang,letter){
+  if(letter){
+    var value=input.trim().normalize('NFC');
+    if(lang==='en')return /^[A-Za-z]$/.test(value)&&value.toLowerCase()===target;
+    return value.replace(AR_DIAC,'').replace(/[أإآٱ]/g,'ا')===target;
+  }
+  var norm=lang==='ar'?normArDict:normEn;
+  return norm(input)===norm(target);
 }
 
 ;
@@ -1532,7 +1958,10 @@ function renderResults(root){
   var s1=el('div',{cls:'step-card'});
   var h1=el('div');h1.appendChild(el('span',{cls:'step-num',text:'١'}));h1.appendChild(el('b',{text:'انسخ كود النتيجة'}));
   s1.appendChild(h1);
-  s1.appendChild(el('div',{cls:'code-box mt',text:code}));
+  var codeLines=code.split('\n'),details=codeLines.pop();
+  var preview=el('div',{cls:'code-box mt'},el('div',{},'الاسم: ',el('bdi',{text:session.name})),el('div',{},'الصف: ',el('bdi',{dir:'ltr',text:session.cls})),el('div',{},'رقم الطالب: ',el('bdi',{dir:'ltr',text:session.sid})),el('div',{dir:'ltr',text:details}));
+  s1.appendChild(preview);
+  s1.appendChild(el('p',{cls:'note',text:'يتضمن الكود اسمك وصفك ورقمك. أرسله فقط عبر الاستبانة الخاصة التي يحددها المعلم.'}));
   var cp=el('button',{cls:'btn mt',text:'نسخ الكود'});
   cp.addEventListener('click',function(){copyText(code,cp);});
   s1.appendChild(cp);
@@ -1580,47 +2009,58 @@ function renderResults(root){
   root.appendChild(card);
 }
 function buildResultTable(){
-  var t=el('table',{cls:'report'});
-  var tr=el('tr');['المهارة','المستوى','من'].forEach(function(x){tr.appendChild(el('th',{text:x}));});
-  t.appendChild(tr);
-  SKILLS.forEach(function(k){
-    var st=prog.skills[k.id];
-    var r=el('tr');
-    r.appendChild(el('td',{text:k.name}));
-    var v=st.status==='skipped'?'—':String(st.achieved);
-    var td=el('td',{cls:'lvl-cell '+(st.status==='skipped'?'':(st.achieved>=7?'lvl-exc':st.achieved>=5?'lvl-good':st.achieved>=3?'lvl-mid':'lvl-weak')),text:st.status==='skipped'?'مُتخطًّى':v});
-    r.appendChild(td);
-    r.appendChild(el('td',{text:String(MAX_LEVEL)}));
-    t.appendChild(r);
-  });
-  return t;
+  var values={};SKILLS.forEach(function(k){var st=prog.skills[k.id];values[k.id]=st.status==='skipped'?'s':st.achieved;});
+  var grade=gradeOf(session.cls);
+  return el('div',{cls:'mt'},el('p',{cls:'note',text:gradeGuide(grade)}),skillBreakdown(values,grade,8));
 }
-
-/* ===== صفحة المعلم ===== */
-var EXP={5:{exc:7,good:5},6:{exc:8,good:6},7:{exc:8,good:6},8:{exc:9,good:7}};
-function gradeOf(cls){var m=String(cls).match(/\d+/);var g=m?parseInt(m[0],10):5;return EXP[g]?g:5;}
-function classify(level,grade){
-  if(level==='s'||level==null)return {txt:'مُتخطًّى',clsName:'lvl-mid'};
-  var e=EXP[grade];
-  if(level>=e.exc)return {txt:'ممتاز',clsName:'lvl-exc'};
-  if(level>=e.good)return {txt:'جيد',clsName:'lvl-good'};
-  if(level>=e.good-2)return {txt:'مقبول',clsName:'lvl-mid'};
-  return {txt:'يحتاج دعمًا',clsName:'lvl-weak'};
+function gradeGuide(g){
+  if(!g)return 'تعذّر تحديد الصف؛ تُعرض المستويات بلا تقدير صفي.';
+  return 'الصف '+g+' | توقعات تجريبية للمدرسة، تختلف باختلاف المهارة وليست معايير رسمية.';
 }
-function studentAvg(rec){
-  var sum=0,n=0;
-  SKILLS.forEach(function(k){var v=rec.s[k.id];if(typeof v==='number'){sum+=v;n++;}});
-  return n?sum/n:0;
+function skillBreakdown(values,grade,edition){
+  var t=el('table',{cls:'report breakdown'}),thead=el('thead'),tbody=el('tbody');
+  var tr=el('tr');['المهارة','المستوى المجتاز','مهارة مستهدفة في صفك','التقدير الصفي'].forEach(function(x){tr.appendChild(el('th',{scope:'col',text:x}));});
+  thead.appendChild(tr);t.appendChild(thead);
+  SKILLS.forEach(function(k){var v=values[k.id],c=classify(v,grade,k.id,edition), target=expectation(k.id,grade);
+    var label=k.group==='ar'&&k.id!=='ar_vocab'?k.name+' (عربي)':k.name;
+    var goal=target?describeLevel(k.id,target[1]):'—';
+    tbody.appendChild(el('tr',{},el('td',{text:label}),el('td',{dir:'ltr',text:typeof v==='number'?v+' / '+MAX_LEVEL:'—'}),el('td',{text:goal}),el('td',{cls:'lvl-cell '+c.clsName,text:c.txt})));
+  });t.appendChild(tbody);return t;
+}
+function gradeOf(cls){var key=String(cls).replace(/[٠-٩۰-۹]/g,function(d){return '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10;});var m=key.match(/^\s*(?:الصف\s+)?([5-8])(?=\D|$)/);return m?Number(m[1]):0;}
+function expectation(id,grade){return EXPECTATIONS[id]&&EXPECTATIONS[id][grade-5];}
+function describeLevel(id,level){return LEVEL_SKILLS[id]&&LEVEL_SKILLS[id][Math.max(0,Math.min(8,level-1))];}
+function classify(level,grade,id,edition){
+  if(level==='s')return {txt:'مُتخطًّى',clsName:'lvl-mid',rank:null};
+  if(!Number.isInteger(level)||level<0||level>MAX_LEVEL)return {txt:'غير مقاسة',clsName:'lvl-mid',rank:null};
+  if(edition!==8&&(id==='ar_dict'||id==='en_dict'))return {txt:'إملاء سابق؛ غير قابل للمقارنة',clsName:'',rank:null};
+  var limits=expectation(id,grade);
+  if(!limits)return {txt:'لا تقدير صفي',clsName:'',rank:null};
+  var rank=limits.filter(function(n){return level>=n;}).length;
+  return {txt:['يحتاج دعمًا','قيد التطوير','يحقق المتوقع','ممتاز','متقدم'][rank],clsName:['lvl-weak','lvl-mid','lvl-good','lvl-exc','lvl-advanced'][rank],rank:rank};
+}
+function attainment(rec){
+  var grade=gradeOf(rec.c),scores=SKILLS.map(function(k){return classify(rec.s[k.id],grade,k.id,rec.r).rank;}).filter(function(x){return x!==null;});
+  return {met:scores.filter(function(x){return x>=2;}).length,total:scores.length};
 }
 function teacherStore(){
   try{return JSON.parse(localStorage.getItem('razi_teacher')||'{}');}catch(e){return {};}
 }
 function saveTeacherStore(s){try{localStorage.setItem('razi_teacher',JSON.stringify(s));}catch(e){}}
 
+function expectationReference(){
+  var details=el('details',{cls:'mt'},el('summary',{text:'عرض جدول توقعات الصفوف والمهارات (تجريبي)'}));
+  details.appendChild(el('p',{cls:'note',text:'الأرقام هي بداية كل تقدير بالترتيب: قيد التطوير / يحقق المتوقع / ممتاز / متقدم. دون أول حد: يحتاج دعمًا. الحد الثاني يرتبط بالمهارة المكتوبة في الخانة.'}));
+  var table=el('table',{cls:'report'}),row=el('tr');
+  ['المهارة','الخامس','السادس','السابع','الثامن'].forEach(function(x){row.appendChild(el('th',{scope:'col',text:x}));});table.appendChild(row);
+  SKILLS.forEach(function(k){var r=el('tr',{},el('th',{scope:'row',text:k.name}));[5,6,7,8].forEach(function(g){var e=expectation(k.id,g);r.appendChild(el('td',{},el('bdi',{dir:'ltr',text:e.join(' / ')}),el('div',{cls:'note',text:describeLevel(k.id,e[1])})));});table.appendChild(r);});
+  var wrap=el('div',{cls:'matrix-overflow'},table);details.appendChild(wrap);return details;
+}
 function renderTeacher(root){
   var card=el('div',{cls:'main-card'});
   card.appendChild(el('h2',{text:'صفحة المعلم — تقرير النتائج'}));
   card.appendChild(el('p',{cls:'muted',text:'استورد أكواد النتائج من استبانة Microsoft Forms (الصق كل شيء، حتى لو نسخت الجدول كاملًا) وسيُبنى التقرير تلقائيًا.'}));
+  card.appendChild(expectationReference());
 
   card.appendChild(el('label',{text:'الصق الأكواد هنا (سطر لكل طالب، أو الصق تصدير الفورم كاملًا)'}));
   var ta=el('textarea',{placeholder:'RAZI1-...'});
@@ -1646,9 +2086,14 @@ function renderTeacher(root){
   }else{
     var recs=ids.map(function(k){return store[k];});
     recs.sort(function(a,b){return (a.c+a.n).localeCompare(b.c+b.n,'ar');});
-    card.appendChild(el('p',{cls:'mt',text:'عدد الطلاب: '+recs.length}));
+    card.appendChild(el('p',{cls:'mt',text:'عدد النتائج: '+recs.length}));
     card.appendChild(buildTeacherTable(recs));
-    card.appendChild(buildAnalysis(recs));
+    var versions=Array.from(new Set(recs.map(resultEdition)));
+    if(versions.length>1)card.appendChild(el('p',{cls:'note mt',text:'يُعرض تحليل كل نسخة على حدة لأن قواعد التصحيح تغيّرت.'}));
+    versions.forEach(function(v){
+      if(versions.length>1)card.appendChild(el('h3',{cls:'mt',text:'تحليل '+v}));
+      card.appendChild(buildAnalysis(recs.filter(function(r){return resultEdition(r)===v;})));
+    });
     var toolsRow=el('div',{cls:'mt'});
     var cpR=el('button',{cls:'btn secondary',text:'نسخ ملخص التقرير'});
     cpR.addEventListener('click',function(){copyText(reportText(recs),cpR);});
@@ -1667,13 +2112,14 @@ function renderTeacher(root){
   card.appendChild(back);
   root.appendChild(card);
 }
+function resultEdition(r){return r.r===8?'النسخة ٨':r.r===7?'النسخة ٧':r.r===6?'النسخة ٦':r.r===5?'النسخة ٥':'النسخ السابقة';}
 function importCodes(text){
   var found=String(text).match(/RAZI1-[A-Za-z0-9\-_]+/g)||[];
   var store=teacherStore();var okN=0,badN=0;
   found.forEach(function(code){
     var rec=parseCode(code);
     if(!rec){badN++;return;}
-    var key=rec.i+'|'+rec.c;
+    var key=rec.i+'|'+rec.c+(rec.r===8?'|8':rec.r===7?'|7':rec.r===6?'|6':rec.r===5?'|5':'');
     if(!store[key]||String(rec.d)>=String(store[key].d)){store[key]=rec;}
     okN++;
   });
@@ -1685,21 +2131,20 @@ function buildTeacherTable(recs){
   var wrap=el('div');wrap.style.overflowX='auto';
   var t=el('table',{cls:'report'});
   var tr=el('tr');
-  ['الطالب','الصف'].concat(SKILLS.map(function(k){return k.name;})).concat(['المتوسط','التقدير العام']).forEach(function(x){tr.appendChild(el('th',{text:x}));});
+  ['الطالب','الصف','النسخة'].concat(SKILLS.map(function(k){return k.name;})).concat(['مهارات حققت المتوقع','تقرير فردي']).forEach(function(x){tr.appendChild(el('th',{text:x}));});
   t.appendChild(tr);
   recs.forEach(function(rec){
     var g=gradeOf(rec.c);
     var r=el('tr');
-    r.appendChild(el('td',{text:rec.n}));r.appendChild(el('td',{text:rec.c}));
+    r.appendChild(el('td',{text:rec.n}));r.appendChild(el('td',{text:rec.c}));r.appendChild(el('td',{text:rec.r===8?'٨':rec.r===7?'٧':rec.r===6?'٦':rec.r===5?'٥':'سابقة'}));
     SKILLS.forEach(function(k){
-      var v=rec.s[k.id];
-      var c=classify(v==='s'?'s':v,g);
-      r.appendChild(el('td',{cls:'lvl-cell '+c.clsName,text:v==='s'?'—':String(v==null?'؟':v)}));
+      var v=rec.s[k.id],c=classify(v,g,k.id,rec.r);
+      r.appendChild(el('td',{cls:'lvl-cell '+c.clsName,text:c.txt,title:typeof v==='number'?'المستوى المجتاز: '+v:'لا يوجد مستوى مجتاز'}));
     });
-    var avg=studentAvg(rec);
-    r.appendChild(el('td',{text:avg.toFixed(1)}));
-    var oc=classify(Math.round(avg),g);
-    r.appendChild(el('td',{cls:'lvl-cell '+oc.clsName,text:oc.txt}));
+    var a=attainment(rec);r.appendChild(el('td',{dir:'ltr',text:a.total?a.met+' / '+a.total:'—'}));
+    var detail=el('button',{cls:'btn secondary report-open',text:'فتح التقرير'});
+    detail.addEventListener('click',function(){selectedReport=rec;screen='report';render();});
+    r.appendChild(el('td',{},detail));
     t.appendChild(r);
   });
   wrap.appendChild(t);
@@ -1707,67 +2152,22 @@ function buildTeacherTable(recs){
   return wrap;
 }
 function buildAnalysis(recs){
-  var box=el('div',{cls:'analysis-box'});
-  box.appendChild(el('h4',{text:'التحليل الذكي للمستويات'}));
-  var ul=el('ul');
-
-  var perSkill=SKILLS.map(function(k){
-    var vals=recs.map(function(r){return r.s[k.id];}).filter(function(v){return typeof v==='number';});
-    var avg=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
-    return {name:k.name,avg:avg,n:vals.length};
-  });
-  var byGrade={};
-  recs.forEach(function(r){var g=gradeOf(r.c);(byGrade[g]=byGrade[g]||[]).push(r);});
-
-  var sorted=perSkill.slice().sort(function(a,b){return a.avg-b.avg;});
-  box.appendChild(el('p',{text:'متوسط مستوى الصفوف في كل مهارة (من '+MAX_LEVEL+'):'}));
-  perSkill.forEach(function(s){ul.appendChild(el('li',{text:s.name+': '+s.avg.toFixed(1)+(s.n?'':' (لا بيانات)')}));});
-  box.appendChild(ul);
-  box.appendChild(el('p',{cls:'mt',text:'أضعف ثلاث مهارات على مستوى المدرسة: '+sorted.slice(0,3).map(function(s){return s.name+' ('+s.avg.toFixed(1)+')';}).join('، ')+'. يُنصح بالتركيز عليها في الخطط العلاجية.'}));
-
-  var ul2=el('ul');
-  Object.keys(byGrade).sort().forEach(function(g){
-    var arr=byGrade[g],exc=0,good=0,weak=0;
-    arr.forEach(function(r){
-      var c=classify(Math.round(studentAvg(r)),parseInt(g,10));
-      if(c.txt==='ممتاز')exc++;else if(c.txt==='يحتاج دعمًا')weak++;else good++;
-    });
-    ul2.appendChild(el('li',{text:'الصف '+g+': '+arr.length+' طالبًا — ممتاز: '+exc+'، جيد/مقبول: '+good+'، يحتاج دعمًا: '+weak+'. (توقعات الصف '+g+': ممتاز ≥ '+EXP[g].exc+' مستويات، جيد ≥ '+EXP[g].good+')'}));
-  });
-  box.appendChild(ul2);
-
-  var support=recs.map(function(r){
-    var g=gradeOf(r.c);
-    var weakSkills=SKILLS.filter(function(k){var v=r.s[k.id];return typeof v==='number'&&v<EXP[g].good;}).map(function(k){return k.name;});
-    return {r:r,weak:weakSkills};
-  }).filter(function(x){return x.weak.length>=3;});
-  if(support.length){
-    box.appendChild(el('p',{cls:'mt',text:'طلاب يحتاجون خطة دعم (ضعف في ٣ مهارات فأكثر):'}));
-    var ul3=el('ul');
-    support.forEach(function(x){ul3.appendChild(el('li',{text:x.r.n+' ('+x.r.c+'): '+x.weak.join('، ')}));});
-    box.appendChild(ul3);
-  }
-
-  var highlights=recs.map(function(r){
-    var best=null,worst=null;
-    SKILLS.forEach(function(k){var v=r.s[k.id];if(typeof v!=='number')return;
-      if(!best||v>best.v)best={n:k.name,v:v};if(!worst||v<worst.v)worst={n:k.name,v:v};});
-    return best&&worst&&best.v!==worst.v?r.n+': الأقوى في '+best.n+' ('+best.v+')، والأضعف في '+worst.n+' ('+worst.v+')':null;
-  }).filter(Boolean);
-  if(highlights.length){
-    box.appendChild(el('p',{cls:'mt',text:'لمحة فردية:'}));
-    var ul4=el('ul');
-    highlights.slice(0,30).forEach(function(sx){ul4.appendChild(el('li',{text:sx}));});
-    box.appendChild(ul4);
-  }
+  var box=el('div',{cls:'analysis-box'},el('h4',{text:'التحليل مقابل توقعات الصف'}));
+  var rows=SKILLS.map(function(k){
+    var ranks=recs.map(function(r){return classify(r.s[k.id],gradeOf(r.c),k.id,r.r).rank;}).filter(function(r){return r!==null;});
+    return {k:k,n:ranks.length,under:ranks.filter(function(r){return r<2;}).length};
+  }).filter(function(x){return x.n;}).sort(function(a,b){return b.under/b.n-a.under/a.n||b.under-a.under;});
+  if(!rows.length){box.appendChild(el('p',{text:'لا توجد نتائج قابلة للتقدير حسب الصف.'}));return box;}
+  box.appendChild(el('p',{text:'عدد النتائج دون المتوقع في كل مهارة، من النتائج القابلة للمقارنة:'}));
+  var ul=el('ul');rows.forEach(function(x){ul.appendChild(el('li',{text:x.k.name+': '+x.under+' من '+x.n}));});box.appendChild(ul);
   return box;
 }
 function reportText(recs){
-  var lines=['تقرير منصة مدرسة الرازي لقياس المهارات','عدد الطلاب: '+recs.length,''];
+  var lines=['تقرير منصة مدرسة الرازي لقياس المهارات','عدد النتائج: '+recs.length,''];
   recs.forEach(function(r){
-    var g=gradeOf(r.c);var avg=studentAvg(r);var oc=classify(Math.round(avg),g);
-    lines.push(r.n+' ('+r.c+') — المتوسط: '+avg.toFixed(1)+'/'+MAX_LEVEL+' — '+oc.txt);
-    SKILLS.forEach(function(k){var v=r.s[k.id];lines.push('  - '+k.name+': '+(v==='s'?'مُتخطًّى':v));});
+    var g=gradeOf(r.c),a=attainment(r);
+    lines.push(r.n+' ('+r.c+' | '+resultEdition(r)+') | مهارات حققت المتوقع: '+(a.total?a.met+' من '+a.total:'غير متاحة'));
+    SKILLS.forEach(function(k){var v=r.s[k.id];lines.push('  - '+k.name+': '+classify(v,g,k.id,r.r).txt+(Number.isInteger(v)?' ('+v+'/9)':''));});
     lines.push('');
   });
   return lines.join('\n');
@@ -1784,7 +2184,7 @@ function demoSetup(){
       {v:1,c:'5-1',n:'آدم فارس النجار',i:'20260001002',d:'2026-12-11',s:{ar_read:4,ar_aloud:3,ar_dict:3,ar_listen:5,en_read:2,en_aloud:2,en_dict:2,en_listen:3,math_ops:6,math_word:4,sci:5}},
       {v:1,c:'8-1',n:'طالب تجريبي رابع',i:'20260001006',d:'2026-12-11',s:{ar_read:9,ar_aloud:8,ar_dict:7,ar_listen:9,en_read:7,en_aloud:6,en_dict:6,en_listen:7,math_ops:9,math_word:8,sci:8}}
     ];
-    var store={};samples.forEach(function(r){store[r.i+'|'+r.c]=r;});saveTeacherStore(store);
+    var store=teacherStore();samples.forEach(function(r){if(!store[r.i+'|'+r.c])store[r.i+'|'+r.c]=r;});saveTeacherStore(store);
     screen='teacher';return true;
   }
   session={cls:'5-1',name:'طالب تجريبي أول',sid:'20240000001'};
@@ -1811,6 +2211,54 @@ window.addEventListener('DOMContentLoaded',function(){
   if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}
   if(!demoSetup())render();else render();
 });
+
+/* التقرير الفردي وخطة الدعم القابلة للطباعة. */
+var selectedReport=null;
+var REMEDIAL={
+ ar_read:['قراءة جمل قصيرة ثم الإجابة: من؟ أين؟ ماذا؟','٤ إجابات صحيحة من ٥ على نصوص جديدة قصيرة.'],
+ ar_aloud:['قراءة نموذج مع المعلم، ثم إعادة جملة مضبوطة بالشكل مع الوقف بين الكلمات.','يُطابق الطالب ٧ من ١٠ كلمات يراجعها المعلم مباشرة.'],
+ ar_dict:['إملاء خمس كلمات مألوفة، ثم مراجعة الفروق وكتابتها في جمل قصيرة.','٤ كلمات صحيحة من ٥ في إملاء جديد.'],
+ ar_listen:['استمع لجمل قصيرة بصوت المعلم، وأعد ذكر معلومة مسموعة قبل حل السؤال.','٤ إجابات صحيحة من ٥ بعد الاستماع.'],
+ ar_vocab:['كوّن أزواجًا من المرادفات والأضداد، ثم ضع كلمتين في جملتين.','٤ علاقات صحيحة من ٥ لكلمات غير مكررة.'],
+ en_read:['اقرأ جملة إنجليزية قصيرة وحدد الكلمة التي تحمل الإجابة.','٤ إجابات صحيحة من ٥ على جمل جديدة.'],
+ en_aloud:['استمع إلى نموذج قصير، اقرأ معه، ثم اقرأ وحدك بسرعة مريحة.','يطابق المعلم ٧ من ١٠ كلمات بصرف النظر عن اللكنة.'],
+ en_dict:['استمع إلى كلمات قصيرة، جزّئها إلى أصوات، ثم اكتبها وراجع الحروف.','٤ كلمات صحيحة من ٥ من النمط الصوتي نفسه.'],
+ en_listen:['استمع لجمل يومية قصيرة وحدد الشخص أو المكان أو الفعل المذكور.','٤ إجابات صحيحة من ٥ على تعليمات جديدة.'],
+ en_vocab:['طابق خمس كلمات مألوفة مع مرادفاتها أو أضدادها واستخدمها في سياق.','٤ علاقات صحيحة من ٥ في تطبيق جديد.'],
+ math_ops:['مثّل العمليات بمكعبات أو على خط الأعداد، ثم اكتب العملية وتحقق بالتقدير.','حل ٤ من ٥ عمليات من المستوى التالي مع توضيح خطوة.'],
+ math_word:['ضع خطًا تحت المطلوب والأعداد، ارسم نموذجًا، ثم اختر العملية.','حل ٤ من ٥ مسائل قصيرة مع تفسير الاختيار.'],
+ num_sense:['رتّب أعدادًا أو كسورًا على خط أعداد، ثم قدّر الناتج قبل الحساب.','صنّف أو قدّر ٤ حالات صحيحة من ٥.'],
+ logic:['أكمل نمطًا بسيطًا، ثم اشرح قاعدته قبل تمديده ثلاث خطوات.','أكمل ٤ أنماط جديدة من ٥ مع شرح القاعدة.'],
+ sci:['صنّف أمثلة من الحياة اليومية، ثم اربط كل مثال بالمفهوم العلمي الذي يوضحه.','٤ تصنيفات صحيحة من ٥ مع ذكر سبب واحد.']
+};
+function remedialSkills(rec,grade){
+  return SKILLS.filter(function(k){var rank=classify(rec.s[k.id],grade,k.id,rec.r).rank;return rank!==null&&rank<2;})
+    .sort(function(a,b){
+      var rankA=classify(rec.s[a.id],grade,a.id,rec.r).rank,rankB=classify(rec.s[b.id],grade,b.id,rec.r).rank;
+      return rankA-rankB||(expectation(b.id,grade)[1]-rec.s[b.id])-(expectation(a.id,grade)[1]-rec.s[a.id]);
+    }).slice(0,3);
+}
+function renderIndividualReport(root){
+  if(!selectedReport){screen='teacher';render();return;}
+  var rec=selectedReport,grade=gradeOf(rec.c),weak=remedialSkills(rec,grade);
+  var panel=el('div',{cls:'main-card report-page'}),actions=el('div',{cls:'report-actions'});
+  var back=el('button',{cls:'btn secondary',text:'رجوع إلى النتائج'}),print=el('button',{cls:'btn',text:'طباعة A4 / حفظ PDF'});
+  back.addEventListener('click',function(){screen='teacher';render();});print.addEventListener('click',function(){window.print();});
+  actions.append(back,print);panel.appendChild(actions);
+  panel.appendChild(el('p',{cls:'report-kicker',text:'مدرسة الرازي | قياس المهارات'}));
+  panel.appendChild(el('h2',{text:'تقرير الطالب وخطة الدعم'}));
+  panel.appendChild(el('p',{cls:'report-meta'},'الاسم: ',el('bdi',{text:rec.n}),' | الصف: ',el('bdi',{dir:'ltr',text:rec.c}),' | رقم الطالب: ',el('bdi',{dir:'ltr',text:rec.i})));
+  panel.appendChild(el('p',{cls:'note'},'تاريخ القياس: ',el('bdi',{dir:'ltr',text:rec.d}),' | '+resultEdition(rec)+' | تقرير مدرسي خاص'));
+  panel.appendChild(el('p',{cls:'note',text:gradeGuide(grade)}));
+  panel.appendChild(skillBreakdown(rec.s,grade,rec.r));
+  var plan=el('section',{cls:'remedial-plan'},el('h3',{text:'خطة علاجية مقترحة'}));
+  if(weak.length){
+    plan.appendChild(el('p',{cls:'note',text:'مدة مقترحة: أسبوعان، ثلاث جلسات قصيرة أسبوعيًا، ثم قياس جديد. تُراجع الأولويات مع المعلم.'}));
+    weak.forEach(function(k){var planText=REMEDIAL[k.id];plan.appendChild(el('div',{cls:'remedial-row'},el('b',{},k.name+' (',el('bdi',{dir:'ltr',text:rec.s[k.id]+' / '+MAX_LEVEL}),')'),el('p',{text:'الخطوة التالية: '+describeLevel(k.id,rec.s[k.id]+1)+'؛ هدف الصف: '+describeLevel(k.id,expectation(k.id,grade)[1])+'.'}),el('p',{text:'نشاط: '+((k.id==='ar_dict'||k.id==='en_dict')&&rec.s[k.id]<2?'استمع إلى أسماء حروف من مجموعات متقاربة واكتب حرفًا واحدًا في كل مرة.':planText[0])}),el('p',{text:'مؤشر المتابعة: '+((k.id==='ar_dict'||k.id==='en_dict')&&rec.s[k.id]<2?'كتابة ٤ حروف صحيحة من أصل ٥ في إملاء جديد.':planText[1])})));});
+  }else plan.appendChild(el('p',{cls:'note',text:'لا تظهر مهارة قابلة للمقارنة دون توقعات الصف. استكمل المهارات غير المقاسة عند الإمكان.'}));
+  if(SKILLS.some(function(k){return typeof rec.s[k.id]!=='number';}))plan.appendChild(el('p',{cls:'note',text:'المهارات المُتخطّاة أو غير الموجودة في نتيجة قديمة لا تُعدّ نقاط ضعف؛ يُنصح باستكمال تقييمها.'}));
+  panel.appendChild(plan);root.appendChild(panel);
+}
 
 </script>
 </body>
