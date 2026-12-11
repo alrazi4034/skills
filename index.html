@@ -6,7 +6,7 @@
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin:12px 0}
 .mu{color:var(--mu);font-size:15px}.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px}
 label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:var(--ink)}
-.btn{font:700 17px "Segoe UI",Tahoma,Arial,sans-serif;border:0;border-radius:12px;padding:12px 22px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ac2)}
+.btn{font:700 17px inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 22px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ac2)}
 .btn:disabled{opacity:.4;cursor:not-allowed}.btn.lt{background:#fff;color:var(--ink);border:2px solid var(--ln);box-shadow:none}.wide{width:100%;margin-top:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.dots{display:flex;gap:4px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--ln)}.dots i.ok{background:var(--ac)}.dots i.now{background:#d9a521}
 .passage{font-size:21px;line-height:2.1;background:#fff;border-inline-start:6px solid var(--ac);padding:12px 16px;border-radius:10px}
@@ -16,6 +16,8 @@ label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{widt
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:start}.ok{color:var(--gd)}.no{color:var(--rd)}
 .code{direction:ltr;text-align:left;font:12px ui-monospace,monospace;background:#f1efe8;border:2px dashed #b8ad92;border-radius:12px;padding:10px;word-break:break-all;max-height:130px;overflow:auto;user-select:all}
 .lang{background:none;border:1px solid var(--ln);border-radius:99px;padding:3px 12px;cursor:pointer;font:inherit;font-size:14px}
+
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.nav a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;font-size:15px}.nav a.on{border-color:var(--ac);background:#e6f4f1;font-weight:700}
 @media print{.noprint{display:none!important}}
 </style><script src="students.js" charset="utf-8"></script>
 <script>document.write('<script src="skills-settings.js?v='+Date.now()+'" charset="utf-8"><\/script>');</script></head><body><div id="app"></div>
@@ -46,14 +48,14 @@ const BANDS=[[90,'ذكي','مفكّر ذكي','Smart thinker','#6d28d9'],[80,'أ
   [0,'ضعيف','يحتاج مزيداً من التدريب','Needs more practice','#b91c1c']];
 const bandOf=v=>BANDS.find(b=>v>=b[0]);
 /* adaptive engine: 12 levels, parallel forms; wrong -> a DIFFERENT form of the same level;
-   level failed = all forms wrong; stop after 2 CONSECUTIVE failed levels */
-const NL=12,STOP=2;
-const newState=(cls,name)=>({cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
+   level failed = all forms wrong; stop after STOP failed level(s): a level fails when ALL its forms are wrong, so with STOP=1 two consecutive wrong answers end the skill */
+const NL=12,STOP=1;
+const newState=(cls,name,nl)=>({nl:nl||NL,cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
 const pickForm=(S,n)=>{const f=[...Array(n).keys()].filter(i=>!S.used.includes(i));return f[Math.floor(Math.random()*f.length)]};
 function step(S,ok,n){S.high=Math.max(S.high,S.lv);
   if(ok){S.passed++;S.failRun=0;S.lv++;S.used=[]}
   else{S.used.push(S.cur);if(S.used.length>=n){S.failed.push(S.lv);S.failRun++;S.used=[];S.lv++;if(S.failRun>=STOP){S.done=true;S.stop='fail2'}}}
-  if(S.lv>NL)S.done=true;S.cur=null}
+  if(S.lv>(S.nl||NL))S.done=true;S.cur=null}
 
 /* ===== BANK: Arabic reading. o[0] is ALWAYS the correct option (shuffled at run time). 12 levels x 2 forms (A,B) ===== */
 const SKILLS={ar_read:{ic:'📖',ar:'القراءة والفهم بالعربية',en:'Arabic reading',levels:[
@@ -70,6 +72,19 @@ const SKILLS={ar_read:{ic:'📖',ar:'القراءة والفهم بالعربي�
 /*11 فهم المثل والعنوان*/[{p:'«القطرةُ بعدَ القطرةِ تصنعُ نهراً»، هكذا قالَ الجدُّ لحفيدِهِ وهو يضعُ في حصّالتِهِ درهماً كلَّ يومٍ.',q:'ماذا يقصدُ الجدُّ بقولِهِ؟',o:['القليل المتواصل يصبح كثيراً','الأنهار تبدأ من المطر','يجب ألا نضيّع الماء','الحصّالة تحمي النقود']},{p:'لا يصلُ المرءُ إلى القمةِ بالحظِّ وحدَهُ؛ فكلُّ ناجحٍ بدأَ بخطوةٍ صغيرةٍ ثم واصلَ العملَ كلَّ يومٍ دونَ استسلامٍ.',q:'ما العنوانُ الأنسبُ لهذا النص؟',o:['النجاح يحتاج إلى مثابرة','فوائد الحظ','رحلة إلى القمة','الخطوات الصغيرة في الرياضة']}],
 /*12 التفكير الناقد*/[{p:'يقولُ بعضُهم إنَّ الألعابَ الإلكترونيةَ مضيعةٌ للوقتِ. غيرَ أنَّ دراساتٍ تشيرُ إلى أنَّ بعضَها ينمّي سرعةَ التفكيرِ والتركيزَ إذا استُخدمتْ باعتدالٍ.',q:'أيُّ عبارةٍ تعبّرُ عن رأيِ الكاتبِ؟',o:['فوائد الألعاب مشروطة بالاعتدال','الألعاب كلها مضرة','الألعاب أفضل من الدراسة','لا علاقة للألعاب بالتفكير']},{p:'تعلّمُ لغةٍ جديدةٍ لا يعني حفظَ الكلماتِ فقط؛ فمَن يتحدثُ بها ويقرأُ بها كلَّ يومٍ يتقدّمُ أسرعَ ممّن يكتفي بالحفظِ.',q:'ما الفكرةُ التي يدعمُها الكاتب؟',o:['الممارسة اليومية أهم من الحفظ وحده','الحفظ يكفي لإتقان اللغة','تعلم اللغات صعب جداً','الكلمات الجديدة غير مهمة']}]
 ]}};
+
+SKILLS.ar_mic={ic:'🎤',ar:'القراءة بالميكروفون (عربي)',en:'Reading aloud (Arabic)',lang:'ar-SA',dir:'rtl',levels:[[{t:'أحب مدرستي وأحب معلمي.'},{t:'تلعب القطة في الحديقة.'}],
+[{t:'في الصباح أذهب مع أخي إلى المدرسة بالحافلة.'},{t:'تحب أمي أن تزرع الورود الجميلة في حديقة بيتنا.'}],
+[{t:'يخرج الطلاب من الصف وقت الاستراحة ويشترون الطعام من المقصف، ثم يلعبون في الساحة.'},{t:'تشرق الشمس كل صباح فتضيء الأرض، ويستيقظ الناس ليبدؤوا يومهم بنشاط وأمل.'}],
+[{t:'تعد دولة الإمارات العربية المتحدة بلداً جميلاً يجمع بين الصحراء والبحر والجبال، ويعيش فيه أناس من جنسيات كثيرة بمحبة وسلام.'},{t:'كان الجد يجلس كل مساء تحت شجرة النخيل ويحكي لأحفاده قصصاً عن الماضي، وكانوا يصغون إليه باهتمام كبير.'}],
+[{t:'يحتاج الإنسان إلى الماء ليعيش، فهو يشربه ويستعمله في الغسيل والزراعة والصناعة، ولذلك يجب علينا أن نحافظ عليه ولا نسرف في استعماله، فهو نعمة عظيمة من الله.'},{t:'تعلمت من والدي أن الصدق أساس كل خير، فمن صدق في قوله وعمله أحبه الناس واحترموه، ومن كذب فقد ثقة الآخرين وصعب عليه أن يستعيدها مرة أخرى بسهولة.'}],
+[{t:'في رحلة مدرسية إلى المتحف الوطني شاهد الطلاب آثاراً قديمة وأدوات كان يستخدمها الناس قبل مئات السنين، وسأل كثير منهم المرشد عن حياة الأجداد، فأجابهم بأسلوب شيق جعلهم يرغبون في معرفة المزيد عن تاريخ بلادهم العريق.'},{t:'ليس العلم بكثرة الحفظ وحده، بل بالفهم والتطبيق، فالطالب الذي يقرأ بتأمل ويربط ما يتعلمه بحياته اليومية يتقدم أسرع من غيره، ويصبح قادراً على حل المشكلات التي تواجهه في المدرسة وخارجها بثقة وهدوء.'}]]};
+SKILLS.en_mic={ic:'🎤',ar:'القراءة بالميكروفون (إنجليزي)',en:'Reading aloud (English)',lang:'en-US',dir:'ltr',levels:[[{t:'I like my school.'},{t:'The cat sits in the garden.'}],
+[{t:'Every morning I go to school with my brother by bus.'},{t:'My mother likes to grow beautiful flowers in our garden.'}],
+[{t:'The students leave the classroom at break time and buy food from the shop, then they play in the yard.'},{t:'The sun rises every morning and gives light to the earth, so people wake up and start their day.'}],
+[{t:'The United Arab Emirates is a beautiful country with deserts, seas and mountains, and people from many nations live there together in peace.'},{t:'Every evening the grandfather sat under the palm tree and told his grandchildren stories about the past, and they listened with great interest.'}],
+[{t:'People need water to live. We drink it and use it for washing, farming and industry, so we must protect it and never waste it, because it is a precious gift.'},{t:'My father taught me that honesty is the beginning of all good things. People trust and respect an honest person, but someone who lies loses trust and finds it hard to win it back.'}],
+[{t:'On a school trip to the national museum, the students saw ancient tools that people used hundreds of years ago. Many of them asked the guide about the life of their grandparents, and his lively answers made them want to learn more about their history.'},{t:'Learning is not only about memorizing facts. A student who reads carefully and connects new ideas to daily life improves faster, and becomes able to solve problems at school and outside it with confidence and calm.'}]]};
 const itemId=(k,L,F)=>k+'.'+L+'.'+'AB'[F];
 const itemOf=id=>{const [k,L,F]=id.split('.');const s=SKILLS[k];return s&&s.levels[L-1]?s.levels[L-1]['AB'.indexOf(F)]:null};
 
@@ -77,15 +92,15 @@ const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let LANG='ar',ST=null,CODE=null,T0=0,SEL=null,ORDER=[];
 const UI={ar:{school:'مدرسة الرازي للبنين',title:'منصة قياس المهارات',sub:'القراءة والفهم بالعربية',cls:'الصف والشعبة',name:'اسمك',pin:'رمز الصف (PIN)',choose:'— اختر —',start:'ابدأ',
- rules:['اقرأ كل نص بتركيز ثم أجب عن السؤال.','تبدأ الأسئلة سهلة وتصعب تدريجياً.','إذا أخطأت فسيظهر لك نص آخر في المستوى نفسه.','لا يمكن الرجوع إلى سؤال سابق. لا بأس إن توقف الاختبار، المهم أن تحاول بنفسك.'],
+ rules:['اقرأ كل نص بتركيز ثم أجب عن السؤال.','تبدأ الأسئلة سهلة وتصعب تدريجياً.','إذا أخطأت فسيظهر لك نص آخر في المستوى نفسه.','إذا أخطأت في النص الثاني أيضاً يتوقف الاختبار. لا يمكن الرجوع إلى سؤال سابق، والمهم أن تحاول بنفسك.'],
  wrong:'الرمز غير صحيح',notset:'لم يضبط المعلم رمز هذا الصف بعد',closed:'الاختبار مغلق لهذا الصف',lvl:'المستوى',of:'من',confirm:'تأكيد الإجابة',pick:'اختر إجابة أولاً',
- done:'أحسنت! انتهى الاختبار',score:'مؤشرك',corr:'الإجابات الصحيحة',high:'أعلى مستوى وصلتَ إليه',stopped:'توقف التقييم لأنك لم تجتز مستويين متتاليين، وهذا يحدد مستواك الحالي في المهارة.',
+ done:'أحسنت! انتهى الاختبار',score:'مؤشرك',corr:'الإجابات الصحيحة',high:'أعلى مستوى وصلتَ إليه',stopped:'توقف التقييم لأنك أخطأت في سؤالين متتاليين، وهذا يحدد مستواك الحالي في المهارة.',
  notiq:'هذه ليست نتيجة ذكاء (IQ) معيارية؛ إنها مؤشر أداء داخلي لمدرستنا اليوم، ويتحسن مع التدريب.',ans:'إجاباتك',yours:'إجابتك',copy:'نسخ النتيجة',copied:'تم النسخ ✔',
  s1:'1) انسخ النتيجة',s2:'2) افتح النموذج والصقها ثم اضغط إرسال',openf:'فتح النموذج',noform:'لم يُضَف رابط النموذج بعد، اسأل معلمك.',demo:'⚠️ ملف students.js غير موجود، تظهر أسماء تجريبية.'},
 en:{school:'Al Razi Boys School',title:'Skills Assessment',sub:'Arabic reading & comprehension',cls:'Class',name:'Your name',pin:'Class code (PIN)',choose:'— choose —',start:'Start',
- rules:['Read each text carefully, then answer the question.','Questions start easy and get harder.','If you make a mistake, you get another text at the same level.','You cannot go back. If the test stops, that is fine: just try your best on your own.'],
+ rules:['Read each text carefully, then answer the question.','Questions start easy and get harder.','If you make a mistake, you get another text at the same level.','If you get the second text wrong too, the test stops. You cannot go back: just try your best on your own.'],
  wrong:'Wrong code',notset:'Your teacher has not set the code for this class yet',closed:'The test is closed for this class',lvl:'Level',of:'of',confirm:'Confirm answer',pick:'Choose an answer first',
- done:'Well done! The test is finished',score:'Your indicator',corr:'Correct answers',high:'Highest level reached',stopped:'The assessment stopped because two levels in a row were not passed. This shows your current level in this skill.',
+ done:'Well done! The test is finished',score:'Your indicator',corr:'Correct answers',high:'Highest level reached',stopped:'The assessment stopped because two questions in a row were answered wrongly. This shows your current level in this skill.',
  notiq:'This is not a standardised IQ score. It is an internal school performance indicator for today, and it improves with practice.',ans:'Your answers',yours:'Your answer',copy:'Copy result',copied:'Copied ✔',
  s1:'1) Copy the result',s2:'2) Open the form, paste it and press Submit',openf:'Open the form',noform:'The form link has not been added yet. Ask your teacher.',demo:'⚠️ students.js not found: demo names shown.'}};
 const t=k=>UI[LANG][k];
@@ -96,7 +111,7 @@ if(!ROSTER||!Object.keys(ROSTER).length){DEMO=true;ROSTER={'5-1':['طالب تج
 const CLASSES=Object.keys(ROSTER).filter(c=>{const g=+(String(c).match(/\d+/)||[0])[0];return g>=5&&g<=8}).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const langBtn=()=>`<button class="lang noprint" id="lg">${LANG==='ar'?'English':'العربية'}</button>`;
 function screenStart(){setLang(LANG);
-  app.innerHTML=`<div class="top"><span class="badge">${t('school')}</span>${langBtn()}</div><h1>🧠 ${t('title')}</h1><p class="mu">${t('sub')}</p>
+  app.innerHTML=`<div class="nav noprint"><a href="index.html" class="on">📖 قراءة وفهم · Reading</a><a href="skills-mic.html">🎤 قراءة بالميكروفون · Reading aloud</a></div><div class="top"><span class="badge">${t('school')}</span>${langBtn()}</div><h1>🧠 ${t('title')}</h1><p class="mu">${t('sub')}</p>
   <div class="card">${DEMO?`<p class="err">${t('demo')}</p>`:''}<label>${t('cls')}</label><select id="cls"><option value="">${t('choose')}</option>${CLASSES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
   <label>${t('name')}</label><select id="nm" disabled><option value="">${t('choose')}</option></select><label>${t('pin')}</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;letter-spacing:8px;text-align:center">
   <ul class="mu">${t('rules').map(r=>`<li>${r}</li>`).join('')}</ul><div class="err" id="er"></div><button class="btn wide" id="go" disabled>${t('start')} 🚀</button></div>`;
@@ -132,5 +147,6 @@ function finish(){setLang(LANG);const du=Math.round((Date.now()-ST.ts)/1000),raw
   $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';finish()};
   $('#cp').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(CODE);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#cd'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(e2){}}$('#m').textContent=ok?t('copied'):'↑'}}
 screenStart();
+
 
 </script></body></html>

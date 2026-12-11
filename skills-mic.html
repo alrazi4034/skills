@@ -16,6 +16,8 @@ label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{widt
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:start}.ok{color:var(--gd)}.no{color:var(--rd)}
 .code{direction:ltr;text-align:left;font:12px ui-monospace,monospace;background:#f1efe8;border:2px dashed #b8ad92;border-radius:12px;padding:10px;word-break:break-all;max-height:130px;overflow:auto;user-select:all}
 .lang{background:none;border:1px solid var(--ln);border-radius:99px;padding:3px 12px;cursor:pointer;font:inherit;font-size:14px}
+
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.nav a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;font-size:15px}.nav a.on{border-color:var(--ac);background:#e6f4f1;font-weight:700}
 @media print{.noprint{display:none!important}}
 </style><script src="students.js" charset="utf-8"></script>
 <script>document.write('<script src="skills-settings.js?v='+Date.now()+'" charset="utf-8"><\/script>');</script></head><body><div id="app"></div>
@@ -46,8 +48,8 @@ const BANDS=[[90,'ذكي','مفكّر ذكي','Smart thinker','#6d28d9'],[80,'أ
   [0,'ضعيف','يحتاج مزيداً من التدريب','Needs more practice','#b91c1c']];
 const bandOf=v=>BANDS.find(b=>v>=b[0]);
 /* adaptive engine: 12 levels, parallel forms; wrong -> a DIFFERENT form of the same level;
-   level failed = all forms wrong; stop after 2 CONSECUTIVE failed levels */
-const NL=12,STOP=2;
+   level failed = all forms wrong; stop after STOP failed level(s): a level fails when ALL its forms are wrong, so with STOP=1 two consecutive wrong answers end the skill */
+const NL=12,STOP=1;
 const newState=(cls,name,nl)=>({nl:nl||NL,cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
 const pickForm=(S,n)=>{const f=[...Array(n).keys()].filter(i=>!S.used.includes(i));return f[Math.floor(Math.random()*f.length)]};
 function step(S,ok,n){S.high=Math.max(S.high,S.lv);
@@ -111,14 +113,14 @@ const UI={ar:{school:'مدرسة الرازي للبنين',title:'القراء�
  nosr:'هذا المتصفح لا يدعم التعرف على الكلام. افتح الصفحة من Chrome أو Edge (وليس Safari).',wrong:'الرمز غير صحيح',notset:'لم يضبط المعلم رمز هذا الصف بعد',closed:'الاختبار مغلق لهذا الصف',
  text:'النص',of:'من',start:'🎤 ابدأ القراءة',stop:'⏸ توقف',resume:'🎤 متابعة القراءة',retry:'↺ إعادة من البداية (مرة واحدة)',send:'✔ إرسال',heard:'ما فهمه الجهاز من قراءتك:',listening:'أستمع إليك… اقرأ النص',
  weak:'لا أسمعك جيداً. قرّب الميكروفون وارفع صوتك.',denied:'لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم أعد المحاولة.',nospeech:'لم يلتقط الجهاز كلاماً. تأكد من الميكروفون.',
- done:'أحسنت! انتهت القراءة',score:'مؤشرك',acc:'دقة القراءة',wpm:'السرعة (كلمة/دقيقة)',high:'أعلى مستوى',stopped:'توقف التقييم لأن مستويين متتاليين لم يُجتازا.',notiq:'هذا مؤشر أداء داخلي وليس IQ معيارياً. قد يخطئ الجهاز أحياناً في فهم الكلام، وهذا لا يعني أنك أخطأت.',
+ done:'أحسنت! انتهت القراءة',score:'مؤشرك',acc:'دقة القراءة',wpm:'السرعة (كلمة/دقيقة)',high:'أعلى مستوى',stopped:'توقف التقييم لأنك لم تبلغ دقة 80% في نصين متتاليين من المستوى نفسه.',notiq:'هذا مؤشر أداء داخلي وليس IQ معيارياً. قد يخطئ الجهاز أحياناً في فهم الكلام، وهذا لا يعني أنك أخطأت.',
  copy:'نسخ النتيجة',copied:'تم النسخ ✔',s1:'1) انسخ النتيجة',s2:'2) افتح النموذج والصقها ثم اضغط إرسال',openf:'فتح النموذج',noform:'لم يُضَف رابط النموذج بعد.',other:'ابدأ المهارة الأخرى',lvl:'المستوى'},
 en:{school:'Al Razi Boys School',title:'Reading aloud',cls:'Class',name:'Your name',pin:'Class code (PIN)',choose:'— choose —',go_ar:'Start Arabic reading',go_en:'Start English reading',
  rules:['You will read texts aloud, from easy to hard.','Press "Start reading" and read clearly at a normal speed.','You can pause and continue. After stopping you will see what the device heard before you send.','Allow the microphone and sit somewhere quiet.'],
  nosr:'This browser does not support speech recognition. Open the page in Chrome or Edge (not Safari).',wrong:'Wrong code',notset:'Your teacher has not set the code for this class yet',closed:'The test is closed for this class',
  text:'Text',of:'of',start:'🎤 Start reading',stop:'⏸ Pause',resume:'🎤 Continue reading',retry:'↺ Start again (once only)',send:'✔ Send',heard:'What the device heard:',listening:'Listening… read the text',
  weak:'I cannot hear you well. Move the microphone closer and speak louder.',denied:'Microphone access was blocked. Allow it in the browser settings and try again.',nospeech:'No speech was detected. Check your microphone.',
- done:'Well done! Reading finished',score:'Your indicator',acc:'Reading accuracy',wpm:'Speed (words/min)',high:'Highest level',stopped:'The assessment stopped because two levels in a row were not passed.',notiq:'This is an internal performance indicator, not a standardised IQ. The device can mishear you sometimes; that does not always mean you made a mistake.',
+ done:'Well done! Reading finished',score:'Your indicator',acc:'Reading accuracy',wpm:'Speed (words/min)',high:'Highest level',stopped:'The assessment stopped because you did not reach 80% accuracy on two texts in a row at the same level.',notiq:'This is an internal performance indicator, not a standardised IQ. The device can mishear you sometimes; that does not always mean you made a mistake.',
  copy:'Copy result',copied:'Copied ✔',s1:'1) Copy the result',s2:'2) Open the form, paste it and press Submit',openf:'Open the form',noform:'The form link has not been added yet.',other:'Start the other skill',lvl:'Level'}};
 const t=k=>UI[LANG][k],setLang=l=>{LANG=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'};
 const SET=()=>window.SKILLS_SETTINGS||{};
@@ -126,7 +128,7 @@ let ROSTER=window.PQ_CLASSES,DEMO=false;if(!ROSTER||!Object.keys(ROSTER).length)
 const CLASSES=Object.keys(ROSTER).filter(c=>{const g=+(String(c).match(/\d+/)||[0])[0];return g>=5&&g<=8}).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const langBtn=()=>`<button class="lang noprint" id="lg">${LANG==='ar'?'English':'العربية'}</button>`;
 function screenStart(){setLang(LANG);
-  app.innerHTML=`<div class="top"><span class="badge">${t('school')}</span>${langBtn()}</div><h1>🎤 ${t('title')}</h1>
+  app.innerHTML=`<div class="nav noprint"><a href="index.html">📖 قراءة وفهم · Reading</a><a href="skills-mic.html" class="on">🎤 قراءة بالميكروفون · Reading aloud</a></div><div class="top"><span class="badge">${t('school')}</span>${langBtn()}</div><h1>🎤 ${t('title')}</h1>
   <div class="card">${DEMO?'<p class="err">students.js ?</p>':''}${SRC?'':`<p class="err">${t('nosr')}</p>`}<label>${t('cls')}</label><select id="cls"><option value="">${t('choose')}</option>${CLASSES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
   <label>${t('name')}</label><select id="nm" disabled><option value="">${t('choose')}</option></select><label>${t('pin')}</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;letter-spacing:8px;text-align:center">
   <ul class="mu">${t('rules').map(r=>`<li>${r}</li>`).join('')}</ul><div class="err" id="er"></div><button class="btn wide" id="g1" disabled>${t('go_ar')}</button><button class="btn wide" id="g2" disabled>${t('go_en')}</button></div>`;

@@ -16,6 +16,8 @@ label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{widt
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:start}.ok{color:var(--gd)}.no{color:var(--rd)}
 .code{direction:ltr;text-align:left;font:12px ui-monospace,monospace;background:#f1efe8;border:2px dashed #b8ad92;border-radius:12px;padding:10px;word-break:break-all;max-height:130px;overflow:auto;user-select:all}
 .lang{background:none;border:1px solid var(--ln);border-radius:99px;padding:3px 12px;cursor:pointer;font:inherit;font-size:14px}
+
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.nav a{flex:1;min-width:150px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;font-size:15px}.nav a.on{border-color:var(--ac);background:#e6f4f1;font-weight:700}
 @media print{.noprint{display:none!important}}
 </style><script>document.write('<script src="skills-settings.js?v='+Date.now()+'" charset="utf-8"><\/script>');</script></head><body><div id="app"></div>
 <script>
@@ -45,8 +47,8 @@ const BANDS=[[90,'ذكي','مفكّر ذكي','Smart thinker','#6d28d9'],[80,'أ
   [0,'ضعيف','يحتاج مزيداً من التدريب','Needs more practice','#b91c1c']];
 const bandOf=v=>BANDS.find(b=>v>=b[0]);
 /* adaptive engine: 12 levels, parallel forms; wrong -> a DIFFERENT form of the same level;
-   level failed = all forms wrong; stop after 2 CONSECUTIVE failed levels */
-const NL=12,STOP=2;
+   level failed = all forms wrong; stop after STOP failed level(s): a level fails when ALL its forms are wrong, so with STOP=1 two consecutive wrong answers end the skill */
+const NL=12,STOP=1;
 const newState=(cls,name,nl)=>({nl:nl||NL,cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
 const pickForm=(S,n)=>{const f=[...Array(n).keys()].filter(i=>!S.used.includes(i));return f[Math.floor(Math.random()*f.length)]};
 function step(S,ok,n){S.high=Math.max(S.high,S.lv);
@@ -110,7 +112,7 @@ function show(code){const r=readCode(code);if(r.bad)return `<div class="card err
   return `<div class="card"><h2 dir="auto">${esc(r.name)} · ${esc(r.cls)}</h2><p>✔ الكود سليم · ${sk?sk.ar:esc(d.sk)}</p>
   <p><b style="color:${b[4]}">المؤشر ${std} · ${b[1]}</b>${warn} (مقارنةً بمتوسط الصف ${g} التقديري)</p>
   <p>${mic?`نصوص مجتازة (دقة 80% فأكثر): <b>${ok} من ${log.length}</b> · متوسط الدقة: <b>${x.aa}%</b> · متوسط السرعة: <b>${x.aw}</b> كلمة/دقيقة`:`إجابات صحيحة: <b>${ok} من ${log.length}</b>`} · المستويات المجتازة: ${(d.lv||{})[d.sk]||0}/${n} · أعلى مستوى: <b>${x.hl}</b> · المدة: ${Math.round((d.du||0)/60)} دقيقة</p>
-  ${x.st?`<p class="err">توقف التقييم: لم يجتز مستويين متتاليين (المستويات: ${(x.fl||[]).join('، ')}).</p>`:''}
+  ${x.st?`<p class="err">توقف التقييم: أخفق في محاولتين متتاليتين (النموذجان معاً) في المستوى ${(x.fl||[]).join('، ')}.</p>`:''}
   <details><summary>التفاصيل نصاً نصاً</summary><table>${head}${rows}</table></details>
   <p class="mu">مؤشر أداء داخلي وليس IQ معيارياً. المتوسطات تقديرية وتحتاج معايرة من 20 إلى 30 طالباً لكل صف.${mic?' التعرف على الكلام يخطئ مع اللهجات والضوضاء، فاعتبر الأرقام مؤشراً وليس حكماً نهائياً.':''}</p></div>`}
 gate();
