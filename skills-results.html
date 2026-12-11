@@ -6,7 +6,7 @@
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin:12px 0}
 .mu{color:var(--mu);font-size:15px}.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px}
 label{display:block;font-weight:700;margin:12px 0 4px}select,input,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:12px;background:#fff;color:var(--ink)}
-.btn{font:700 17px "Segoe UI",Tahoma,Arial,sans-serif;border:0;border-radius:12px;padding:12px 22px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ac2)}
+.btn{font:700 17px inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 22px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ac2)}
 .btn:disabled{opacity:.4;cursor:not-allowed}.btn.lt{background:#fff;color:var(--ink);border:2px solid var(--ln);box-shadow:none}.wide{width:100%;margin-top:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.dots{display:flex;gap:4px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--ln)}.dots i.ok{background:var(--ac)}.dots i.now{background:#d9a521}
 .passage{font-size:21px;line-height:2.1;background:#fff;border-inline-start:6px solid var(--ac);padding:12px 16px;border-radius:10px}
@@ -47,12 +47,12 @@ const bandOf=v=>BANDS.find(b=>v>=b[0]);
 /* adaptive engine: 12 levels, parallel forms; wrong -> a DIFFERENT form of the same level;
    level failed = all forms wrong; stop after 2 CONSECUTIVE failed levels */
 const NL=12,STOP=2;
-const newState=(cls,name)=>({cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
+const newState=(cls,name,nl)=>({nl:nl||NL,cls,name,ts:Date.now(),lv:1,used:[],cur:null,failRun:0,log:[],passed:0,high:1,failed:[],done:false,stop:null});
 const pickForm=(S,n)=>{const f=[...Array(n).keys()].filter(i=>!S.used.includes(i));return f[Math.floor(Math.random()*f.length)]};
 function step(S,ok,n){S.high=Math.max(S.high,S.lv);
   if(ok){S.passed++;S.failRun=0;S.lv++;S.used=[]}
   else{S.used.push(S.cur);if(S.used.length>=n){S.failed.push(S.lv);S.failRun++;S.used=[];S.lv++;if(S.failRun>=STOP){S.done=true;S.stop='fail2'}}}
-  if(S.lv>NL)S.done=true;S.cur=null}
+  if(S.lv>(S.nl||NL))S.done=true;S.cur=null}
 
 /* ===== BANK: Arabic reading. o[0] is ALWAYS the correct option (shuffled at run time). 12 levels x 2 forms (A,B) ===== */
 const SKILLS={ar_read:{ic:'📖',ar:'القراءة والفهم بالعربية',en:'Arabic reading',levels:[
@@ -69,6 +69,19 @@ const SKILLS={ar_read:{ic:'📖',ar:'القراءة والفهم بالعربي�
 /*11 فهم المثل والعنوان*/[{p:'«القطرةُ بعدَ القطرةِ تصنعُ نهراً»، هكذا قالَ الجدُّ لحفيدِهِ وهو يضعُ في حصّالتِهِ درهماً كلَّ يومٍ.',q:'ماذا يقصدُ الجدُّ بقولِهِ؟',o:['القليل المتواصل يصبح كثيراً','الأنهار تبدأ من المطر','يجب ألا نضيّع الماء','الحصّالة تحمي النقود']},{p:'لا يصلُ المرءُ إلى القمةِ بالحظِّ وحدَهُ؛ فكلُّ ناجحٍ بدأَ بخطوةٍ صغيرةٍ ثم واصلَ العملَ كلَّ يومٍ دونَ استسلامٍ.',q:'ما العنوانُ الأنسبُ لهذا النص؟',o:['النجاح يحتاج إلى مثابرة','فوائد الحظ','رحلة إلى القمة','الخطوات الصغيرة في الرياضة']}],
 /*12 التفكير الناقد*/[{p:'يقولُ بعضُهم إنَّ الألعابَ الإلكترونيةَ مضيعةٌ للوقتِ. غيرَ أنَّ دراساتٍ تشيرُ إلى أنَّ بعضَها ينمّي سرعةَ التفكيرِ والتركيزَ إذا استُخدمتْ باعتدالٍ.',q:'أيُّ عبارةٍ تعبّرُ عن رأيِ الكاتبِ؟',o:['فوائد الألعاب مشروطة بالاعتدال','الألعاب كلها مضرة','الألعاب أفضل من الدراسة','لا علاقة للألعاب بالتفكير']},{p:'تعلّمُ لغةٍ جديدةٍ لا يعني حفظَ الكلماتِ فقط؛ فمَن يتحدثُ بها ويقرأُ بها كلَّ يومٍ يتقدّمُ أسرعَ ممّن يكتفي بالحفظِ.',q:'ما الفكرةُ التي يدعمُها الكاتب؟',o:['الممارسة اليومية أهم من الحفظ وحده','الحفظ يكفي لإتقان اللغة','تعلم اللغات صعب جداً','الكلمات الجديدة غير مهمة']}]
 ]}};
+
+SKILLS.ar_mic={ic:'🎤',ar:'القراءة بالميكروفون (عربي)',en:'Reading aloud (Arabic)',lang:'ar-SA',dir:'rtl',levels:[[{t:'أحب مدرستي وأحب معلمي.'},{t:'تلعب القطة في الحديقة.'}],
+[{t:'في الصباح أذهب مع أخي إلى المدرسة بالحافلة.'},{t:'تحب أمي أن تزرع الورود الجميلة في حديقة بيتنا.'}],
+[{t:'يخرج الطلاب من الصف وقت الاستراحة ويشترون الطعام من المقصف، ثم يلعبون في الساحة.'},{t:'تشرق الشمس كل صباح فتضيء الأرض، ويستيقظ الناس ليبدؤوا يومهم بنشاط وأمل.'}],
+[{t:'تعد دولة الإمارات العربية المتحدة بلداً جميلاً يجمع بين الصحراء والبحر والجبال، ويعيش فيه أناس من جنسيات كثيرة بمحبة وسلام.'},{t:'كان الجد يجلس كل مساء تحت شجرة النخيل ويحكي لأحفاده قصصاً عن الماضي، وكانوا يصغون إليه باهتمام كبير.'}],
+[{t:'يحتاج الإنسان إلى الماء ليعيش، فهو يشربه ويستعمله في الغسيل والزراعة والصناعة، ولذلك يجب علينا أن نحافظ عليه ولا نسرف في استعماله، فهو نعمة عظيمة من الله.'},{t:'تعلمت من والدي أن الصدق أساس كل خير، فمن صدق في قوله وعمله أحبه الناس واحترموه، ومن كذب فقد ثقة الآخرين وصعب عليه أن يستعيدها مرة أخرى بسهولة.'}],
+[{t:'في رحلة مدرسية إلى المتحف الوطني شاهد الطلاب آثاراً قديمة وأدوات كان يستخدمها الناس قبل مئات السنين، وسأل كثير منهم المرشد عن حياة الأجداد، فأجابهم بأسلوب شيق جعلهم يرغبون في معرفة المزيد عن تاريخ بلادهم العريق.'},{t:'ليس العلم بكثرة الحفظ وحده، بل بالفهم والتطبيق، فالطالب الذي يقرأ بتأمل ويربط ما يتعلمه بحياته اليومية يتقدم أسرع من غيره، ويصبح قادراً على حل المشكلات التي تواجهه في المدرسة وخارجها بثقة وهدوء.'}]]};
+SKILLS.en_mic={ic:'🎤',ar:'القراءة بالميكروفون (إنجليزي)',en:'Reading aloud (English)',lang:'en-US',dir:'ltr',levels:[[{t:'I like my school.'},{t:'The cat sits in the garden.'}],
+[{t:'Every morning I go to school with my brother by bus.'},{t:'My mother likes to grow beautiful flowers in our garden.'}],
+[{t:'The students leave the classroom at break time and buy food from the shop, then they play in the yard.'},{t:'The sun rises every morning and gives light to the earth, so people wake up and start their day.'}],
+[{t:'The United Arab Emirates is a beautiful country with deserts, seas and mountains, and people from many nations live there together in peace.'},{t:'Every evening the grandfather sat under the palm tree and told his grandchildren stories about the past, and they listened with great interest.'}],
+[{t:'People need water to live. We drink it and use it for washing, farming and industry, so we must protect it and never waste it, because it is a precious gift.'},{t:'My father taught me that honesty is the beginning of all good things. People trust and respect an honest person, but someone who lies loses trust and finds it hard to win it back.'}],
+[{t:'On a school trip to the national museum, the students saw ancient tools that people used hundreds of years ago. Many of them asked the guide about the life of their grandparents, and his lively answers made them want to learn more about their history.'},{t:'Learning is not only about memorizing facts. A student who reads carefully and connects new ideas to daily life improves faster, and becomes able to solve problems at school and outside it with confidence and calm.'}]]};
 const itemId=(k,L,F)=>k+'.'+L+'.'+'AB'[F];
 const itemOf=id=>{const [k,L,F]=id.split('.');const s=SKILLS[k];return s&&s.levels[L-1]?s.levels[L-1]['AB'.indexOf(F)]:null};
 
@@ -78,7 +91,7 @@ const isTeacher=c=>h('razi-iq|'+c).slice(0,8)===TEACHER_HASH;
 const ERR={format:'صيغة الكود غير صحيحة',hash:'الكود تالف أو معدَّل (فشل التحقق hash6)',payload:'تعذر فك الحمولة'};
 function gate(){app.innerHTML=`<h1>📊 نتائج المعلم</h1><div class="card" style="max-width:420px"><label>رمز المعلم</label><input id="tc" type="password" autocomplete="off"><div class="err" id="er"></div><button class="btn wide" id="lg">دخول</button></div>`;
   const go=()=>{if(isTeacher($('#tc').value.trim()))page();else $('#er').textContent='رمز خاطئ'};$('#lg').onclick=go;$('#tc').onkeydown=e=>e.key==='Enter'&&go()}
-function page(){app.innerHTML=`<h1>📊 نتائج المعلم · القراءة بالعربية</h1>
+function page(){app.innerHTML=`<h1>📊 نتائج المعلم · منصة المهارات</h1>
  <div class="card"><label>ألصق الأكواد (كود في كل سطر)</label><textarea id="ta" rows="4" style="direction:ltr"></textarea><button class="btn wide" id="dc">فك وعرض</button></div><div id="out"></div>
  <div class="card"><h2>⚙️ الإعدادات (PIN الصفوف)</h2><label>رابط Microsoft Forms</label><input id="fu" style="direction:ltr" placeholder="https://forms.office.com/...">
  ${[5,6,7,8].map(g=>`<label>الصف ${g}</label><div style="display:flex;gap:8px"><input id="p${g}" maxlength="4" inputmode="numeric" placeholder="PIN من 4 أرقام" style="direction:ltr"><select id="s${g}"><option value="open">مفتوح</option><option value="closed">مغلق</option></select></div>`).join('')}
@@ -88,14 +101,19 @@ function page(){app.innerHTML=`<h1>📊 نتائج المعلم · القراء�
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['/* Skills platform settings */\nwindow.SKILLS_SETTINGS = '+JSON.stringify(o,null,1)+';\n'],{type:'text/javascript'}));a.download='skills-settings.js';a.click()};
  $('#dc').onclick=()=>{$('#out').innerHTML=$('#ta').value.split('\n').map(s=>s.trim()).filter(Boolean).map(show).join('')||''}}
 function show(code){const r=readCode(code);if(r.bad)return `<div class="card err">✖ ${ERR[r.bad]}</div>`;
-  const d=r.d,sk=SKILLS[d.sk],g=gradeOf(r.cls),raw=((d.lv||{})[d.sk]||0)/NL,std=stdScore(raw,g),b=bandOf(std),x=d.x||{},log=String(d.r||'').split(';').filter(Boolean).map(e=>e.split(','));
-  const ok=log.filter(e=>+e[1]===100).length,warn=std!==d.p?'<span class="err"> ⚠️ المؤشر المخزَّن يختلف عن المحسوب</span>':'';
+  const d=r.d,sk=SKILLS[d.sk],n=sk?sk.levels.length:NL,mic=/_mic$/.test(d.sk),g=gradeOf(r.cls),raw=((d.lv||{})[d.sk]||0)/n,std=stdScore(raw,g),b=bandOf(std),x=d.x||{},log=String(d.r||'').split(';').filter(Boolean).map(e=>e.split(','));
+  const ok=log.filter(e=>mic?+e[1]>=80:+e[1]===100).length,warn=std!==d.p?'<span class="err"> ⚠️ المؤشر المخزَّن يختلف عن المحسوب</span>':'';
+  const rows=log.map((e,i)=>{const it=itemOf(e[0]),L=e[0].split('.')[1];if(!it)return '';
+    if(mic){const p=+e[1]>=80;return `<tr><td>${i+1}</td><td>م${L}</td><td class="${p?'ok':'no'}">${p?'✔':'✖'} ${e[1]}%</td><td>${e[3]}</td><td>${e[4]}</td><td>${e[5]}</td><td>${e[6]}</td><td>${e[7]}</td></tr>`}
+    const c=+e[1]===100;return `<tr><td>${i+1}</td><td>م${L}</td><td dir="rtl">${esc(it.q)}</td><td dir="rtl" class="${c?'ok':'no'}">${c?'✔':'✖'} ${esc(it.o[+e[3]])}</td><td dir="rtl">${c?'':'الصحيح: '+esc(it.o[0])}</td></tr>`}).join('');
+  const head=mic?'<tr><th>#</th><th>المستوى</th><th>دقة القراءة</th><th>كلمة/دقيقة</th><th>حذف</th><th>استبدال</th><th>إضافة</th><th>تكرار</th></tr>':'';
   return `<div class="card"><h2 dir="auto">${esc(r.name)} · ${esc(r.cls)}</h2><p>✔ الكود سليم · ${sk?sk.ar:esc(d.sk)}</p>
   <p><b style="color:${b[4]}">المؤشر ${std} · ${b[1]}</b>${warn} (مقارنةً بمتوسط الصف ${g} التقديري)</p>
-  <p>إجابات صحيحة: <b>${ok} من ${log.length}</b> · المستويات المجتازة: ${(d.lv||{})[d.sk]||0}/${NL} · أعلى مستوى وصل إليه: <b>${x.hl}</b> · المدة: ${Math.round((d.du||0)/60)} دقيقة</p>
-  ${x.st?`<p class="err">توقف التقييم: لم يجتز مستويين متتاليين (المستويات التي لم يجتزها: ${(x.fl||[]).join('، ')}).</p>`:''}
-  <details><summary>الإجابات سؤالاً سؤالاً</summary><table>${log.map((e,i)=>{const it=itemOf(e[0]),L=e[0].split('.')[1],c=+e[1]===100;return it?`<tr><td>${i+1}</td><td>م${L}</td><td dir="rtl">${esc(it.q)}</td><td dir="rtl" class="${c?'ok':'no'}">${c?'✔':'✖'} ${esc(it.o[+e[3]])}</td><td dir="rtl">${c?'':'الصحيح: '+esc(it.o[0])}</td></tr>`:''}).join('')}</table></details>
-  <p class="mu">مؤشر أداء داخلي وليس IQ معيارياً. المتوسطات تقديرية وتحتاج معايرة من 20 إلى 30 طالباً لكل صف.</p></div>`}
+  <p>${mic?`نصوص مجتازة (دقة 80% فأكثر): <b>${ok} من ${log.length}</b> · متوسط الدقة: <b>${x.aa}%</b> · متوسط السرعة: <b>${x.aw}</b> كلمة/دقيقة`:`إجابات صحيحة: <b>${ok} من ${log.length}</b>`} · المستويات المجتازة: ${(d.lv||{})[d.sk]||0}/${n} · أعلى مستوى: <b>${x.hl}</b> · المدة: ${Math.round((d.du||0)/60)} دقيقة</p>
+  ${x.st?`<p class="err">توقف التقييم: لم يجتز مستويين متتاليين (المستويات: ${(x.fl||[]).join('، ')}).</p>`:''}
+  <details><summary>التفاصيل نصاً نصاً</summary><table>${head}${rows}</table></details>
+  <p class="mu">مؤشر أداء داخلي وليس IQ معيارياً. المتوسطات تقديرية وتحتاج معايرة من 20 إلى 30 طالباً لكل صف.${mic?' التعرف على الكلام يخطئ مع اللهجات والضوضاء، فاعتبر الأرقام مؤشراً وليس حكماً نهائياً.':''}</p></div>`}
 gate();
+
 
 </script></body></html>
