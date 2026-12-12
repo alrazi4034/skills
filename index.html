@@ -206,6 +206,8 @@ table.report tr:nth-child(even){background:#faf8f3}
 .breakdown tr.report-group th{background:#e6f4ef;color:var(--teal-dark);text-align:start}
 @media(max-width:560px){.skill-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.skill-row .nm{grid-column:1}.skill-row .mini{width:100%;min-width:0}.skill-row .st{min-width:0}}
 
+.audio-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.audio-controls .note{flex:1 0 100%;margin:0}.audio-controls .note:empty{display:none}
+
 .logos{display:flex;justify-content:center;align-items:center;gap:28px;margin-bottom:12px}
 .logos img{max-height:64px;max-width:140px;object-fit:contain}
 </style>
@@ -1556,7 +1558,7 @@ function pickVariant(skill,st){
   var avail=level.map(function(_,i){return i;}).filter(function(i){return !used.includes(i);});
   var idx=avail.length?avail[rnd(avail.length)]:used.shift();
   used.push(idx);
-  return level[idx];
+  return {variant:level[idx],variantIndex:idx};
 }
 function levelResult(st,passed){
   if(passed){
@@ -1628,12 +1630,12 @@ function renderTest(root){
     }
     renderMCQ(card,skill,pending.q,pending.mcq,pending.visual,pending.line);
   }else{
-    if(!pending){pending=st.pending={variant:pickVariant(skill,st)};saveProg();}
-    var variant=pending.variant;
+    if(!pending){pending=st.pending=pickVariant(skill,st);saveProg();}
+    var variant=pending.variant, audioId=audioIdFor(skill,st,pending);
     if(skill.type==='read')renderRead(card,skill,variant);
-    else if(skill.type==='listen')renderListen(card,skill,variant);
+    else if(skill.type==='listen')renderListen(card,skill,variant,audioId);
     else if(skill.type==='aloud')renderAloud(card,skill,variant);
-    else if(skill.type==='dict')renderDict(card,skill,variant);
+    else if(skill.type==='dict')renderDict(card,skill,variant,audioId);
     else if(skill.type==='vocab')renderMCQ(card,skill,variant.q,shuffleOpts(variant));
   }
   card.appendChild(exitBtn());
@@ -1688,26 +1690,54 @@ function renderRead(card,skill,variant){
 function arabicAudioNotice(card,skill){
   if(skill.lang==='ar')card.appendChild(feedbackBox(null,'الصوت العربي مولّد آليًا، وقد لا ينطق بعض الكلمات نطقًا صحيحًا. إذا لم تتضح كلمة، أعد الاستماع وأخبر معلمك عند الحاجة.'));
 }
-function playAudio(btn,text,skill,rate){
-  btn.disabled=true;
-  speak(text,skill.lang,rate).then(function(ok){btn.disabled=false;
-    if(!ok&&btn.isConnected)btn.textContent='تعذّر تشغيل الصوت؛ أعد المحاولة';});
+function audioIdFor(skill,st,pending){
+  if(skill.type!=='dict'&&skill.type!=='listen')return null;
+  var level=bankFor(skill)[st.lvl-1], content=JSON.stringify(pending.variant);
+  var i=pending.variantIndex;
+  // Saved V9 questions did not store their variant index. Match their contents exactly.
+  if(!Number.isInteger(i)||JSON.stringify(level[i])!==content)i=level.findIndex(function(v){return JSON.stringify(v)===content;});
+  return i<0?null:skill.lang+'-'+skill.type+'-l'+st.lvl+'-q'+(i+1);
+}
+function audioPlayer(card,text,skill,id,rates){
+  var box=el('div',{cls:'audio-controls'}), status=el('p',{cls:'note',role:'status'}), buttons=[];
+  var active=null;
+  function setBusy(busy){buttons.forEach(function(b){b.disabled=busy;});}
+  function begin(rate){
+    if(active)return;
+    var player=null,timer=null,cancelled=false,switched=false;
+    setBusy(true);status.textContent='';
+    function stop(){clearTimeout(timer);if(player){player.onended=player.onerror=player.onplaying=null;player.pause();player.removeAttribute('src');player.load();player=null;}}
+    function finish(ok){if(cancelled)return;stop();active=null;setBusy(false);if(!ok)status.textContent='تعذّر تشغيل الصوت. أعد المحاولة أو اطلب مساعدة المعلم.';}
+    function fallback(){
+      if(switched||cancelled)return;switched=true;stop();
+      status.textContent='التسجيل غير متاح؛ تُستخدم قراءة المتصفح إن كانت مدعومة.';
+      speak(text,skill.lang,rate).then(finish,function(){finish(false);});
+    }
+    active=function(){cancelled=true;stop();};
+    if(!id||typeof Audio!=='function'){fallback();return;}
+    try{
+      player=new Audio('audio/'+id+'.mp3');player.preload='auto';player.playbackRate=rate===0.6?0.75:1;
+      player.onplaying=function(){clearTimeout(timer);};player.onended=function(){finish(true);};player.onerror=fallback;
+      timer=setTimeout(fallback,4500);
+      var started=player.play();if(started&&started.catch)started.catch(fallback);
+    }catch(e){fallback();}
+  }
+  rates.forEach(function(r){var b=el('button',{type:'button',cls:'btn'+(r===0.6?' secondary':''),text:r===0.6?'تشغيل ببطء':'🔊 استمع'});
+    b.addEventListener('click',function(){begin(r);});buttons.push(b);box.appendChild(b);});
+  if(typeof Audio!=='function'&&!ttsAvailable()){status.textContent='الصوت غير مدعوم في هذا المتصفح.';}
+  stopTestAudio=function(){if(active){active();active=null;}};
+  box.appendChild(status);return box;
 }
 
 /* الاستماع: نص مسموع + سؤال */
-function renderListen(card,skill,variant){
-  if(!ttsAvailable()){
-    card.appendChild(feedbackBox('info','النطق غير متاح في هذا المتصفح. جرّب متصفح كروم.'));
-    skipBlock(card);return;
-  }
+function renderListen(card,skill,variant,audioId){
   arabicAudioNotice(card,skill);
   var box=el('div',{cls:'step-card center'});
   box.appendChild(el('p',{cls:'q-text',text:'اضغط للاستماع ثم أجب عن السؤال'}));
-  var playBtn=el('button',{cls:'btn',text:'🔊 استمع'});
-  playBtn.addEventListener('click',function(){playAudio(playBtn,variant.say,skill,0.8);});
-  box.appendChild(playBtn);
+  box.appendChild(audioPlayer(card,variant.say,skill,audioId,[0.8]));
   card.appendChild(box);
   renderMCQ(card,skill,variant.q,shuffleOpts(variant));
+  if(!ttsAvailable())skipBlock(card);
 }
 
 /* القراءة الجهرية عبر المايك */
@@ -1776,21 +1806,12 @@ function renderAloud(card,skill,variant){
 }
 
 /* الإملاء: استمع واكتب */
-function renderDict(card,skill,variant){
-  if(!ttsAvailable()){
-    card.appendChild(feedbackBox('info','النطق غير متاح في هذا المتصفح. جرّب متصفح كروم.'));
-    skipBlock(card);return;
-  }
+function renderDict(card,skill,variant,audioId){
   var isLetter=typeof variant==='object',target=isLetter?variant.letter:variant,spoken=isLetter?variant.say:variant;
   arabicAudioNotice(card,skill);
   var box=el('div',{cls:'step-card center'});
   box.appendChild(el('p',{cls:'q-text',text:isLetter?'استمع إلى اسم الحرف، ثم اكتب الحرف وحده.':'استمع إلى ما تسمعه ثم اكتبه في المربع'}));
-  var playBtn=el('button',{cls:'btn',text:'🔊 استمع'});
-  playBtn.addEventListener('click',function(){playAudio(playBtn,spoken,skill,0.8);});
-  var slowBtn=el('button',{cls:'btn secondary',text:'تشغيل ببطء'});
-  slowBtn.style.marginRight='8px';
-  slowBtn.addEventListener('click',function(){playAudio(slowBtn,spoken,skill,0.6);});
-  box.appendChild(playBtn);box.appendChild(slowBtn);
+  box.appendChild(audioPlayer(card,spoken,skill,audioId,[0.8,0.6]));
   card.appendChild(box);
   var input=el('input',{type:'text',placeholder:'اكتب هنا ما سمعتَه',spellcheck:'false',autocorrect:'off',autocomplete:'off'});
   if(isLetter)input.placeholder='حرف واحد فقط';
