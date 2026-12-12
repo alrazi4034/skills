@@ -62,27 +62,59 @@ function continueBtn(passed,answer,choice){
 }
 function renderTest(root){
   var skill=testCtx.skill,st=initMeasure(testCtx.st),card=el('div',{cls:'main-card'});root.appendChild(card);
-  testCtx.recorded=false;testCtx.usedRate=null;testHeader(card,skill,st);
+  testCtx.recorded=false;testCtx.usedRate=null;if(skill.type==='speed'){renderSpeed(card,st);return;}testHeader(card,skill,st);
   if(st.confirm)card.appendChild(feedbackBox(null,'فحص تأكيدي: السؤال '+(st.confirm.n+1)+' من '+RAZI.limits.confirm));
   var pending=st.pending;
-  if(!pending&&['mathops','mathword','speed'].includes(skill.type)){
+  if(!pending&&['mathops','mathword'].includes(skill.type)){
     var gen,signature;for(var i=0;i<120;i++){gen=generateMath(skill.type,st.lvl);signature=gen.q+'|'+(gen.visual||'');if(!st.seen[signature])break;}
     st.seen[signature]=1;gen.id=(skill.type==='mathops'?'MA-OPS':skill.type==='mathword'?'MA-WORD':'MA-SPEED')+'-L'+st.lvl+'-'+Math.abs(hashCode(gen.family+'|'+signature)).toString(36);pending=st.pending=gen;saveProg();
   }else if(!pending){pending=st.pending=pickVariant(skill,st);saveProg();}
   if(!pending){st.status='done';st.stoppedAt=st.lvl;saveProg();screen='home';render();return;}
   testCtx.started=performance.now();
-  if(skill.type==='speed')renderSpeed(card,pending);
-  else if(skill.group==='math')renderMCQ(card,skill,pending.q,pending.mcq,pending.visual,pending.line);
+  if(skill.group==='math')renderMCQ(card,skill,pending.q,pending.mcq,pending.visual,pending.line);
   else {var v=pending.variant;if(skill.type==='read')renderRead(card,skill,v);else if(skill.type==='listen')renderListen(card,skill,v,v.audio);else if(skill.type==='dict')renderDict(card,skill,v,v.audio);else if(skill.type==='aloud')renderAloud(card,skill,v.text);else renderMCQ(card,skill,v.q,shuffleOpts(v));}
   card.appendChild(exitBtn());
 }
-function renderSpeed(card,p){
- var limit=1000*RAZI.speedSeconds[testCtx.st.lvl-1]*(timeExtended(session.sid)?1.5:1), expires=p.deadline||(p.deadline=Date.now()+limit);saveProg();testCtx.started=performance.now()-Math.max(0,Date.now()-(expires-limit));
- var form=el('form'),out=el('p',{cls:'lvl-pill',role:'timer'}),inp=el('input',{inputmode:'numeric',type:'text',dir:'ltr',placeholder:'اكتب الناتج','aria-label':'الناتج',autocomplete:'off'}),b=el('button',{type:'submit',cls:'btn',text:'إجابة'});
- card.append(out,el('p',{cls:'q-text en',dir:'ltr',text:p.q}),form);form.append(inp,b);var done=false;
- function end(timedOut){if(done)return;done=true;clearInterval(timer);var a=inp.value.trim().replace(/[٠-٩۰-۹]/g,d=>'٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10),ok=!timedOut&&/^-?\d+$/.test(a)&&+a===p.answer;inp.disabled=true;b.disabled=true;card.append(feedbackBox(ok,timedOut?'انتهى الوقت.':ok?'إجابة صحيحة.':'إجابة غير صحيحة.'),continueBtn(ok,a,false));}
- function tick(){var left=expires-Date.now();out.textContent='الوقت المتبقي: '+(Math.max(0,left)/1000).toFixed(1)+' ث';if(left<=0)end(true);}
- var timer=setInterval(tick,100);tick();stopTestAudio=function(){clearInterval(timer);};form.addEventListener('submit',e=>{e.preventDefault();if(inp.value.trim())end(Date.now()>=expires);});inp.focus();
+function renderSpeed(card,st){
+ var standard=60,level=RAZI.expected[gradeOf(session.cls)]||6;
+ st.speedMode='minute';st.rounds=st.rounds||[];
+ var heading=el('h2',{text:'سرعة الحساب'}), summary=el('div',{cls:'speed-summary','aria-live':'polite'}), body=el('div',{cls:'speed-body'}),back=el('button',{cls:'btn ghost mt',text:'رجوع إلى المهارات'});
+ card.append(heading,el('p',{cls:'note',text:'أكمل محاولتين. النتيجة هي أعلى عدد من الإجابات الصحيحة. الإجابة الخاطئة لا تخصم من العدد.'}),summary,body,back);
+ function home(){saveProg();screen='home';render();}
+ back.onclick=home;
+ function scoreText(){
+  summary.replaceChildren();
+  if(!st.rounds.length){summary.textContent=st.speedRound?'المحاولة الأولى جارية.':'لم تبدأ أي محاولة بعد.';return;}
+  summary.append(el('b',{text:'نتائج المحاولات'}));st.rounds.forEach((x,i)=>summary.append(el('p',{text:'المحاولة '+(i+1)+': '+x.correct+' صحيحة في '+x.seconds+' ثانية'})));
+ }
+ function complete(){
+  var r=st.speedRound;if(!r)return;
+  st.rounds.push({correct:r.correct,seconds:r.seconds});delete st.speedRound;
+  if(st.rounds.length===2){st.status='done';}
+  saveProg();render();
+ }
+ function next(r){
+  var gen;for(var i=0;i<80;i++){gen=generateSpeed(level);if(!r.seen.includes(gen.q))break;}
+  r.seen.push(gen.q);r.question=gen;r.questionAt=Date.now();
+ }
+ scoreText();
+ if(st.rounds.length>=2){var best=Math.max(...st.rounds.map(x=>x.correct));body.append(el('p',{cls:'speed-best',text:'أفضل نتيجة: '+best+' إجابة صحيحة في '+st.rounds[0].seconds+' ثانية'}));return;}
+ var r=st.speedRound;if(!r){
+  var seconds=st.rounds[0]?.seconds||(timeExtended(session.sid)?90:standard),start=el('button',{cls:'btn big mt speed-start',text:st.rounds.length?'ابدأ المحاولة الثانية':'ابدأ'});
+  body.append(el('p',{text:'المحاولة '+(st.rounds.length+1)+' من 2 | '+seconds+' ثانية'+(seconds!==standard?' (وقت ممتد)':'')}),start);
+  start.onclick=()=>{if(st.speedRound)return;st.speedRound={seconds:seconds,deadline:Date.now()+seconds*1000,correct:0,answered:0,seen:st.speedSeen||[]};st.speedSeen=st.speedRound.seen;next(st.speedRound);saveProg();render();};return;
+ }
+ if(Date.now()>=r.deadline){complete();return;}
+ var meter=el('div',{cls:'speed-meter','aria-hidden':'true'},el('span')),time=el('div',{cls:'speed-time',role:'timer','aria-label':'الوقت المتبقي'}),q=el('p',{cls:'speed-question',dir:'ltr'}),form=el('form',{cls:'speed-form'}),inp=el('input',{inputmode:'numeric',type:'text',dir:'ltr',placeholder:'اكتب الناتج','aria-label':'الناتج',autocomplete:'off'}),submit=el('button',{type:'submit',cls:'btn',text:'إجابة'}),feedback=el('p',{cls:'note',role:'status'});
+ form.append(inp,submit);body.append(el('p',{cls:'note',text:'المحاولة '+(st.rounds.length+1)+' من 2'}),time,meter,q,form,feedback);q.textContent=r.question.q;back.textContent='الرجوع إلى المهارات (الوقت يستمر)';
+ var timer;
+ function update(){var left=Math.max(0,r.deadline-Date.now()), sec=Math.ceil(left/1000);time.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');meter.firstChild.style.transform='scaleX('+(left/(1000*r.seconds))+')';if(left<=0){clearInterval(timer);complete();}}
+ timer=setInterval(update,75);stopTestAudio=()=>clearInterval(timer);update();
+ form.onsubmit=e=>{e.preventDefault();if(Date.now()>=r.deadline){update();return;}var v=inp.value.trim().replace(/[٠-٩۰-۹]/g,d=>'٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10);if(!/^-?\d+$/.test(v)){feedback.textContent='أدخل رقمًا صحيحًا.';return;}
+  var now=Date.now();if(now>=r.deadline){update();return;}var ok=Number(v)===r.question.answer;r.answered++;if(ok)r.correct++;
+  st.log.push({id:'MA-SPEED-MIN-L'+level+'-'+Math.abs(hashCode(r.question.q)).toString(36),lvl:level,answer:v,ok:ok,ms:Math.max(0,now-r.questionAt),rate:null,rushed:false,phase:'محاولة '+(st.rounds.length+1),rule:null});
+  feedback.textContent=ok?'إجابة صحيحة.':'إجابة غير صحيحة.';next(r);st.speedSeen=r.seen;saveProg();q.textContent=r.question.q;inp.value='';inp.focus();
+ };inp.focus();
 }
 function shuffleOpts(variant){ /* يعيد {options, answer} بعد خلط الخيارات */
   var idxs=shuffle(variant.o.map(function(_,i){return i;}));

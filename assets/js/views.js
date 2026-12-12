@@ -77,14 +77,16 @@ function renderResults(root){
   root.appendChild(card);
 }
 function buildResultTable(){
-  var values={};SKILLS.forEach(function(k){var st=prog.skills[k.id];values[k.id]=st.status==='skipped'?'s':st.achieved;});
+  var values={};SKILLS.forEach(function(k){var st=prog.skills[k.id];values[k.id]=st.status==='skipped'?'s':k.type==='speed'?null:st.achieved;});
   var grade=gradeOf(session.cls);
   return el('div',{cls:'mt'},el('p',{cls:'note',text:gradeGuide(grade)}),skillBreakdown(values,grade,13,parseCode(makeCode()).m));
 }
 function gradeGuide(grade){return 'الصف '+grade+' | المكافئات والحدود إرشادية تجريبية، وليست معايير رسمية.';}
-function classify(value,grade,id,edition,meta){var rank=raziRank(value,grade,edition,meta?.e);return {rank,txt:rank!==null?RAZI.classification[rank]:value==='s'?'مُتخطّاة':Number.isInteger(value)?'نتيجة سابقة دون مقارنة':'غير مقاسة',clsName:rank===null?'lvl-mid':['lvl-weak','lvl-mid','lvl-good','lvl-advanced'][rank]};}
+function minuteRounds(meta){if(meta?.mode!=='minute'||!Array.isArray(meta.rounds))return [];var rows=meta.rounds.slice(0,2).filter(x=>Number.isInteger(x?.correct)&&x.correct>=0&&[60,90].includes(x.seconds));return rows.length===2&&rows[0].seconds!==rows[1].seconds?[]:rows;}
+function minuteScore(meta){var r=minuteRounds(meta);return r.length===2?Math.max(...r.map(x=>x.correct))+' إجابة صحيحة في '+r[0].seconds+' ثانية'+(r[0].seconds===90?' (وقت ممتد)':''):r.length?'محاولة واحدة؛ النتيجة غير مكتملة':'غير مقاسة';}
+function classify(value,grade,id,edition,meta){if(id==='math_speed'&&meta?.mode==='minute')return {rank:null,txt:value==='s'?'مُتخطّاة':minuteScore(meta),clsName:'lvl-mid'};var rank=raziRank(value,grade,edition,meta?.e);return {rank,txt:rank!==null?RAZI.classification[rank]:value==='s'?'مُتخطّاة':Number.isInteger(value)?'نتيجة سابقة دون مقارنة':'غير مقاسة',clsName:rank===null?'lvl-mid':['lvl-weak','lvl-mid','lvl-good','lvl-advanced'][rank]};}
 function attainment(rec){var score=SKILLS.map(k=>classify(rec.s[k.id],gradeOf(rec.c),k.id,rec.r,rec.m?.[k.id]).rank).filter(x=>x!==null);return {met:score.filter(x=>x>=2).length,total:score.length};}
-function skillBreakdown(values,grade,edition,meta){var grid=el('div',{cls:'cards-report'});SKILLS.forEach(k=>{var v=values[k.id],m=meta?.[k.id],c=classify(v,grade,k.id,edition,m),eq=c.rank!==null?RAZI.levelGrades[v]:null,d=eq?grade-eq:null;var card=el('section',{cls:'skill-result'},el('b',{text:k.name}),el('div',{text:Number.isInteger(v)?'المستوى '+v+' من 9':'دون مستوى مقاس'}),el('small',{text:eq?'المكافئ: الصف '+eq+' | '+(d===0?'في مستواه':d>0?'متأخر '+d+' صفوف':'أعلى بـ'+(-d)+' صفوف'):c.rank!==null?'دون مكافئ صفّي':'دون مقارنة صفية'}),el('p',{cls:c.clsName,text:c.txt}));grid.append(card);});return grid;}
+function skillBreakdown(values,grade,edition,meta){var grid=el('div',{cls:'cards-report'});SKILLS.forEach(k=>{var v=values[k.id],m=meta?.[k.id],c=classify(v,grade,k.id,edition,m),eq=c.rank!==null?RAZI.levelGrades[v]:null,d=eq?grade-eq:null;var card=el('section',{cls:'skill-result'},el('b',{text:k.name}),el('div',{text:k.type==='speed'&&m?.mode==='minute'?(minuteRounds(m).map(r=>r.correct+' صحيحة').join(' | ')||'دون محاولات مسجّلة'):Number.isInteger(v)?'المستوى '+v+' من 9':'دون مستوى مقاس'}),el('small',{text:eq?'المكافئ: الصف '+eq+' | '+(d===0?'في مستواه':d>0?'متأخر '+d+' صفوف':'أعلى بـ'+(-d)+' صفوف'):c.rank!==null?'دون مكافئ صفّي':k.type==='speed'&&m?.mode==='minute'?'مقياس مستقل، بلا تصنيف صفّي':'دون مقارنة صفية'}),el('p',{cls:c.clsName,text:c.txt}));grid.append(card);});return grid;}
 function teacherStore(){
   try{return JSON.parse(localStorage.getItem('razi_teacher')||'{}');}catch(e){return {};}
 }
@@ -93,7 +95,7 @@ function saveTeacherStore(s){try{localStorage.setItem('razi_teacher',JSON.string
 function expectationReference(){var d=el('details',{cls:'mt'},el('summary',{text:'حدود الفرز التجريبية بحسب الصف'}));[5,6,7,8].forEach(g=>d.append(el('p',{text:'الصف '+g+' | دعم عاجل حتى '+RAZI.urgent[g]+'؛ يحقق المتوقع من '+RAZI.expected[g]+'؛ متميّز من '+RAZI.excellent[g]+(g>=7?' مع خطأ واحد أو أقل في المستوى 9':'')})));return d;}
 var teacherFilters={grade:'',skill:'',rank:''};
 function filters(panel){var row=el('div',{cls:'report-filter'});[['grade','الصف',[5,6,7,8].map(g=>[g,'الصف '+g])],['skill','المهارة',SKILLS.map(k=>[k.id,k.name])],['rank','الفئة',RAZI.classification.map((x,i)=>[i,x])]].forEach(([k,label,items])=>{var sel=el('select',{'aria-label':label},el('option',{value:'',text:'كل '+label}));items.forEach(([v,t])=>sel.append(el('option',{value:v,text:t})));sel.value=teacherFilters[k];sel.onchange=()=>{teacherFilters[k]=sel.value;render();};row.append(sel);});panel.append(row);}
-function matchesFilter(r){var g=gradeOf(r.c),f=teacherFilters;if(f.grade&&+f.grade!==g)return false;var list=f.skill?SKILLS.filter(k=>k.id===f.skill):SKILLS;if(!f.rank)return !f.skill||list.some(k=>Number.isInteger(r.s[k.id]));return list.some(k=>raziRank(r.s[k.id],g,r.r,r.m?.[k.id]?.e)===+f.rank);}
+function matchesFilter(r){var g=gradeOf(r.c),f=teacherFilters;if(f.grade&&+f.grade!==g)return false;var list=f.skill?SKILLS.filter(k=>k.id===f.skill):SKILLS;if(!f.rank)return !f.skill||list.some(k=>Number.isInteger(r.s[k.id])||k.type==='speed'&&minuteRounds(r.m?.[k.id]).length===2);return list.some(k=>raziRank(r.s[k.id],g,r.r,r.m?.[k.id]?.e)===+f.rank);}
 function setAccommodation(card){var id=el('input',{inputmode:'numeric',placeholder:'رقم الطالب'}),yes=el('input',{type:'checkbox'}),note=el('p',{role:'status'}),btn=el('button',{cls:'btn secondary',text:'حفظ تمديد الوقت'});id.onchange=()=>{yes.checked=timeExtended(id.value.trim());};btn.onclick=()=>{var sid=id.value.trim();if(!/^\d{2,24}$/.test(sid)){note.textContent='أدخل رقم طالب صالحًا.';return;}try{var data=JSON.parse(localStorage.getItem('razi_v13_extra_time')||'{}');data[sid]=yes.checked;localStorage.setItem('razi_v13_extra_time',JSON.stringify(data));note.textContent='حُفظ على هذا المتصفح فقط.';}catch(e){note.textContent='تعذّر الحفظ.';}};card.append(el('details',{},el('summary',{text:'تمديد وقت سرعة الحساب ×1.5'}),id,el('label',{},yes,' تفعيل التمديد'),btn,note));}
 function renderTeacher(root){
   var card=el('div',{cls:'main-card'});
@@ -133,7 +135,7 @@ function renderTeacher(root){
       if(versions.length>1)card.appendChild(el('h3',{cls:'mt',text:'تحليل '+v}));
       card.appendChild(buildAnalysis(recs.filter(function(r){return resultEdition(r)===v;})));
     });
-    var toolsRow=el('div',{cls:'mt'}); var csv=el('button',{cls:'btn secondary',text:'تصدير النتائج CSV'});csv.onclick=()=>csvFile('alrazi-results.csv',[['الرقم','الاسم','الصف','النسخة','المهارة','المستوى','الفئة'],...recs.flatMap(r=>SKILLS.map(k=>[r.i,r.n,r.c,r.r,k.name,r.s[k.id],classify(r.s[k.id],gradeOf(r.c),k.id,r.r,r.m?.[k.id]).txt]))]);toolsRow.append(csv);
+    var toolsRow=el('div',{cls:'mt'}); var csv=el('button',{cls:'btn secondary',text:'تصدير النتائج CSV'});csv.onclick=()=>csvFile('alrazi-results.csv',[['الرقم','الاسم','الصف','النسخة','المهارة','المستوى','الفئة','سرعة الحساب: الأفضل','مدة المحاولة بالثواني'],...recs.flatMap(r=>SKILLS.map(k=>[r.i,r.n,r.c,r.r,k.name,r.s[k.id],classify(r.s[k.id],gradeOf(r.c),k.id,r.r,r.m?.[k.id]).txt,k.type==='speed'&&minuteRounds(r.m?.[k.id]).length===2?Math.max(...minuteRounds(r.m[k.id]).map(x=>x.correct)):'',k.type==='speed'?(minuteRounds(r.m?.[k.id])[0]?.seconds??''):'']))]);toolsRow.append(csv);
     var cpR=el('button',{cls:'btn secondary',text:'نسخ ملخص التقرير'});
     cpR.addEventListener('click',function(){copyText(reportText(recs),cpR);});
     toolsRow.appendChild(cpR);
@@ -151,14 +153,14 @@ function renderTeacher(root){
   card.appendChild(back);
   root.appendChild(card);
 }
-function resultEdition(r){return r.r===13?'النسخة ١٣':r.r===10?'النسخة ١٠':r.r===9?'النسخة ٩':r.r===8?'النسخة ٨':r.r===7?'النسخة ٧':r.r===6?'النسخة ٦':r.r===5?'النسخة ٥':'النسخ السابقة';}
+function resultEdition(r){return r.r===13?(r.m?.math_speed?.mode==='minute'?'النسخة ١٣ (سرعة بالدقيقة)':'النسخة ١٣ (سرعة لكل سؤال)'):r.r===10?'النسخة ١٠':r.r===9?'النسخة ٩':r.r===8?'النسخة ٨':r.r===7?'النسخة ٧':r.r===6?'النسخة ٦':r.r===5?'النسخة ٥':'النسخ السابقة';}
 function importCodes(text){
   var found=String(text).match(/RAZI1-[A-Za-z0-9\-_]+/g)||[];
   var store=teacherStore();var okN=0,badN=0;
   found.forEach(function(code){
     var rec=parseCode(code);
     if(!rec){badN++;return;}
-    var key=rec.i+'|'+rec.c+(rec.r===13?'|13':rec.r===10?'|10':rec.r===9?'|9':rec.r===8?'|8':rec.r===7?'|7':rec.r===6?'|6':rec.r===5?'|5':'');
+    var key=rec.i+'|'+rec.c+(rec.r===13?(rec.m?.math_speed?.mode==='minute'?'|13-minute':'|13'):rec.r===10?'|10':rec.r===9?'|9':rec.r===8?'|8':rec.r===7?'|7':rec.r===6?'|6':rec.r===5?'|5':'');
     if(!store[key]||String(rec.d)>=String(store[key].d)){store[key]=rec;}
     okN++;
   });
@@ -237,7 +239,7 @@ function drawProfile(root, rec, source){
  panel.append(el('p',{cls:'report-meta',text:sum.total?'أقل من المتوقع: '+(sum.total-sum.met)+' من '+sum.total+' مهارة مقاسة':'لا توجد مهارات قابلة للتصنيف على السلم الحالي'}));
  var groups=el('div',{cls:'report-groups'});GROUPS.forEach(g=>{var rs=SKILLS.filter(k=>k.group===g.id).map(k=>raziRank(rec.s[k.id],grade,rec.r,rec.m?.[k.id]?.e)).filter(r=>r!==null);groups.append(el('div',{text:g.name+': '+(rs.length?rs.filter(r=>r>=2).length+' من '+rs.length+' حققت المتوقع':'لا نتائج مقارنة')}));});panel.append(groups,skillBreakdown(rec.s,grade,rec.r,rec.m));
  var rushed=0, now=rec.r===RAZI.edition, errors=[];if(now)SKILLS.forEach(k=>{var m=rec.m?.[k.id];if(!m)return;rushed+=Number(m.h)||0;Object.entries(m.dict||{}).forEach(([name,n])=>errors.push(k.name+': '+name+' ('+n+')'));});
- panel.append(el('p',{cls:'note',text:'أخطاء الإملاء المسجلة بحسب وسم السؤال: '+(errors.join('، ')||'لا بيانات')}),el('p',{cls:'note',text:'المتوسط للإجابات الصحيحة ضمن الوقت: '+(now&&Number.isFinite(rec.m?.math_speed?.ms)?(rec.m.math_speed.ms/1000).toFixed(1)+' ثانية':'لا بيانات')+' | إجابات متسرّعة مستثناة: '+(now?rushed:'لا بيانات')}));
+ panel.append(el('p',{cls:'note',text:'أخطاء الإملاء المسجلة بحسب وسم السؤال: '+(errors.join('، ')||'لا بيانات')}),el('p',{cls:'note',text:(rec.m?.math_speed?.mode==='minute'?'سرعة الحساب: '+minuteScore(rec.m.math_speed):'سرعة الحساب (الصيغة السابقة)، متوسط زمن الإجابة الصحيحة: '+(now&&Number.isFinite(rec.m?.math_speed?.ms)?(rec.m.math_speed.ms/1000).toFixed(1)+' ثانية':'لا بيانات'))+' | إجابات متسرّعة مستثناة: '+(now?rushed:'لا بيانات')}));
  var weak=k=>{var r=raziRank(rec.s[k],grade,rec.r,rec.m?.[k]?.e);return r!==null&&r<2;},good=k=>raziRank(rec.s[k],grade,rec.r,rec.m?.[k]?.e)>=2,notes=[];
  for(var l of (RAZI.scienceMathInEnglish?['en','ar']:['ar','en'])){var p=l==='ar'?'العربية: ':'الإنجليزية: ';if(weak(l+'_read')&&weak(l+'_vocab'))notes.push(p+RAZI.notes.language);if(weak(l+'_aloud')&&good(l+'_listen'))notes.push(p+RAZI.notes.decoding);if(weak(l+'_listen')&&weak(l+'_read'))notes.push(p+RAZI.notes.general);}
  if(good('math_ops')&&weak('math_word')&&weak(RAZI.scienceMathInEnglish?'en_read':'ar_read'))notes.push(RAZI.notes.words);

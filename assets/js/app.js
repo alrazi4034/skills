@@ -22,32 +22,33 @@ var SKILLS=[
 var names=['فهم القراءة','القراءة بصوت عالٍ','الإملاء (الكتابة مما تسمع)','فهم الاستماع','معاني الكلمات'];
 var descriptions=['قراءة نص واختيار إجابته','قراءة جملة بالميكروفون','كتابة الحرف أو النص المسموع','الاستماع إلى نص وفهمه','فهم معنى الكلمة أو ضدها'];
 SKILLS.forEach(function(k,i){if(i<10){k.name=names[i%5]+(i>=5?' (إنجليزي)':'');k.desc=descriptions[i%5];}else{k.name=i===10?'الأعداد والعمليات':'المسائل الكلامية';k.desc=i===10?'فهم الأعداد وإجراء العمليات':'اختيار العملية المناسبة لحل مسألة';}});
-SKILLS.push({id:'math_speed',group:'math',name:'سرعة الحساب',desc:'حل حساب ذهني ضمن الوقت',type:'speed',lang:'ar'});
+SKILLS.push({id:'math_speed',group:'math',name:'سرعة الحساب',desc:'كم مسألة تحلّ بشكل صحيح في دقيقة؟',type:'speed',lang:'ar'});
 function skillById(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)return SKILLS[i];return null;}
 function bankFor(skill){return BANK13[skill.id]||null;}
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='gate';
 function progKey(){return 'razi_prog_v13_'+session.sid;}
-function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{}};});return p;}
+function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{}};});p.skills.math_speed.speedMode='minute';return p;}
 function saveProg(){try{localStorage.setItem(progKey(),JSON.stringify(prog));}catch(e){}}
 function loadProg(){
   try{
     var saved=localStorage.getItem(progKey());
-    if(saved){prog=JSON.parse(saved);return true;}
+    if(saved){prog=JSON.parse(saved);var old=prog.skills.math_speed;if(old&&old.speedMode!=='minute'){prog.legacyMathSpeed=old;prog.skills.math_speed=freshProg().skills.math_speed;prog.skills.math_speed.speedMode='minute';saveProg();}return true;}
 
   }catch(e){}
   prog=freshProg();return false;
 }
 function skillState(id){return prog.skills[id];}
 function allDone(){return SKILLS.every(function(k){var s=prog.skills[k.id];return s.status==='done'||s.status==='skipped';});}
+function completionPoints(st){return st.status==='skipped'?0:st.speedMode==='minute'?(st.rounds?.length||0)*MAX_LEVEL/2:st.achieved;}
 function groupProgress(gid){
   var ks=SKILLS.filter(function(k){return k.group===gid;}),sum=0;
-  ks.forEach(function(k){var s=prog.skills[k.id];sum+=(s.status==='skipped'?0:s.achieved)/MAX_LEVEL;});
+  ks.forEach(function(k){var s=prog.skills[k.id];sum+=completionPoints(s)/MAX_LEVEL;});
   return Math.round(100*sum/ks.length);
 }
 function overallProgress(){
-  var sum=0;SKILLS.forEach(function(k){var s=prog.skills[k.id];sum+=(s.status==='skipped'?0:s.achieved)/MAX_LEVEL;});
+  var sum=0;SKILLS.forEach(function(k){var s=prog.skills[k.id];sum+=completionPoints(s)/MAX_LEVEL;});
   return Math.round(100*sum/SKILLS.length);
 }
 
@@ -72,6 +73,8 @@ function checksum(str){
 function makeCode(){
   var s={};SKILLS.forEach(function(k){var st=prog.skills[k.id];s[k.id]=st.status==='skipped'?'s':st.status==='done'?(st.achieved||0):null;});
   var meta={};SKILLS.forEach(function(k){var st=prog.skills[k.id],logs=st.log||[],sp=logs.filter(x=>x.ok);meta[k.id]={e:st.errors9,h:st.rush||0,dict:logs.filter(x=>!x.ok&&x.rule).reduce((acc,x)=>(acc[x.rule]=(acc[x.rule]||0)+1,acc),{}),ms:k.type==='speed'&&sp.length?Math.round(sp.reduce((sum,x)=>sum+x.ms,0)/sp.length):null};});
+  meta.math_speed={mode:'minute',rounds:(prog.skills.math_speed.rounds||[]).map(x=>({correct:x.correct,seconds:x.seconds}))};
+  s.math_speed=prog.skills.math_speed.status==='skipped'?'s':null;
   var payload={v:1,r:13,m:meta,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
   var json=JSON.stringify(payload);
   return 'الاسم: '+session.name+'\nالصف: '+session.cls+'\nرقم الطالب: '+session.sid+'\n'+'RAZI1-'+b64urlEncode(json)+checksum(json);
@@ -213,14 +216,16 @@ function renderHome(root){
       var row=el('div',{cls:'skill-row'});
       row.appendChild(el(st.status==='active'?'button':'span',{cls:'nm skill-name',type:st.status==='active'?'button':null,text:k.name.replace(/ بالإنجليزية$|الإنجليزية:/,'').replace(/^المفردات المرادفات/,'المفردات: المرادفات')}));
       var stTxt,stBadge;
-      if(st.status==='done'&&st.stoppedAt){stTxt='توقف عند المستوى '+st.stoppedAt;stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
+      if(k.type==='speed'&&st.status==='done'){stTxt='محاولتان مكتملتان';stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
+      else if(k.type==='speed'&&st.rounds?.length){stTxt='محاولة مكتملة من 2';stBadge=el('span',{cls:'badge b-prog',text:'جارٍ'});}
+      else if(st.status==='done'&&st.stoppedAt){stTxt='توقف عند المستوى '+st.stoppedAt;stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
       else if(st.status==='done'){stTxt='أتمّ كل المستويات';stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
       else if(st.status==='skipped'){stTxt='تم تخطيه';stBadge=el('span',{cls:'badge b-skip',text:'مخطي'});}
       else if(st.achieved>0||st.strikes>0||Object.keys(st.used).length){stTxt='المستوى '+st.lvl+' من '+MAX_LEVEL;stBadge=el('span',{cls:'badge b-prog',text:'جارٍ'});}
       else {stTxt='لم يبدأ';stBadge=el('span',{cls:'badge b-new',text:'جديد'});}
       row.appendChild(stBadge);row.appendChild(el('small',{cls:'skill-desc',text:k.desc}));
       var mini=el('div',{cls:'mini'});var mb=el('div',{cls:'pbar'});mb.appendChild(el('span'));
-      mb.firstChild.style.width=(st.status==='skipped'?0:Math.round(100*st.achieved/MAX_LEVEL))+'%';
+      mb.firstChild.style.width=Math.round(100*completionPoints(st)/MAX_LEVEL)+'%';
       mini.appendChild(mb);row.appendChild(mini);
       row.appendChild(el('span',{cls:'st',text:stTxt}));
       if(st.status==='active'){row.addEventListener('click',function(){startSkill(k.id);});}
