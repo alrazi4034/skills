@@ -1,0 +1,361 @@
+﻿id,skill,level,language,exact_text,status,file,availability,priority
+AR-LIST-L1-06,listen,1,ar,رَسَمَتْ نُورُ نَجْمَةً.,NEW,ar-list-l1-06.mp3,PENDING,1
+AR-LIST-L2-06,listen,2,ar,عَادَ عُمَرُ إِلَى الْبَيْتِ وَحَمَلَ مَعَهُ كِيسَ التُّفَّاحِ.,NEW,ar-list-l2-06.mp3,PENDING,1
+AR-LIST-L3-06,listen,3,ar,"وَضَعَتْ لَيْلَى الْبَذْرَةَ فِي التُّرَابِ، ثُمَّ سَقَتْهَا بِقَلِيلٍ مِنَ الْمَاءِ.",NEW,ar-list-l3-06.mp3,PENDING,1
+AR-LIST-L4-06,listen,4,ar,"تَأَخَّرَتِ الْحَافِلَةُ بِسَبَبِ أَعْمَالِ الطَّرِيقِ، فَدَخَلَ الطُّلَّابُ مِنَ الْبَابِ الْجَانِبِيِّ بَعْدَ وُصُولِهِمْ.",NEW,ar-list-l4-06.mp3,PENDING,1
+AR-LIST-L5-06,listen,5,ar,"نَصَحَ الْمُرْشِدُ الزُّوَّارَ بِالْمَشْيِ فِي الْمَمَرِّ الْمَحْدُودِ، حَتَّى لَا يَدُوسُوا النَّبَاتَاتِ الصَّغِيرَةَ دُونَ أَنْ يَلْحَظُوهَا.",NEW,ar-list-l5-06.mp3,PENDING,1
+AR-LIST-L6-06,listen,6,ar,"تَحُدُّ جُذُورُ الْقُرْمِ مِنْ حَرَكَةِ الرَّمْلِ عِنْدَ مَرُورِ الْأَمْوَاجِ، فَتُسَاعِدُ عَلَى حِمَايَةِ ضِفَافِ السَّاحِلِ مِنَ التَّآكُلِ.",NEW,ar-list-l6-06.mp3,PENDING,1
+AR-LIST-L7-06,listen,7,ar,"أَضَافَ الْمَتْحَفُ خَرِيطَةً تُبَيِّنُ طُرُقَ السُّفُنِ، لِيَرْبِطَ الزَّائِرُ بَيْنَ الْأَدَوَاتِ الْمَعْرُوضَةِ وَالْأَمَاكِنِ الَّتِي اسْتُخْدِمَتْ فِيهَا.",NEW,ar-list-l7-06.mp3,PENDING,1
+AR-LIST-L8-06,listen,8,ar,لَا يَكْفِي أَنْ نَزْرَعَ شَتَلَاتٍ فِي الْحَدِيقَةِ؛ فَبَقَاؤُهَا يَتَطَلَّبُ اخْتِيَارَ أَنْوَاعٍ مُلَائِمَةٍ لِلْمَنَاخِ وَمُتَابَعَةَ سَقْيِهَا.,NEW,ar-list-l8-06.mp3,PENDING,1
+AR-LIST-L9-06,listen,9,ar,"تَنْشُرُ الْمَكْتَبَةُ قَائِمَةَ الْكُتُبِ الْمُتَاحَةِ لِلْإِعَارَةِ، وَتُحَدِّثُهَا بَعْدَ كُلِّ إِعَارَةٍ؛ حَتَّى يَتَأَكَّدَ الطَّالِبُ مِنْ تَوَفُّرِ الْكِتَابِ قَبْلَ زِيَارَتِهَا.",NEW,ar-list-l9-06.mp3,PENDING,1
+EN-LIST-L1-06,listen,1,en,The fish is small.,NEW,en-list-l1-06.mp3,PENDING,1
+EN-LIST-L2-06,listen,2,en,Lina puts her shoes next to the stairs.,NEW,en-list-l2-06.mp3,PENDING,1
+EN-LIST-L3-06,listen,3,en,Bring your notebook on Monday. Leave your colored pencils at home.,NEW,en-list-l3-06.mp3,PENDING,1
+EN-LIST-L4-06,listen,4,en,"The lift is closed this morning, so visitors should use the stairs beside the main door.",NEW,en-list-l4-06.mp3,PENDING,1
+EN-LIST-L5-06,listen,5,en,A guide asks walkers to stay on the path so that young plants near the path can grow without being stepped on.,NEW,en-list-l5-06.mp3,PENDING,1
+EN-LIST-L6-06,listen,6,en,The school has set one shelf aside for books that students can borrow without asking a teacher. They put each book back after they finish reading it.,NEW,en-list-l6-06.mp3,PENDING,1
+EN-LIST-L7-06,listen,7,en,"On a walk beside the coast, we saw small holes in the sand. The guide explained that crabs hide there when the beach is hot and come out later to look for food.",NEW,en-list-l7-06.mp3,PENDING,1
+EN-LIST-L8-06,listen,8,en,"A repair group teaches visitors how to fix simple tools. The leader says the goal is not to save every broken object, but to help people decide what can still be used.",NEW,en-list-l8-06.mp3,PENDING,1
+EN-LIST-L9-06,listen,9,en,The town added a shaded stop near the sports hall. The announcement lists the buses that stop there and gives the first and last times for each route. It also explains how to find the schedule on days when the hall is closed.,NEW,en-list-l9-06.mp3,PENDING,1
+AR-LIST-L1-01,listen,1,ar,وَقَفَتْ هِنْدٌ قُرْبَ الْبَحْرِ.,CHANGED,ar-list-l1-01.mp3,PENDING,2
+AR-LIST-L1-04,listen,1,ar,حَمَلَ يَاسِرٌ ثَلَاثَ كُرَاتٍ.,CHANGED,ar-list-l1-04.mp3,PENDING,2
+AR-LIST-L4-01,listen,4,ar,"تَعَطَّلَ مِصْبَاحُ الْمَمَرِّ، فَأَضَاءَ الْحَارِسُ الْمِصْبَاحَ الْقَرِيبَ مِنَ الْمَدْخَلِ.",CHANGED,ar-list-l4-01.mp3,PENDING,2
+AR-LIST-L4-03,listen,4,ar,أَغْلَقَ الْعَامِلُ طَرِيقَ الْمَكْتَبَةِ لِتَجِفَّ الْأَرْضُ. دَلَّ الزُّوَّارَ عَلَى بَابٍ آخَرَ قُرْبَ الْحَدِيقَةِ.,CHANGED,ar-list-l4-03.mp3,PENDING,2
+AR-LIST-L6-02,listen,6,ar,زَارَ حَمَدٌ مَعْرِضًا لِلْفَخَّارِ. شَاهَدَ الْحِرَفِيَّ يُشَكِّلُ الطِّينَ الرَّطْبَ قَبْلَ أَنْ يَتْرُكَهُ حَتَّى يَجِفَّ.,CHANGED,ar-list-l6-02.mp3,PENDING,2
+AR-LIST-L8-03,listen,8,ar,"يُرَاجِعُ مُرْشِدُ الْمَحْمِيَّةِ حَالَةَ الْمَمَرَّاتِ بَعْدَ الرِّيَاحِ، وَيُغْلِقُ الْمَمَرَّ الَّذِي غَطَّاهُ الرَّمْلُ رَيْثَمَا يُزِيلُهُ الْعَامِلُونَ.",CHANGED,ar-list-l8-03.mp3,PENDING,2
+AR-LIST-L8-04,listen,8,ar,يَضَعُ الْمَتْحَفُ صُوَرَ الْأَدَوَاتِ قُرْبَ الْقِطَعِ الْأَثَرِيَّةِ. وَتُبَيِّنُ الصُّوَرُ كَيْفَ كَانَ النَّاسُ يَسْتَعْمِلُونَ الْقِطَعَ قَدِيمًا.,CHANGED,ar-list-l8-04.mp3,PENDING,2
+AR-LIST-L9-01,listen,9,ar,"تَسْتَخْدِمُ الْمَدْرَسَةُ مِقْيَاسَ الْمَطَرِ لِتُقَرِّرَ حَاجَةَ حَدِيقَتِهَا إِلَى السَّقْيِ. إِذَا كَفَتْ كَمِّيَّةُ الْمَطَرِ، يُؤَجَّلُ السَّقْيُ لِتَقْلِيلِ اسْتِهْلَاكِ الْمَاءِ.",CHANGED,ar-list-l9-01.mp3,PENDING,2
+AR-LIST-L9-03,listen,9,ar,"نَشَرَ الْمَرْكَزُ دَلِيلًا يَصِفُ حَرَكَةَ قَوَارِبِ الصَّيْدِ فِي الْمِينَاءِ، وَأَرْفَقَ بِهِ خَرِيطَةً تُحَدِّدُ مَمَرَّ الْقَوَارِبِ حَتَّى لَا يَقْتَرِبَ مِنْهُ السُّبَّاحُونَ.",CHANGED,ar-list-l9-03.mp3,PENDING,2
+AR-ORAL-L1-06,aloud,1,ar,الْوَرْدَةُ حَمْرَاءُ الْلَّوْنِ.,CHANGED,ar-oral-l1-06.mp3,PENDING,2
+AR-ORAL-L9-01,aloud,9,ar,يَقْتَضِي فَهْمُ النَّتَائِجِ التَّمْيِيزَ بَيْنَ الْمُصَادَفَةِ وَالْعَلَاقَةِ فِي كُلِّ تَجْرِبَةٍ.,CHANGED,ar-oral-l9-01.mp3,PENDING,2
+AR-ORAL-L9-03,aloud,9,ar,تُسْهِمُ التَّجَارِبُ الْمُتَكَرِّرَةُ فِي تَقْلِيلِ أَثَرِ الْمُصَادَفَةِ فِي نَتَائِجِ الدِّرَاسَةِ.,CHANGED,ar-oral-l9-03.mp3,PENDING,2
+AR-ORAL-L9-05,aloud,9,ar,"لَمْ تُجِبِ اللَّجْنَةُ عَنِ الِاعْتِرَاضِ، لَكِنَّهَا طَلَبَتْ أَدِلَّةً أُخْرَى قَبْلَ اتِّخَاذِ الْقَرَارِ.",CHANGED,ar-oral-l9-05.mp3,PENDING,2
+EN-DICT-L5-05,dict,5,en,The floor is wet.,CHANGED,en-dict-l5-05.mp3,PENDING,2
+EN-DICT-L6-04,dict,6,en,The caretaker placed a sign near the stairs.,CHANGED,en-dict-l6-04.mp3,PENDING,2
+EN-LIST-L9-02,listen,9,en,A ranger explains that turtles need a clear route from the sea to dry sand. A fence has openings so turtles can pass while visitors stay away from nests.,CHANGED,en-list-l9-02.mp3,PENDING,2
+EN-LIST-L9-03,listen,9,en,The museum replaced a long label with a drawing and two short sentences. The guide says younger visitors now have a way to identify the tool before an adult reads its full story.,CHANGED,en-list-l9-03.mp3,PENDING,2
+EN-ORAL-L3-02,aloud,3,en,We shared the last piece of bread.,CHANGED,en-oral-l3-02.mp3,PENDING,2
+AR-DICT-L5-01,dict,5,ar,أَحْضَرَ أَحْمَدُ إِبْرَةً.,CHANGED,ar-dict-l5-01.mp3,PENDING,3
+AR-DICT-L5-03,dict,5,ar,إِسْمَاعِيلُ أَخُو أَمَلَ.,CHANGED,ar-dict-l5-03.mp3,PENDING,3
+AR-DICT-L5-04,dict,5,ar,إِلَى أَيْنَ ذَهَبَ أَخُوكَ؟,CHANGED,ar-dict-l5-04.mp3,PENDING,3
+AR-DICT-L5-05,dict,5,ar,أَزْهَرَتْ أَشْجَارُ الْحَدِيقَةِ.,CHANGED,ar-dict-l5-05.mp3,PENDING,3
+AR-DICT-L5-06,dict,5,ar,مَشَى الطِّفْلُ إِلَى الْمَسْجِدِ.,CHANGED,ar-dict-l5-06.mp3,PENDING,3
+AR-DICT-L5-07,dict,5,ar,أَقْبَلَ الْقِطَارُ عِنْدَ الْفَجْرِ.,CHANGED,ar-dict-l5-07.mp3,PENDING,3
+AR-DICT-L6-01,dict,6,ar,سَأَلَتْ مَرْيَمُ عَنِ الْمَسْأَلَةِ.,CHANGED,ar-dict-l6-01.mp3,PENDING,3
+AR-DICT-L6-02,dict,6,ar,يُؤَدِّي الْعَامِلُ وَاجِبَهُ بِإِتْقَانٍ.,CHANGED,ar-dict-l6-02.mp3,PENDING,3
+AR-DICT-L6-04,dict,6,ar,حَفِظَ عُمَرُ النِّظَامَ فِي الصَّفِّ.,CHANGED,ar-dict-l6-04.mp3,PENDING,3
+AR-DICT-L6-05,dict,6,ar,جَلَسَ مُؤْمِنٌ قُرْبَ النَّافِذَةِ.,CHANGED,ar-dict-l6-05.mp3,PENDING,3
+AR-DICT-L6-06,dict,6,ar,وَضَعَتْ هُدَى الظَّرْفَ فِي الدُّرْجِ.,CHANGED,ar-dict-l6-06.mp3,PENDING,3
+AR-DICT-L6-07,dict,6,ar,يَسْأَلُ الطَّالِبُ عَنْ فَائِدَةِ الْقِرَاءَةِ.,CHANGED,ar-dict-l6-07.mp3,PENDING,3
+AR-DICT-L6-08,dict,6,ar,تَأَمَّلَتْ نُورُ الْخَرِيطَةَ قَبْلَ الرِّحْلَةِ.,CHANGED,ar-dict-l6-08.mp3,PENDING,3
+AR-DICT-L7-03,dict,7,ar,مَشَيْنَا إِلَى الشَّاطِئِ فِي صَبَاحٍ هَادِئٍ.,CHANGED,ar-dict-l7-03.mp3,PENDING,3
+AR-DICT-L7-05,dict,7,ar,هَذَا جُزْءٌ صَغِيرٌ مِنَ الْمَشْرُوعِ.,CHANGED,ar-dict-l7-05.mp3,PENDING,3
+AR-DICT-L7-08,dict,7,ar,قَرَأَ سَعِيدٌ نَبَأً سَارًّا فِي الصَّحِيفَةِ.,CHANGED,ar-dict-l7-08.mp3,PENDING,3
+AR-DICT-L8-01,dict,8,ar,إِنَّمَا يَنْجَحُ مَنْ يَسْعَى وَيَسْأَلُ عَمَّا يَجْهَلُ.,CHANGED,ar-dict-l8-01.mp3,PENDING,3
+AR-DICT-L8-05,dict,8,ar,رَمَى اللَّاعِبُ الْكُرَةَ فَتَلَقَّاهَا زَمِيلُهُ.,CHANGED,ar-dict-l8-05.mp3,PENDING,3
+AR-DICT-L8-06,dict,8,ar,مَضَى خَالِدٌ إِلَى الْمَلْعَبِ إِلَّا أَنَّهُ عَادَ مُبَكِّرًا.,CHANGED,ar-dict-l8-06.mp3,PENDING,3
+AR-DICT-L8-07,dict,8,ar,تَسْعَى الْمَدْرَسَةُ إِلَى بِيئَةٍ أَكْثَرَ نَظَافَةً.,CHANGED,ar-dict-l8-07.mp3,PENDING,3
+AR-DICT-L8-08,dict,8,ar,"لِئَلَّا تَضِيعَ الْوَثِيقَةُ، أَعَادَ الْمُوَظَّفُ حِفْظَهَا.",CHANGED,ar-dict-l8-08.mp3,PENDING,3
+AR-DICT-L9-01,dict,9,ar,الطُّلَّابُ الَّذِينَ قَرَؤُوا النَّصَّ أَجَابُوا عَنِ السُّؤَالِ.,CHANGED,ar-dict-l9-01.mp3,PENDING,3
+AR-DICT-L9-02,dict,9,ar,دَوَّنَ الْقُرَّاءُ الَّذِينَ حَضَرُوا أَسْئِلَتَهُمْ.,CHANGED,ar-dict-l9-02.mp3,PENDING,3
+AR-DICT-L9-03,dict,9,ar,الْمُشَارِكُونَ الَّذِينَ بَدَؤُوا مُبَكِّرًا أَنْهَوْا الْعَمَلَ.,CHANGED,ar-dict-l9-03.mp3,PENDING,3
+AR-DICT-L9-04,dict,9,ar,وَثَّقُوا الْمَصَادِرَ الَّتِي قَرَؤُوهَا فِي الْمَكْتَبَةِ.,CHANGED,ar-dict-l9-04.mp3,PENDING,3
+AR-DICT-L9-05,dict,9,ar,أَجَابَ الْمُشَارِكُونَ الَّذِينَ أَنْهَوْا الْقِرَاءَةَ عَنِ الْأَسْئِلَةِ.,CHANGED,ar-dict-l9-05.mp3,PENDING,3
+AR-DICT-L9-06,dict,9,ar,زَارُوا الْمَحْمِيَّةَ الَّتِي تَأْوِي الطُّيُورَ النَّادِرَةَ.,CHANGED,ar-dict-l9-06.mp3,PENDING,3
+AR-DICT-L9-07,dict,9,ar,قَرَؤُوا التَّقْرِيرَ الَّذِي أَعَدَّهُ الْفَرِيقُ.,CHANGED,ar-dict-l9-07.mp3,PENDING,3
+AR-DICT-L9-08,dict,9,ar,أَنْشَؤُوا مَعْرِضًا يَضُمُّ الْأَدَوَاتِ الَّتِي اسْتَخْدَمُوهَا.,CHANGED,ar-dict-l9-08.mp3,PENDING,3
+AR-DICT-L1-01,dict,1,ar,اُكْتُبْ حَرْفَ أَلِف.,UNCHANGED,ar-dict-l1-q1.mp3,READY,9
+AR-DICT-L1-02,dict,1,ar,اُكْتُبْ حَرْفَ بَاء.,UNCHANGED,ar-dict-l1-q2.mp3,READY,9
+AR-DICT-L1-03,dict,1,ar,اُكْتُبْ حَرْفَ دَال.,UNCHANGED,ar-dict-l1-q3.mp3,READY,9
+AR-DICT-L1-04,dict,1,ar,اُكْتُبْ حَرْفَ رَاء.,UNCHANGED,ar-dict-l1-q4.mp3,READY,9
+AR-DICT-L1-05,dict,1,ar,اُكْتُبْ حَرْفَ سِين.,UNCHANGED,ar-dict-l1-q5.mp3,READY,9
+AR-DICT-L1-06,dict,1,ar,اُكْتُبْ حَرْفَ مِيم.,UNCHANGED,ar-dict-l1-q6.mp3,READY,9
+AR-DICT-L1-07,dict,1,ar,اُكْتُبْ حَرْفَ هَاء.,UNCHANGED,ar-dict-l1-q7.mp3,READY,9
+AR-DICT-L1-08,dict,1,ar,اُكْتُبْ حَرْفَ نُون.,UNCHANGED,ar-dict-l1-q8.mp3,READY,9
+AR-DICT-L2-01,dict,2,ar,اُكْتُبْ حَرْفَ تَاء.,UNCHANGED,ar-dict-l2-q1.mp3,READY,9
+AR-DICT-L2-02,dict,2,ar,اُكْتُبْ حَرْفَ ثَاء.,UNCHANGED,ar-dict-l2-q2.mp3,READY,9
+AR-DICT-L2-03,dict,2,ar,اُكْتُبْ حَرْفَ حَاء.,UNCHANGED,ar-dict-l2-q3.mp3,READY,9
+AR-DICT-L2-04,dict,2,ar,اُكْتُبْ حَرْفَ خَاء.,UNCHANGED,ar-dict-l2-q4.mp3,READY,9
+AR-DICT-L2-05,dict,2,ar,اُكْتُبْ حَرْفَ ضَاد.,UNCHANGED,ar-dict-l2-q5.mp3,READY,9
+AR-DICT-L2-06,dict,2,ar,اُكْتُبْ حَرْفَ ظَاء.,UNCHANGED,ar-dict-l2-q6.mp3,READY,9
+AR-DICT-L2-07,dict,2,ar,اُكْتُبْ حَرْفَ غَيْن.,UNCHANGED,ar-dict-l2-q7.mp3,READY,9
+AR-DICT-L2-08,dict,2,ar,اُكْتُبْ حَرْفَ قَاف.,UNCHANGED,ar-dict-l2-q8.mp3,READY,9
+AR-DICT-L3-01,dict,3,ar,باب,UNCHANGED,ar-dict-l3-q1.mp3,READY,9
+AR-DICT-L3-02,dict,3,ar,قلم,UNCHANGED,ar-dict-l3-q2.mp3,READY,9
+AR-DICT-L3-03,dict,3,ar,بيت,UNCHANGED,ar-dict-l3-q3.mp3,READY,9
+AR-DICT-L3-04,dict,3,ar,شمس,UNCHANGED,ar-dict-l3-q4.mp3,READY,9
+AR-DICT-L3-05,dict,3,ar,قمر,UNCHANGED,ar-dict-l3-q5.mp3,READY,9
+AR-DICT-L3-06,dict,3,ar,كتاب,UNCHANGED,ar-dict-l3-q6.mp3,READY,9
+AR-DICT-L3-07,dict,3,ar,مدرسة,UNCHANGED,ar-dict-l3-q7.mp3,READY,9
+AR-DICT-L3-08,dict,3,ar,شجرة,UNCHANGED,ar-dict-l3-q8.mp3,READY,9
+AR-DICT-L4-01,dict,4,ar,حديقة,UNCHANGED,ar-dict-l4-q1.mp3,READY,9
+AR-DICT-L4-02,dict,4,ar,نافذة,UNCHANGED,ar-dict-l4-q2.mp3,READY,9
+AR-DICT-L4-03,dict,4,ar,معلمة,UNCHANGED,ar-dict-l4-q3.mp3,READY,9
+AR-DICT-L4-04,dict,4,ar,سيارة,UNCHANGED,ar-dict-l4-q4.mp3,READY,9
+AR-DICT-L4-05,dict,4,ar,طائرة,UNCHANGED,ar-dict-l4-q5.mp3,READY,9
+AR-DICT-L4-06,dict,4,ar,مكتبة,UNCHANGED,ar-dict-l4-q6.mp3,READY,9
+AR-DICT-L4-07,dict,4,ar,سلحفاة,UNCHANGED,ar-dict-l4-q7.mp3,READY,9
+AR-DICT-L4-08,dict,4,ar,فراشة,UNCHANGED,ar-dict-l4-q8.mp3,READY,9
+AR-DICT-L5-02,dict,5,ar,ذَهَبَتْ سَلْمَى لِلْمَكْتَبَةِ.,UNCHANGED,ar-dict-l5-q2.mp3,READY,9
+AR-DICT-L5-08,dict,5,ar,تَلْبَسُ هُدَى قُبَّعَةً بَنَفْسَجِيَّةً.,UNCHANGED,ar-dict-l5-q8.mp3,READY,9
+AR-DICT-L6-03,dict,6,ar,تتحلى الفتاةُ بأخلاقٍ رفيعة.,UNCHANGED,ar-dict-l6-q3.mp3,READY,9
+AR-DICT-L7-01,dict,7,ar,تسابقَ الطلابُ في المعرضِ العلميِّ المدرسي.,UNCHANGED,ar-dict-l7-q1.mp3,READY,9
+AR-DICT-L7-02,dict,7,ar,شاركتْ شمسٌ في المسابقةِ الثقافية.,UNCHANGED,ar-dict-l7-q2.mp3,READY,9
+AR-DICT-L7-04,dict,7,ar,يحتاجُ التفوقُ إلى تنظيمٍ واجتهاد.,UNCHANGED,ar-dict-l7-q4.mp3,READY,9
+AR-DICT-L7-06,dict,7,ar,لِلْكَلِمَةِ الطَّيِّبَةِ وَقْعٌ جَمِيلٌ.,UNCHANGED,ar-dict-l7-q6.mp3,READY,9
+AR-DICT-L7-07,dict,7,ar,ضبطَ أخي منبهَهُ على السادسةِ صباحًا.,UNCHANGED,ar-dict-l7-q7.mp3,READY,9
+AR-DICT-L8-02,dict,8,ar,يضطلعُ الإعلامُ بدورٍ تربويٍّ مؤثر.,UNCHANGED,ar-dict-l8-q2.mp3,READY,9
+AR-DICT-L8-03,dict,8,ar,تَبَنَّتِ المَدْرَسَةُ مَشْرُوعًا لِإِعَادَةِ التَّدْوِيرِ.,UNCHANGED,ar-dict-l8-q3.mp3,READY,9
+AR-DICT-L8-04,dict,8,ar,تستهويني قصصُ الفضاءِ والاكتشافات.,UNCHANGED,ar-dict-l8-q4.mp3,READY,9
+AR-LIST-L1-02,listen,1,ar,شَرِبَتْ هِنْدٌ الْحَلِيبَ.,UNCHANGED,ar-listen-l1-q2.mp3,READY,9
+AR-LIST-L1-03,listen,1,ar,الْقَلَمُ تَحْتَ الدَّفْتَرِ.,UNCHANGED,ar-listen-l1-q3.mp3,READY,9
+AR-LIST-L1-05,listen,1,ar,الْحَقِيبَةُ خَضْرَاءُ.,UNCHANGED,ar-listen-l1-q5.mp3,READY,9
+AR-LIST-L2-01,listen,2,ar,"دَخَلَ رَاشِدٌ الْمَجْلِسَ، فَقَدَّمَ لَهُ جَدُّهُ التَّمْرَ.",UNCHANGED,ar-listen-l2-q1.mp3,READY,9
+AR-LIST-L2-02,listen,2,ar,أَخَذَ مَاجِدٌ قُبَّعَتَهُ قَبْلَ أَنْ يَخْرُجَ.,UNCHANGED,ar-listen-l2-q2.mp3,READY,9
+AR-LIST-L2-03,listen,2,ar,فِي الْعُلْبَةِ قَلَمٌ وَمِمْحَاةٌ وَمِسْطَرَةٌ.,UNCHANGED,ar-listen-l2-q3.mp3,READY,9
+AR-LIST-L2-04,listen,2,ar,ذَهَبَتْ سَلْمَى إِلَى الْحَدِيقَةِ بَعْدَ الْغَدَاءِ.,UNCHANGED,ar-listen-l2-q4.mp3,READY,9
+AR-LIST-L2-05,listen,2,ar,"وَضَعَ عُمَرُ كُرَتَهُ قُرْبَ الْبَابِ، وَحِذَاءَهُ تَحْتَ الْكُرْسِيِّ.",UNCHANGED,ar-listen-l2-q5.mp3,READY,9
+AR-LIST-L3-01,listen,3,ar,"قَالَ الْمُعَلِّمُ: ضَعُوا الْكُتُبَ عَلَى الرَّفِّ، وَاتْرُكُوا الدَّفَاتِرَ عَلَى الطَّاوِلَةِ.",UNCHANGED,ar-listen-l3-q1.mp3,READY,9
+AR-LIST-L3-02,listen,3,ar,"حَمَلَ حَمَدٌ الْعَلَمَ فِي طَابُورِ الصَّبَاحِ، ثُمَّ أَعَادَهُ إِلَى غُرْفَةِ الْأَنْشِطَةِ.",UNCHANGED,ar-listen-l3-q2.mp3,READY,9
+AR-LIST-L3-03,listen,3,ar,"قَرَأَتْ مَرْيَمُ الْقِصَّةَ أَوَّلًا، ثُمَّ رَسَمَتْ مَشْهَدًا مِنْهَا.",UNCHANGED,ar-listen-l3-q3.mp3,READY,9
+AR-LIST-L3-04,listen,3,ar,"لَمْ يَجِدْ سَعِيدٌ الْحَافِلَةَ، فَذَهَبَ مَعَ أَخِيهِ مَشْيًا.",UNCHANGED,ar-listen-l3-q4.mp3,READY,9
+AR-LIST-L3-05,listen,3,ar,بَدَأَ الْعَرْضُ فِي الْمَسْرَحِ بَعْدَ أَنْ أَغْلَقَ الْحَارِسُ الْبَابَ.,UNCHANGED,ar-listen-l3-q5.mp3,READY,9
+AR-LIST-L4-02,listen,4,ar,"فِي سُوقِ التَّمْرِ، كَانَتِ الْعُلْبَةُ الصَّغِيرَةُ أَصْلَحَ لِرِحْلَةِ خَالِدٍ. اشْتَرَاهَا لِأَنَّهَا تَتَّسِعُ فِي حَقِيبَتِهِ.",UNCHANGED,ar-listen-l4-q2.mp3,READY,9
+AR-LIST-L4-04,listen,4,ar,"بَحَثَتْ مَهَا عَنْ دَفْتَرِهَا فِي الصَّفِّ. تَذَكَّرَتْ أَنَّهَا رَاجَعَتْ دَرْسَهَا فِي الْمَكْتَبَةِ، فَعَادَتْ إِلَيْهَا.",UNCHANGED,ar-listen-l4-q4.mp3,READY,9
+AR-LIST-L4-05,listen,4,ar,قَسَّمَ عِيسَى الْخُبْزَ بَيْنَ أَصْدِقَائِهِ. تَرَكَ قِطْعَةً لِزَمِيلِهِ الَّذِي سَيَأْتِي بَعْدَ قَلِيلٍ.,UNCHANGED,ar-listen-l4-q5.mp3,READY,9
+AR-LIST-L5-01,listen,5,ar,رَسَمَ مَاجِدٌ خَطًّا حَوْلَ عُلْبَةِ الْأَدَوَاتِ عَلَى الطَّاوِلَةِ. صَارَ أَصْدِقَاؤُهُ يَلْحَظُونَ غِيَابَ الْعُلْبَةِ عِنْدَمَا يَرَوْنَ الْخَطَّ خَالِيًا.,UNCHANGED,ar-listen-l5-q1.mp3,READY,9
+AR-LIST-L5-02,listen,5,ar,"أَحْضَرَ الْحِرَفِيُّ خُوصَ النَّخْلِ إِلَى الْوَرْشَةِ. رَطَّبَ بَعْضَهُ قَبْلَ الثَّنْيِ فَسَهُلَ تَشْكِيلُهُ، أَمَّا الْخُوصُ الْجَافُّ فَتَكَسَّرَ.",UNCHANGED,ar-listen-l5-q2.mp3,READY,9
+AR-LIST-L5-03,listen,5,ar,أَعَدَّ فَرِيقُ الصَّفِّ لَوْحَةً عَنْ تَرْشِيدِ الْمَاءِ. خَفَّفَ الْفَرِيقُ عَدَدَ الْكَلِمَاتِ وَوَضَعَ صُورَةً تُبَيِّنُ مَتَى نُغْلِقُ الصُّنْبُورَ.,UNCHANGED,ar-listen-l5-q3.mp3,READY,9
+AR-LIST-L5-04,listen,5,ar,فَاتَتْ سَالِمًا مُبَارَاةٌ لِأَنَّهُ نَظَرَ إِلَى جَدْوَلِ الْأُسْبُوعِ الْمَاضِي. وَضَعَ الْمُدَرِّبُ تَارِيخًا وَاضِحًا أَعْلَى الْجَدْوَلِ الْجَدِيدِ.,UNCHANGED,ar-listen-l5-q4.mp3,READY,9
+AR-LIST-L5-05,listen,5,ar,"تَرَكَ الْبُسْتَانِيُّ جُزْءًا مِنَ الْحَدِيقَةِ دُونَ قَصٍّ. نَمَتْ فِيهِ زُهُورٌ بَرِّيَّةٌ، وَلَاحَظَ الطُّلَّابُ فَرَاشَاتٍ بِالْقُرْبِ مِنْهَا.",UNCHANGED,ar-listen-l5-q5.mp3,READY,9
+AR-LIST-L6-01,listen,6,ar,صَنَعَ الطُّلَّابُ نَمُوذَجَيْنِ لِجِسْرٍ وَرَقِيٍّ. اخْتَبَرُوا الْأَوَّلَ بِكُتَلٍ خَفِيفَةٍ وَالثَّانِيَ بِكُتَلٍ أَثْقَلَ. طَلَبَ الْمُعَلِّمُ تَكْرَارَ الِاخْتِبَارِ بِكُتَلٍ مُتَسَاوِيَةٍ.,UNCHANGED,ar-listen-l6-q1.mp3,READY,9
+AR-LIST-L6-03,listen,6,ar,"وَجَدَ أَمِينُ الْمَكْتَبَةِ أَنَّ بَعْضَ الطُّلَّابِ يَتْرُكُونَ كُتُبَهُمْ قُرْبَ الْبَابِ الْخَاطِئِ. وَضَعَ سَهْمًا يُشِيرُ إِلَى مَكَانِ الْإِعَادَةِ، فَقَلَّ عَدَدُ الْكُتُبِ الَّتِي وُضِعَتْ فِي الْمَكَانِ الْخَاطِئِ.",UNCHANGED,ar-listen-l6-q3.mp3,READY,9
+AR-LIST-L6-04,listen,6,ar,"نَظَّمَ النَّادِي وَرْشَةً فِي غُرْفَةٍ ضَيِّقَةٍ. عِنْدَمَا زَادَ عَدَدُ الْمُشَارِكِينَ، قَسَّمَ الْمُنَظِّمُ الْوَرْشَةَ إِلَى فَتْرَتَيْنِ، فَحَضَرَ الْجَمِيعُ مِنْ دُونِ ازْدِحَامٍ.",UNCHANGED,ar-listen-l6-q4.mp3,READY,9
+AR-LIST-L6-05,listen,6,ar,لَاحَظَ رَاشِدٌ أَنَّ زُمَلَاءَهُ يَقْرَؤُونَ الْمُلْصَقَ ثُمَّ يَنْسَوْنَ الْمَوْعِدَ. نَقَلَ الْمَوْعِدَ إِلَى جَانِبِ الْعُنْوَانِ فِي النُّسْخَةِ الثَّانِيَةِ. تَذَكَّرَهُ عَدَدٌ أَكْبَرُ مِنَ الطُّلَّابِ.,UNCHANGED,ar-listen-l6-q5.mp3,READY,9
+AR-LIST-L7-01,listen,7,ar,وَجَدَ فَرِيقٌ أَنَّ زُوَّارَ الْحَدِيقَةِ يَتَوَقَّفُونَ طَوِيلًا أَمَامَ خَرِيطَةِ الْمَدْخَلِ. سَأَلَ الْفَرِيقُ بَعْضَهُمْ فَعَرَفَ أَنَّهُمْ لَا يَرَوْنَ عَلَامَةً تُبَيِّنُ مَكَانَهُمْ عَلَى الْخَرِيطَةِ.,UNCHANGED,ar-listen-l7-q1.mp3,READY,9
+AR-LIST-L7-02,listen,7,ar,"نَقَلَ الْمُدَرِّبُ حِصَّةَ السِّبَاحَةِ إِلَى مَوْعِدٍ مُتَأَخِّرٍ. زَادَ الْحُضُورُ فِي أَوَّلِ أُسْبُوعٍ، لَكِنَّ الْمَدْرَسَةَ كَانَتْ فِي عُطْلَةٍ. قَرَّرَ الْمُدَرِّبُ أَنْ يُرَاقِبَ الْحُضُورَ بَعْدَ انْتِهَاءِ الْعُطْلَةِ.",UNCHANGED,ar-listen-l7-q2.mp3,READY,9
+AR-LIST-L7-03,listen,7,ar,"خَصَّصَتِ الْقَرْيَةُ مَسَاحَةً لِرَمْلِ الْأَطْفَالِ وَأُخْرَى لِلْجُلُوسِ. وَضَعَ الْمُصَمِّمُ الْمَقَاعِدَ فِي الظِّلِّ، مِنْ دُونِ أَنْ يَحْجُبَ عَنْهَا رُؤْيَةَ مَكَانِ اللَّعِبِ.",UNCHANGED,ar-listen-l7-q3.mp3,READY,9
+AR-LIST-L7-04,listen,7,ar,"أَعَدَّ الْمَتْحَفُ تَسْجِيلَيْنِ عَنْ سَفِينَةٍ قَدِيمَةٍ. يَصِفُ الْأَوَّلُ كَيْفَ بُنِيَتْ، وَيَرْوِي الثَّانِي ذِكْرَيَاتِ بَحَّارٍ سَافَرَ عَلَى مَتْنِهَا. أَبْقَى الْمُشْرِفُ التَّسْجِيلَيْنِ لِأَنَّ لِكُلٍّ مِنْهُمَا مَوْضُوعًا مُخْتَلِفًا.",UNCHANGED,ar-listen-l7-q4.mp3,READY,9
+AR-LIST-L7-05,listen,7,ar,"جَمَعَ سَالِمٌ مَلَاحِظَاتٍ عَنْ فَهْمِ الطُّلَّابِ لِدَرْسٍ جَدِيدٍ. سَأَلَ فِي الْبِدَايَةِ مَنْ رَفَعُوا أَيْدِيَهُمْ فَقَطْ، ثُمَّ طَلَبَ مِنَ الْجَمِيعِ كِتَابَةَ إِجَابَةٍ قَصِيرَةٍ.",UNCHANGED,ar-listen-l7-q5.mp3,READY,9
+AR-LIST-L8-01,listen,8,ar,"عَلَّقَ النَّادِي إِعْلَانًا عَنْ حَمْلَةِ تَدْوِيرِ الْوَرَقِ، وَلَمْ يَضَعْ فِيهِ مَكَانَ التَّسْلِيمِ. بَعْدَ أَنْ أَضَافَ الْعُنْوَانَ، زَادَتْ كَمِّيَّةُ الْوَرَقِ الْمَجْمُوعِ. وَلَاحَظَ أَحَدُ الطُّلَّابِ أَنَّ الْمُعَلِّمَ ذَكَّرَ الصُّفُوفَ بِالْحَمْلَةِ فِي الْيَوْمِ نَفْسِهِ.",UNCHANGED,ar-listen-l8-q1.mp3,READY,9
+AR-LIST-L8-02,listen,8,ar,"فِي جَوْلَةٍ عِنْدَ أَشْجَارِ الْقُرْمِ، شَرَحَ الْمُرْشِدُ أَنَّ الْمَمَرَّ الْمُرْتَفِعَ يُسَاعِدُ عَلَى حِمَايَةِ التُّرْبَةِ الْقَرِيبَةِ مِنَ الْجُذُورِ. اقْتَرَحَ رَاشِدٌ لَافِتَةً تَذْكُرُ هَذَا السَّبَبَ لِأَنَّ بَعْضَ الزُّوَّارِ يَظُنُّونَ أَنَّ الْمَمَرَّ لِتَجَنُّبِ الْوَحْلِ وَحْدَهُ.",UNCHANGED,ar-listen-l8-q2.mp3,READY,9
+AR-LIST-L8-05,listen,8,ar,"أَرَادَ الْفَرِيقُ قِيَاسَ جَوْدَةِ مُلَخَّصَيْنِ. عَدَّ أَحَدُهُمُ الْكَلِمَاتِ، وَطَلَبَ آخَرُ مِنْ زُمَلَائِهِ شَرْحَ الْفِكْرَةِ الرَّئِيسَةِ بَعْدَ الْقِرَاءَةِ. كَانَ الْمُلَخَّصُ الْأَقْصَرُ هُوَ الَّذِي شَرَحَهُ الزُّمَلَاءُ بِوُضُوحٍ أَكْبَرَ.",UNCHANGED,ar-listen-l8-q5.mp3,READY,9
+AR-LIST-L9-02,listen,9,ar,"قَاسَ الْفَرِيقُ اسْتِهْلَاكَ الْمَاءِ قَبْلَ إِصْلَاحِ الْأَنَابِيبِ وَبَعْدَهُ. انْخَفَضَ الِاسْتِهْلَاكُ بَعْدَ الْإِصْلَاحِ، وَلَكِنَّ الْمَبْنَى كَانَ مُغْلَقًا يَوْمَيْنِ فِي الْفَتْرَةِ الثَّانِيَةِ. اقْتَرَحَ الْفَرِيقُ قِيَاسًا جَدِيدًا فِي أُسْبُوعٍ يَعْمَلُ فِيهِ الْمَبْنَى كَالْمُعْتَادِ.",UNCHANGED,ar-listen-l9-q2.mp3,READY,9
+AR-LIST-L9-04,listen,9,ar,قَالَ الْفَنِّيُّ إِنَّ الْجِهَازَ يُعَدُّ مُصْلَحًا إِذَا عَمِلَ شَهْرًا دُونَ عُطْلٍ. نَقَلَ الْمُذِيعُ الْخَبَرَ فِي الْيَوْمِ نَفْسِهِ وَقَالَ إِنَّ الْإِصْلَاحَ نَجَحَ. غَابَ عَنِ الْخَبَرِ شَرْطٌ ذَكَرَهُ الْفَنِّيُّ.,UNCHANGED,ar-listen-l9-q4.mp3,READY,9
+AR-LIST-L9-05,listen,9,ar,"قَارَنَتِ الْمُدَرِّسَةُ بَيْنَ طَرِيقَتَيْنِ لِكِتَابَةِ التَّعْلِيمَاتِ. شَرَحَتِ النُّسْخَةُ الْأُولَى سَبَبَ كُلِّ خُطْوَةٍ، بَيْنَمَا وَضَعَتِ الثَّانِيَةُ الْخُطُوَاتِ فِي قَائِمَةٍ وَاضِحَةٍ. قَرَّرَتِ الْمُدَرِّسَةُ تَوْزِيعَ الثَّانِيَةِ عِنْدَ بَدْءِ النَّشَاطِ، وَإِتَاحَةَ الْأُولَى لِمَنْ يُرِيدُ فَهْمَ الْأَسْبَابِ.",UNCHANGED,ar-listen-l9-q5.mp3,READY,9
+AR-ORAL-L1-01,aloud,1,ar,فَتَحَ سَالِمٌ البَابَ.,UNRECORDED_BASELINE,ar-oral-l1-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L1-02,aloud,1,ar,جَلَسَتْ هُدَى قُرْبَ النَّافِذَةِ.,UNRECORDED_BASELINE,ar-oral-l1-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L1-03,aloud,1,ar,شَرِبَ الطِّفْلُ الحَلِيبَ.,UNRECORDED_BASELINE,ar-oral-l1-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L1-04,aloud,1,ar,العُصْفُورُ فَوْقَ الشَّجَرَةِ.,UNRECORDED_BASELINE,ar-oral-l1-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L1-05,aloud,1,ar,حَمَلَ خَالِدٌ حَقِيبَتَهُ.,UNRECORDED_BASELINE,ar-oral-l1-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-01,aloud,2,ar,ذَهَبَ سَامِرٌ إِلَى المَدْرَسَةِ مُبَكِّرًا.,UNRECORDED_BASELINE,ar-oral-l2-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-02,aloud,2,ar,تَلْعَبُ البِنْتُ بِالكُرَةِ فِي السَّاحَةِ.,UNRECORDED_BASELINE,ar-oral-l2-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-03,aloud,2,ar,وَضَعْتُ الكِتَابَ فَوْقَ الطَّاوِلَةِ.,UNRECORDED_BASELINE,ar-oral-l2-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-04,aloud,2,ar,تَسْقِي مَرْيَمُ النَّبَاتَ كُلَّ صَبَاحٍ.,UNRECORDED_BASELINE,ar-oral-l2-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-05,aloud,2,ar,يَحْرُسُ الكَلْبُ بَابَ المَنْزِلِ لَيْلًا.,UNRECORDED_BASELINE,ar-oral-l2-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L2-06,aloud,2,ar,شَرَحَ المُعَلِّمُ الدَّرْسَ بِوُضُوحٍ.,UNRECORDED_BASELINE,ar-oral-l2-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-01,aloud,3,ar,تَتَسَاقَطُ أَوْرَاقُ الشَّجَرِ فِي الخَرِيفِ.,UNRECORDED_BASELINE,ar-oral-l3-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-02,aloud,3,ar,سَاعَدَتْ سَلْمَى صَدِيقَتَهَا فِي تَرْتِيبِ الرُّفُوفِ.,UNRECORDED_BASELINE,ar-oral-l3-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-03,aloud,3,ar,يَغْسِلُ الطُّلَّابُ أَيْدِيَهُمْ قَبْلَ تَنَاوُلِ الطَّعَامِ.,UNRECORDED_BASELINE,ar-oral-l3-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-04,aloud,3,ar,زَارَتْ عَائِلَتُنَا المَتْحَفَ فِي يَوْمِ الجُمُعَةِ.,UNRECORDED_BASELINE,ar-oral-l3-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-05,aloud,3,ar,سَمِعْنَا صَوْتَ القِطَارِ عِنْدَ المَحَطَّةِ.,UNRECORDED_BASELINE,ar-oral-l3-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L3-06,aloud,3,ar,تَجَمَّعَ الفَرِيقُ فِي سَاحَةِ المَدْرَسَةِ.,UNRECORDED_BASELINE,ar-oral-l3-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-01,aloud,4,ar,تَنْتَشِرُ رَائِحَةُ الخُبْزِ السَّاخِنِ فِي الحَيِّ.,UNRECORDED_BASELINE,ar-oral-l4-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-02,aloud,4,ar,يَنْبُتُ العُشْبُ قُرْبَ جِدَارِ الحَدِيقَةِ.,UNRECORDED_BASELINE,ar-oral-l4-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-03,aloud,4,ar,يَتَدَرَّبُ اللَّاعِبُونَ بَعْدَ الدَّوَامِ المَدْرَسِيِّ.,UNRECORDED_BASELINE,ar-oral-l4-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-04,aloud,4,ar,وَضَعَ خَالِدٌ عَلامَةً عِنْدَ بِدَايَةِ المَسَارِ.,UNRECORDED_BASELINE,ar-oral-l4-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-05,aloud,4,ar,تَعَاوَنَ الجِيرَانُ عَلَى تَنْظِيفِ الحَدِيقَةِ العَامَّةِ.,UNRECORDED_BASELINE,ar-oral-l4-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L4-06,aloud,4,ar,تَنْمُو بَعْضُ النَّبَاتَاتِ فِي ظِلِّ الصُّخُورِ.,UNRECORDED_BASELINE,ar-oral-l4-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-01,aloud,5,ar,قَسَّمْنَا مَهَامَّ المَشْرُوعِ بَيْنَ جَمِيعِ أَعْضَاءِ الفَرِيقِ.,UNRECORDED_BASELINE,ar-oral-l5-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-02,aloud,5,ar,يَسْتَعِيرُ الطُّلَّابُ الكُتُبَ مِنَ المَكْتَبَةِ وَيُعِيدُونَهَا فِي المَوْعِدِ.,UNRECORDED_BASELINE,ar-oral-l5-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-03,aloud,5,ar,تَحْتَفِظُ بَعْضُ النَّبَاتَاتِ بِالمَاءِ فِي سِيقَانِهَا.,UNRECORDED_BASELINE,ar-oral-l5-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-04,aloud,5,ar,يُفَضِّلُ حَامِدٌ أَنْ يُرَاجِعَ دُرُوسَهُ فِي مَكَانٍ هَادِئٍ.,UNRECORDED_BASELINE,ar-oral-l5-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-05,aloud,5,ar,صَمَّمَ الفَرِيقُ مُجَسَّمًا يُبَيِّنُ مَسَارَ المَاءِ فِي المَدِينَةِ.,UNRECORDED_BASELINE,ar-oral-l5-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L5-06,aloud,5,ar,جَمَعَتْ مَرْيَمُ قِصَصًا عَنْ مِهَنٍ قَدِيمَةٍ فِي الحَيِّ.,UNRECORDED_BASELINE,ar-oral-l5-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-01,aloud,6,ar,عَادَ المُتَطَوِّعُونَ إِلَى الشَّاطِئِ لِمُوَاصَلَةِ حَمْلَةِ التَّنْظِيفِ.,UNRECORDED_BASELINE,ar-oral-l6-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-02,aloud,6,ar,تَغَيَّرَ مَسَارُ الحَافِلَةِ بَعْدَ إِغْلَاقِ الجِسْرِ لِلصِّيَانَةِ.,UNRECORDED_BASELINE,ar-oral-l6-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-03,aloud,6,ar,شَجَّعَتْ مُدِيرَةُ النَّادِي الجَمِيعَ عَلَى طَرْحِ أَفْكَارٍ جَدِيدَةٍ.,UNRECORDED_BASELINE,ar-oral-l6-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-04,aloud,6,ar,تَخْتَلِفُ مَوَاعِيدُ العَمَلِ فِي المَكْتَبَةِ بَيْنَ الصَّيْفِ وَالشِّتَاءِ.,UNRECORDED_BASELINE,ar-oral-l6-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-05,aloud,6,ar,"لَمْ تَكْتَفِ رَنَا بِقِرَاءَةِ الخَرِيطَةِ، بَلْ سَأَلَتْ عَنْ حَالِ الطَّرِيقِ.",UNRECORDED_BASELINE,ar-oral-l6-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L6-06,aloud,6,ar,يَسْتَخْدِمُ النَّجَّارُ أَدَوَاتٍ مُخْتَلِفَةً بِحَسَبِ سُمْكِ الخَشَبِ.,UNRECORDED_BASELINE,ar-oral-l6-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-01,aloud,7,ar,يُقَارِنُ البَاحِثُونَ النَّتَائِجَ قَبْلَ تَفْسِيرِ أَسْبَابِ اخْتِلَافِهَا.,UNRECORDED_BASELINE,ar-oral-l7-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-02,aloud,7,ar,تُسَاعِدُ اللَّافِتَاتُ الوَاضِحَةُ الزُّوَّارَ عَلَى الوُصُولِ إِلَى مَقْصَدِهِمْ.,UNRECORDED_BASELINE,ar-oral-l7-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-03,aloud,7,ar,اسْتَعَانَ الفَرِيقُ بِخَرِيطَةٍ قَدِيمَةٍ لِتَحْدِيدِ مَوْقِعِ البِئْرِ.,UNRECORDED_BASELINE,ar-oral-l7-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-04,aloud,7,ar,يَسْتَفِيدُ الكَاتِبُ مِنْ مُلَاحَظَاتِ القُرَّاءِ قَبْلَ نَشْرِ نَصِّهِ.,UNRECORDED_BASELINE,ar-oral-l7-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-05,aloud,7,ar,تَصْعُبُ المُقَارَنَةُ إِذَا اخْتَلَفَتْ ظُرُوفُ القِيَاسِ بَيْنَ الفَرِيقَيْنِ.,UNRECORDED_BASELINE,ar-oral-l7-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L7-06,aloud,7,ar,أَعَادَ السُّكَّانُ اسْتِعْمَالَ مَبْنًى قَدِيمٍ لِتَوْسِيعِ المَرْكَزِ الثَّقَافِيِّ.,UNRECORDED_BASELINE,ar-oral-l7-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-01,aloud,8,ar,كَشَفَ التَّقْرِيرُ عَنْ عَوَائِقَ تُوَاجِهُ الزُّوَّارَ عِنْدَ دُخُولِ القَاعَةِ.,UNRECORDED_BASELINE,ar-oral-l8-01.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-02,aloud,8,ar,يَحْتَاجُ إِصْلَاحُ الوَثَائِقِ القَدِيمَةِ إِلَى خِبْرَةٍ وَعِنَايَةٍ بِالتَّفَاصِيلِ.,UNRECORDED_BASELINE,ar-oral-l8-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-03,aloud,8,ar,قَارَنَتِ البَاحِثَةُ بَيْنَ إِجَابَاتِ المُشَارِكِينَ وَمَا لَاحَظَتْهُ فِي المَيْدَانِ.,UNRECORDED_BASELINE,ar-oral-l8-03.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-04,aloud,8,ar,يَتَطَلَّبُ تَحْسِينُ الخِدْمَاتِ الإِصْغَاءَ إِلَى مَنْ يَسْتَعْمِلُونَهَا يَوْمِيًّا.,UNRECORDED_BASELINE,ar-oral-l8-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-05,aloud,8,ar,تُبْرِزُ الرِّوَايَةُ أَثَرَ التَّعَاوُنِ فِي حَلِّ نِزَاعٍ دَامَ سَنَوَاتٍ.,UNRECORDED_BASELINE,ar-oral-l8-05.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L8-06,aloud,8,ar,تَعْرِضُ اللَّوْحَةُ مَرَاحِلَ تَطَوُّرِ المِينَاءِ مُنْذُ تَأْسِيسِهِ.,UNRECORDED_BASELINE,ar-oral-l8-06.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L9-02,aloud,9,ar,يَتَغَيَّرُ مَعْنَى الشَّهَادَةِ إِذَا قُرِئَتْ بِمَعْزِلٍ عَنِ الظُّرُوفِ الَّتِي قِيلَتْ فِيهَا.,UNRECORDED_BASELINE,ar-oral-l9-02.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L9-04,aloud,9,ar,"عِنْدَ تَعَارُضِ الأَدِلَّةِ، يَصِفُ البَاحِثُ حُدُودَ مَا يَسْتَطِيعُ الجَزْمَ بِهِ.",UNRECORDED_BASELINE,ar-oral-l9-04.mp3,NO_BASELINE_AUDIO,9
+AR-ORAL-L9-06,aloud,9,ar,يُنْصِتُ القَارِئُ المُتَأَنِّي إِلَى مَا يَقُولُهُ النَّصُّ وَيَنْتَبِهُ إِلَى مَا يُغْفِلُهُ.,UNRECORDED_BASELINE,ar-oral-l9-06.mp3,NO_BASELINE_AUDIO,9
+EN-DICT-L1-01,dict,1,en,Write the letter A.,UNCHANGED,en-dict-l1-q1.mp3,READY,9
+EN-DICT-L1-02,dict,1,en,Write the letter F.,UNCHANGED,en-dict-l1-q2.mp3,READY,9
+EN-DICT-L1-03,dict,1,en,Write the letter H.,UNCHANGED,en-dict-l1-q3.mp3,READY,9
+EN-DICT-L1-04,dict,1,en,Write the letter L.,UNCHANGED,en-dict-l1-q4.mp3,READY,9
+EN-DICT-L1-05,dict,1,en,Write the letter M.,UNCHANGED,en-dict-l1-q5.mp3,READY,9
+EN-DICT-L1-06,dict,1,en,Write the letter O.,UNCHANGED,en-dict-l1-q6.mp3,READY,9
+EN-DICT-L1-07,dict,1,en,Write the letter R.,UNCHANGED,en-dict-l1-q7.mp3,READY,9
+EN-DICT-L1-08,dict,1,en,Write the letter S.,UNCHANGED,en-dict-l1-q8.mp3,READY,9
+EN-DICT-L2-01,dict,2,en,Write the letter B.,UNCHANGED,en-dict-l2-q1.mp3,READY,9
+EN-DICT-L2-02,dict,2,en,Write the letter C.,UNCHANGED,en-dict-l2-q2.mp3,READY,9
+EN-DICT-L2-03,dict,2,en,Write the letter D.,UNCHANGED,en-dict-l2-q3.mp3,READY,9
+EN-DICT-L2-04,dict,2,en,Write the letter G.,UNCHANGED,en-dict-l2-q4.mp3,READY,9
+EN-DICT-L2-05,dict,2,en,Write the letter P.,UNCHANGED,en-dict-l2-q5.mp3,READY,9
+EN-DICT-L2-06,dict,2,en,Write the letter T.,UNCHANGED,en-dict-l2-q6.mp3,READY,9
+EN-DICT-L2-07,dict,2,en,Write the letter V.,UNCHANGED,en-dict-l2-q7.mp3,READY,9
+EN-DICT-L2-08,dict,2,en,Write the letter Z.,UNCHANGED,en-dict-l2-q8.mp3,READY,9
+EN-DICT-L3-01,dict,3,en,cat,UNCHANGED,en-dict-l3-q1.mp3,READY,9
+EN-DICT-L3-02,dict,3,en,dog,UNCHANGED,en-dict-l3-q2.mp3,READY,9
+EN-DICT-L3-03,dict,3,en,sun,UNCHANGED,en-dict-l3-q3.mp3,READY,9
+EN-DICT-L3-04,dict,3,en,bed,UNCHANGED,en-dict-l3-q4.mp3,READY,9
+EN-DICT-L3-05,dict,3,en,hat,UNCHANGED,en-dict-l3-q5.mp3,READY,9
+EN-DICT-L3-06,dict,3,en,pen,UNCHANGED,en-dict-l3-q6.mp3,READY,9
+EN-DICT-L3-07,dict,3,en,cup,UNCHANGED,en-dict-l3-q7.mp3,READY,9
+EN-DICT-L3-08,dict,3,en,box,UNCHANGED,en-dict-l3-q8.mp3,READY,9
+EN-DICT-L4-01,dict,4,en,chair,UNCHANGED,en-dict-l4-q1.mp3,READY,9
+EN-DICT-L4-02,dict,4,en,bread,UNCHANGED,en-dict-l4-q2.mp3,READY,9
+EN-DICT-L4-03,dict,4,en,green,UNCHANGED,en-dict-l4-q3.mp3,READY,9
+EN-DICT-L4-04,dict,4,en,train,UNCHANGED,en-dict-l4-q4.mp3,READY,9
+EN-DICT-L4-05,dict,4,en,night,UNCHANGED,en-dict-l4-q5.mp3,READY,9
+EN-DICT-L4-06,dict,4,en,school,UNCHANGED,en-dict-l4-q6.mp3,READY,9
+EN-DICT-L4-07,dict,4,en,pencil,UNCHANGED,en-dict-l4-q7.mp3,READY,9
+EN-DICT-L4-08,dict,4,en,window,UNCHANGED,en-dict-l4-q8.mp3,READY,9
+EN-DICT-L5-01,dict,5,en,The bus is late.,UNCHANGED,en-dict-l5-q1.mp3,READY,9
+EN-DICT-L5-02,dict,5,en,I found my key.,UNCHANGED,en-dict-l5-q2.mp3,READY,9
+EN-DICT-L5-03,dict,5,en,We can sit here.,UNCHANGED,en-dict-l5-q3.mp3,READY,9
+EN-DICT-L5-04,dict,5,en,The room is cold.,UNCHANGED,en-dict-l5-q4.mp3,READY,9
+EN-DICT-L5-06,dict,5,en,My bike is blue.,UNCHANGED,en-dict-l5-q6.mp3,READY,9
+EN-DICT-L5-07,dict,5,en,She has two books.,UNCHANGED,en-dict-l5-q7.mp3,READY,9
+EN-DICT-L5-08,dict,5,en,The cup is empty.,UNCHANGED,en-dict-l5-q8.mp3,READY,9
+EN-DICT-L6-01,dict,6,en,I left my lunch at home.,UNCHANGED,en-dict-l6-q1.mp3,READY,9
+EN-DICT-L6-02,dict,6,en,We play outside after class.,UNCHANGED,en-dict-l6-q2.mp3,READY,9
+EN-DICT-L6-03,dict,6,en,My sister drew a big map.,UNCHANGED,en-dict-l6-q3.mp3,READY,9
+EN-DICT-L6-05,dict,6,en,Can you help me carry this?,UNCHANGED,en-dict-l6-q5.mp3,READY,9
+EN-DICT-L6-06,dict,6,en,She put her shoes by the door.,UNCHANGED,en-dict-l6-q6.mp3,READY,9
+EN-DICT-L6-07,dict,6,en,They meet at the park on Friday.,UNCHANGED,en-dict-l6-q7.mp3,READY,9
+EN-DICT-L6-08,dict,6,en,I will bring my notebook tomorrow.,UNCHANGED,en-dict-l6-q8.mp3,READY,9
+EN-DICT-L7-01,dict,7,en,We stayed inside because of the rain.,UNCHANGED,en-dict-l7-q1.mp3,READY,9
+EN-DICT-L7-02,dict,7,en,The match started earlier than we expected.,UNCHANGED,en-dict-l7-q2.mp3,READY,9
+EN-DICT-L7-03,dict,7,en,Please write your name on the first page.,UNCHANGED,en-dict-l7-q3.mp3,READY,9
+EN-DICT-L7-04,dict,7,en,The camera was still in my school bag.,UNCHANGED,en-dict-l7-q4.mp3,READY,9
+EN-DICT-L7-05,dict,7,en,My neighbor helped us fix the broken gate.,UNCHANGED,en-dict-l7-q5.mp3,READY,9
+EN-DICT-L7-06,dict,7,en,The music stopped when I opened the window.,UNCHANGED,en-dict-l7-q6.mp3,READY,9
+EN-DICT-L7-07,dict,7,en,I counted the chairs before the guests arrived.,UNCHANGED,en-dict-l7-q7.mp3,READY,9
+EN-DICT-L7-08,dict,7,en,Take the second exit after the bridge.,UNCHANGED,en-dict-l7-q8.mp3,READY,9
+EN-DICT-L8-01,dict,8,en,The librarian reminded us to return the books.,UNCHANGED,en-dict-l8-q1.mp3,READY,9
+EN-DICT-L8-02,dict,8,en,The school collected empty bottles for recycling.,UNCHANGED,en-dict-l8-q2.mp3,READY,9
+EN-DICT-L8-03,dict,8,en,She wrote down the instructions while listening.,UNCHANGED,en-dict-l8-q3.mp3,READY,9
+EN-DICT-L8-04,dict,8,en,The visitors asked to see the oldest building.,UNCHANGED,en-dict-l8-q4.mp3,READY,9
+EN-DICT-L8-05,dict,8,en,They agreed to compare their results on Monday.,UNCHANGED,en-dict-l8-q5.mp3,READY,9
+EN-DICT-L8-06,dict,8,en,The class measured the temperature twice.,UNCHANGED,en-dict-l8-q6.mp3,READY,9
+EN-DICT-L8-07,dict,8,en,The audience waited quietly for the performance.,UNCHANGED,en-dict-l8-q7.mp3,READY,9
+EN-DICT-L8-08,dict,8,en,We borrowed a ladder to reach the top shelf.,UNCHANGED,en-dict-l8-q8.mp3,READY,9
+EN-DICT-L9-01,dict,9,en,The committee postponed the meeting until Thursday.,UNCHANGED,en-dict-l9-q1.mp3,READY,9
+EN-DICT-L9-02,dict,9,en,The students recorded their observations in a table.,UNCHANGED,en-dict-l9-q2.mp3,READY,9
+EN-DICT-L9-03,dict,9,en,Different materials respond to heat in different ways.,UNCHANGED,en-dict-l9-q3.mp3,READY,9
+EN-DICT-L9-04,dict,9,en,The team repeated the experiment to check the results.,UNCHANGED,en-dict-l9-q4.mp3,READY,9
+EN-DICT-L9-05,dict,9,en,The caretaker repaired the handle instead of replacing the door.,UNCHANGED,en-dict-l9-q5.mp3,READY,9
+EN-DICT-L9-06,dict,9,en,The second solution worked better under the same conditions.,UNCHANGED,en-dict-l9-q6.mp3,READY,9
+EN-DICT-L9-07,dict,9,en,The report describes changes in rainfall over several years.,UNCHANGED,en-dict-l9-q7.mp3,READY,9
+EN-DICT-L9-08,dict,9,en,The survey results did not represent everyone in the school.,UNCHANGED,en-dict-l9-q8.mp3,READY,9
+EN-LIST-L1-01,listen,1,en,I see a blue hat.,UNCHANGED,en-listen-l1-q1.mp3,READY,9
+EN-LIST-L1-02,listen,1,en,My name is Tom.,UNCHANGED,en-listen-l1-q2.mp3,READY,9
+EN-LIST-L1-03,listen,1,en,Put the book here.,UNCHANGED,en-listen-l1-q3.mp3,READY,9
+EN-LIST-L1-04,listen,1,en,I have one sock.,UNCHANGED,en-listen-l1-q4.mp3,READY,9
+EN-LIST-L1-05,listen,1,en,This is a big box.,UNCHANGED,en-listen-l1-q5.mp3,READY,9
+EN-LIST-L2-01,listen,2,en,Please close the door.,UNCHANGED,en-listen-l2-q1.mp3,READY,9
+EN-LIST-L2-02,listen,2,en,The green bag is mine.,UNCHANGED,en-listen-l2-q2.mp3,READY,9
+EN-LIST-L2-03,listen,2,en,Meet me by the gate.,UNCHANGED,en-listen-l2-q3.mp3,READY,9
+EN-LIST-L2-04,listen,2,en,I wash my hands before lunch.,UNCHANGED,en-listen-l2-q4.mp3,READY,9
+EN-LIST-L2-05,listen,2,en,Kim has a pencil in her hand.,UNCHANGED,en-listen-l2-q5.mp3,READY,9
+EN-LIST-L3-01,listen,3,en,Take a small plate first. Then pick up a spoon.,UNCHANGED,en-listen-l3-q1.mp3,READY,9
+EN-LIST-L3-02,listen,3,en,We need one bag for sports clothes and another for shoes.,UNCHANGED,en-listen-l3-q2.mp3,READY,9
+EN-LIST-L3-03,listen,3,en,"Jake called at nine, but I did not hear the phone because I was in the shower.",UNCHANGED,en-listen-l3-q3.mp3,READY,9
+EN-LIST-L3-04,listen,3,en,"The museum shop is open, but the dinosaur room will not open until noon.",UNCHANGED,en-listen-l3-q4.mp3,READY,9
+EN-LIST-L3-05,listen,3,en,"Cara tried two hats. The white hat was too small, so she bought the black one.",UNCHANGED,en-listen-l3-q5.mp3,READY,9
+EN-LIST-L4-01,listen,4,en,Maya cannot join the call at three because she has music practice. She can talk half an hour later.,UNCHANGED,en-listen-l4-q1.mp3,READY,9
+EN-LIST-L4-02,listen,4,en,"If you need a new notebook, ask at the front desk. Do not take one from the teacher's table.",UNCHANGED,en-listen-l4-q2.mp3,READY,9
+EN-LIST-L4-03,listen,4,en,"We stopped at the shop for water, but its fridge was broken. We got cold water at the sports center instead.",UNCHANGED,en-listen-l4-q3.mp3,READY,9
+EN-LIST-L4-04,listen,4,en,Jamal has a small camera. He uses it to record the stages of his model so he can remember how to build it again.,UNCHANGED,en-listen-l4-q4.mp3,READY,9
+EN-LIST-L4-05,listen,4,en,"I will take the potatoes out in ten minutes. By then, please set the table, but do not pour the drinks yet.",UNCHANGED,en-listen-l4-q5.mp3,READY,9
+EN-LIST-L5-01,listen,5,en,Two runners reached the end together. The timekeeper checked a video and found that one runner crossed the line a little earlier.,UNCHANGED,en-listen-l5-q1.mp3,READY,9
+EN-LIST-L5-02,listen,5,en,I brought a long cable for the projector. We only used the short one because the socket was right beside the table.,UNCHANGED,en-listen-l5-q2.mp3,READY,9
+EN-LIST-L5-03,listen,5,en,The farmer puts fallen branches beside the fence. Small animals can hide there when birds are hunting.,UNCHANGED,en-listen-l5-q3.mp3,READY,9
+EN-LIST-L5-04,listen,5,en,"When Yasmin reads a bus timetable, she checks the day first. The buses run less often on weekends.",UNCHANGED,en-listen-l5-q4.mp3,READY,9
+EN-LIST-L5-05,listen,5,en,"Take a number at the door. When your number appears on the screen, come to desk two. If you miss it, ask the person by the door for help.",UNCHANGED,en-listen-l5-q5.mp3,READY,9
+EN-LIST-L6-01,listen,6,en,"We ordered trays for twenty visitors. Five people canceled, so we saved one unopened tray for the group arriving the next day.",UNCHANGED,en-listen-l6-q1.mp3,READY,9
+EN-LIST-L6-02,listen,6,en,"Tony practiced a short talk in an empty hall. When he tried it again with people in the hall, he needed to speak louder to be heard at the back.",UNCHANGED,en-listen-l6-q2.mp3,READY,9
+EN-LIST-L6-03,listen,6,en,"My aunt moved the tomatoes out of direct afternoon sun. They still get light in the morning, but their leaves no longer dry out so quickly.",UNCHANGED,en-listen-l6-q3.mp3,READY,9
+EN-LIST-L6-04,listen,6,en,The sports center gives a discount if you pay for the entire term. Hana pays for one visit at a time because she is not sure she can attend every week.,UNCHANGED,en-listen-l6-q4.mp3,READY,9
+EN-LIST-L6-05,listen,6,en,The recording begins with music and then a short interview. The producer removed the music from the classroom copy to leave more time for discussion.,UNCHANGED,en-listen-l6-q5.mp3,READY,9
+EN-LIST-L7-01,listen,7,en,"A class collected water from a stream before and after heavy rain. The second sample was cloudier, but the class did not test what was in it.",UNCHANGED,en-listen-l7-q1.mp3,READY,9
+EN-LIST-L7-02,listen,7,en,"During practice, ideas from every team member were written without names. The group chose an idea before learning who suggested it.",UNCHANGED,en-listen-l7-q2.mp3,READY,9
+EN-LIST-L7-03,listen,7,en,"A bus driver kept hearing that the route should be shorter. After asking passengers where they got off, the driver found that most complaints came from one very slow stop rather than the length of the route.",UNCHANGED,en-listen-l7-q3.mp3,READY,9
+EN-LIST-L7-04,listen,7,en,I tried two versions of the poster. People read the first one carefully but could not remember the date. More people remembered the date when I moved it beside the title.,UNCHANGED,en-listen-l7-q4.mp3,READY,9
+EN-LIST-L7-05,listen,7,en,The learning app shows scores immediately. One teacher turns that display off during practice because the students otherwise compare scores instead of discussing their mistakes.,UNCHANGED,en-listen-l7-q5.mp3,READY,9
+EN-LIST-L8-01,listen,8,en,"The town wanted a clock in the park. Instead of choosing a design from pictures, it put two full-size models in the park for a week. Visitors said one model was hard to read in the afternoon sun.",UNCHANGED,en-listen-l8-q1.mp3,READY,9
+EN-LIST-L8-02,listen,8,en,A class compared the speed of two runners by timing them once on different days. On one day the ground was wet. Their teacher asked them to repeat the race on the same track on the same day.,UNCHANGED,en-listen-l8-q2.mp3,READY,9
+EN-LIST-L8-03,listen,8,en,The newest member of a club knew less about the equipment but noticed that none of the boxes had labels. The more experienced members had never thought to add them.,UNCHANGED,en-listen-l8-q3.mp3,READY,9
+EN-LIST-L8-04,listen,8,en,One podcast host explained a survey by stating the total number of answers and the number from each age group. Another host read only the main percentage.,UNCHANGED,en-listen-l8-q4.mp3,READY,9
+EN-LIST-L8-05,listen,8,en,"The hall was filled with tables for most events. For a music performance, the organizers removed the tables so more people could sit closer to the stage.",UNCHANGED,en-listen-l8-q5.mp3,READY,9
+EN-LIST-L9-01,listen,9,en,"The town compared electricity bills before and after installing lights that switch off automatically. The new bills were lower, but the building was also closed for much of that period.",UNCHANGED,en-listen-l9-q1.mp3,READY,9
+EN-LIST-L9-04,listen,9,en,"A farm saved money by changing when it ran its water pumps. The amount of water stayed the same, but electricity was cheaper at the new time.",UNCHANGED,en-listen-l9-q4.mp3,READY,9
+EN-LIST-L9-05,listen,9,en,"A teacher kept two records of class reading: how many books students finished, and whether they could explain what they read. A student read fewer books than last month but explained them more clearly.",UNCHANGED,en-listen-l9-q5.mp3,READY,9
+EN-ORAL-L1-01,aloud,1,en,I can run.,UNRECORDED_BASELINE,en-oral-l1-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L1-02,aloud,1,en,It is hot.,UNRECORDED_BASELINE,en-oral-l1-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L1-03,aloud,1,en,This is a pen.,UNRECORDED_BASELINE,en-oral-l1-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L1-04,aloud,1,en,I see a cat.,UNRECORDED_BASELINE,en-oral-l1-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L1-05,aloud,1,en,My bag is red.,UNRECORDED_BASELINE,en-oral-l1-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L1-06,aloud,1,en,We can play.,UNRECORDED_BASELINE,en-oral-l1-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-01,aloud,2,en,The cup is on the desk.,UNRECORDED_BASELINE,en-oral-l2-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-02,aloud,2,en,I put on my hat.,UNRECORDED_BASELINE,en-oral-l2-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-03,aloud,2,en,We have lunch at noon.,UNRECORDED_BASELINE,en-oral-l2-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-04,aloud,2,en,The gray cat is asleep.,UNRECORDED_BASELINE,en-oral-l2-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-05,aloud,2,en,My sister likes this game.,UNRECORDED_BASELINE,en-oral-l2-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L2-06,aloud,2,en,I walk home with Dad.,UNRECORDED_BASELINE,en-oral-l2-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L3-01,aloud,3,en,Close the door when you leave.,UNRECORDED_BASELINE,en-oral-l3-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L3-03,aloud,3,en,We waited for the bus in the rain.,UNRECORDED_BASELINE,en-oral-l3-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L3-04,aloud,3,en,I left my shoes beside the chair.,UNRECORDED_BASELINE,en-oral-l3-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L3-05,aloud,3,en,My school bag has two small pockets.,UNRECORDED_BASELINE,en-oral-l3-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L3-06,aloud,3,en,Dad will pick me up after swimming.,UNRECORDED_BASELINE,en-oral-l3-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-01,aloud,4,en,The boy found a key near the gate.,UNRECORDED_BASELINE,en-oral-l4-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-02,aloud,4,en,I can help you carry those boxes.,UNRECORDED_BASELINE,en-oral-l4-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-03,aloud,4,en,We took a different road on the way home.,UNRECORDED_BASELINE,en-oral-l4-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-04,aloud,4,en,There were no empty seats on the bus.,UNRECORDED_BASELINE,en-oral-l4-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-05,aloud,4,en,You can leave your coat by the window.,UNRECORDED_BASELINE,en-oral-l4-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L4-06,aloud,4,en,We waited until the sun went down.,UNRECORDED_BASELINE,en-oral-l4-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-01,aloud,5,en,I wrote down the time so I would not forget it.,UNRECORDED_BASELINE,en-oral-l5-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-02,aloud,5,en,The class made a model using cardboard and glue.,UNRECORDED_BASELINE,en-oral-l5-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-03,aloud,5,en,She put a label on each jar before filling it.,UNRECORDED_BASELINE,en-oral-l5-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-04,aloud,5,en,My friend found a quiet place to finish his book.,UNRECORDED_BASELINE,en-oral-l5-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-05,aloud,5,en,The last bus leaves before the shop closes.,UNRECORDED_BASELINE,en-oral-l5-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L5-06,aloud,5,en,Our group picked up litter after the weekend match.,UNRECORDED_BASELINE,en-oral-l5-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-01,aloud,6,en,We saved the old bottles to use in the next experiment.,UNRECORDED_BASELINE,en-oral-l6-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-02,aloud,6,en,"When the hall filled up, we moved practice outside.",UNRECORDED_BASELINE,en-oral-l6-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-03,aloud,6,en,Her cousin lent her a bike for the weekend.,UNRECORDED_BASELINE,en-oral-l6-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-04,aloud,6,en,I kept the receipt in case the shoes did not fit.,UNRECORDED_BASELINE,en-oral-l6-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-05,aloud,6,en,Two teams volunteered to check the answers after lunch.,UNRECORDED_BASELINE,en-oral-l6-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L6-06,aloud,6,en,The audience stayed quiet until the music ended.,UNRECORDED_BASELINE,en-oral-l6-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-01,aloud,7,en,Our teacher asked us to describe the problem before suggesting a solution.,UNRECORDED_BASELINE,en-oral-l7-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-02,aloud,7,en,The speaker repeated the directions so everyone could follow them.,UNRECORDED_BASELINE,en-oral-l7-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-03,aloud,7,en,The visitors waited patiently while the guide unlocked the gate.,UNRECORDED_BASELINE,en-oral-l7-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-04,aloud,7,en,I learned to make smaller changes and test each one.,UNRECORDED_BASELINE,en-oral-l7-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-05,aloud,7,en,"The shortest route was closed, so we followed the signs uphill.",UNRECORDED_BASELINE,en-oral-l7-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L7-06,aloud,7,en,The market closes earlier on Fridays than it does on weekdays.,UNRECORDED_BASELINE,en-oral-l7-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-01,aloud,8,en,"Although the room was crowded, the team found enough space for the model.",UNRECORDED_BASELINE,en-oral-l8-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-02,aloud,8,en,The school collected suggestions from students before changing the timetable.,UNRECORDED_BASELINE,en-oral-l8-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-03,aloud,8,en,Try comparing the results before you decide which material works best.,UNRECORDED_BASELINE,en-oral-l8-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-04,aloud,8,en,The mechanic replaced the worn part rather than buying a new machine.,UNRECORDED_BASELINE,en-oral-l8-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-05,aloud,8,en,The notice explained why the bus would stop in a different place.,UNRECORDED_BASELINE,en-oral-l8-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L8-06,aloud,8,en,"When the instructions were unclear, we drew a diagram to explain our plan.",UNRECORDED_BASELINE,en-oral-l8-06.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-01,aloud,9,en,A reliable comparison requires both groups to work under the same conditions.,UNRECORDED_BASELINE,en-oral-l9-01.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-02,aloud,9,en,The volunteers changed their plan after listening to the residents who used the park.,UNRECORDED_BASELINE,en-oral-l9-02.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-03,aloud,9,en,A clear explanation can help a reader distinguish an observation from an opinion.,UNRECORDED_BASELINE,en-oral-l9-03.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-04,aloud,9,en,The survey revealed that people valued convenient opening hours more than a larger building.,UNRECORDED_BASELINE,en-oral-l9-04.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-05,aloud,9,en,"Before publishing the figures, the team checked whether any records had been counted twice.",UNRECORDED_BASELINE,en-oral-l9-05.mp3,NO_BASELINE_AUDIO,9
+EN-ORAL-L9-06,aloud,9,en,"The improvement was encouraging, although we still needed a larger sample to be sure.",UNRECORDED_BASELINE,en-oral-l9-06.mp3,NO_BASELINE_AUDIO,9
