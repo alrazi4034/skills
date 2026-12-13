@@ -259,6 +259,12 @@ table.report tr:nth-child(even){background:#faf8f3}
 .fluency-card [hidden]{display:none!important}.fluency-card{margin-top:0}.fluency-controls{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.fluency-status:empty{display:none}
 .fluency-running .fluency-intro,.fluency-running .fluency-privacy,.fluency-running .fluency-limit,.fluency-running .fluency-results{display:none}.fluency-preview{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.25rem .55rem;border-top:1px solid #c5e0d1;padding-top:.65rem;color:#355b50;font-size:.94rem}.fluency-preview-text{font-weight:750;overflow-wrap:anywhere}.fluency-heard{background:#f3f5f2;border:1px solid #d5dfd9;border-radius:10px;padding:.6rem .8rem;margin-top:.75rem;color:#253d35}.fluency-heard>strong{display:block;font-size:.9rem}.fluency-heard-line{min-height:1.6rem;max-height:7.5rem;overflow-y:auto;overflow-wrap:anywhere}.fluency-heard-interim:not(:empty){display:block;color:#4d625a;font-size:.9rem}.fluency-card .fluency-results p{margin:.2rem 0}
 .fluency-rubric{background:#f2f5ef;border:1px solid #dbe6da;border-radius:9px;padding:.5rem .8rem;color:#285344;margin:.65rem 0}.fluency-rubric summary{cursor:pointer;font-weight:750}.fluency-rubric ul{font-size:.92rem;line-height:1.65;padding-inline-start:1.25rem}.fluency-running .fluency-rubric{display:none}
+.fluency-stack{position:relative;overflow:hidden;text-align:center}.fluency-stack .fluency-word{padding:.55rem 0 .7rem;font-weight:850;transform-origin:center}.fluency-next-label{display:block;color:#355b50;border-top:1px solid #c5e0d1;padding:.45rem 0 .1rem}.fluency-queued-word{line-height:1.38;font-size:clamp(1rem,4.2vw,1.3rem);font-weight:700;color:#355b50;padding:.14rem 0;overflow-wrap:anywhere}.fluency-stack .fluency-ghost{position:absolute;pointer-events:none;inset-inline:0;margin:0}.fluency-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.fluency-next-label{border-top:0;text-align:center;padding:.35rem 0 0}.fluency-stack .fluency-word:not(.fluency-ghost){border-bottom:1px solid #c5e0d1;margin:0 0 .25rem}.fluency-stack .fluency-word.fluency-ghost{z-index:1}
+.fluency-mic{display:inline-flex;align-items:center;gap:.5rem;background:#f3f5f2;border:1px solid #d5dfd9;color:#3d554d;font-size:.88rem;font-weight:750;border-radius:999px;padding:.34rem .67rem;margin:.25rem 0 .4rem;min-height:30px}.fluency-mic-icon{position:relative;display:inline-block;flex:none;width:15px;height:16px;color:currentColor;border:1.5px solid currentColor;border-top:0;border-radius:0 0 8px 8px;transform:scale(.86);margin-top:-3px}.fluency-mic-icon:before{content:'';position:absolute;border:1.5px solid currentColor;border-radius:5px;width:7px;height:12px;left:2.5px;top:-4px}.fluency-mic-icon:after{content:'';position:absolute;background:currentColor;height:4px;width:1.5px;left:5px;bottom:-5px}.fluency-mic[data-state=listen]{color:#125949;background:#def4e8;border-color:#aad8c1}.fluency-mic[data-state=sound]{color:#174677;background:#e2f0fb;border-color:#aaceeb}.fluency-mic[data-state=wait],.fluency-mic[data-state=pause]{color:#684813;background:#fff5df;border-color:#ead5a8}.fluency-mic[data-state=off] .fluency-mic-icon{opacity:.6}
+.fluency-controls .fluency-reconnect{min-height:34px;font-size:.88rem;padding:.25rem .55rem}.fluency-mic[data-state=off] .fluency-mic-icon{background:linear-gradient(45deg,transparent 43%,currentColor 45%,currentColor 54%,transparent 57%)}
+.fluency-group-entry{margin:.5rem 0 .65rem;padding:.65rem .75rem}.fluency-entry-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem .55rem}.fluency-entry-head h4{margin:0;color:#204f44;font-size:1rem}.fluency-group-entry .note{margin:.25rem 0;font-size:.83rem}.fluency-group-entry .btn{margin:.2rem 0 0;min-height:40px;padding:.35rem .7rem;font-size:.9rem}
 
 </style>
 <style>
@@ -556,15 +562,26 @@ function genPack(family,q,answer,errors,visual,line){
  var canonical=x=>typeof x==='number'?String(+x.toFixed(8)):String(x),a=canonical(answer),opts=[a], key=y=>{if(/^-?\d+\/\d+$/.test(y)){var [n,d]=y.split('/').map(Number);return String(+(n/d).toFixed(8));}return y;},seen=new Set([key(a)]);errors.forEach(x=>{var y=canonical(x),k=key(y);if(!seen.has(k)){seen.add(k);opts.push(y);}});
  if(opts.length<4)return null;opts=shuffle(opts.slice(0,4));return {family,q,answer,mcq:{options:opts,answer:opts.indexOf(a)},visual,line};
 }
+function compareReversedDigits(level){
+ var a=rndRange(level===1?1:2,9),b=rndRange(1,8);if(b>=a)b++;
+ var x=10*a+b,y=10*b+a;
+ if(rnd(2))[x,y]=[y,x];
+ var item=comparison(x,y);return {...item,answer:x>y?'>':'<',family:'compareReversedDigits'};
+}
+function levelEightPowers(){
+ var a=rndRange(3,6),b=rndRange(2,5),sub=rnd(2)===1;
+ var first=a**3,second=b**2,answer=first+(sub?-second:second);
+ return genPack('powers',a+'³ '+(sub?'−':'+')+' '+b+'² = ?',answer,[first+(sub?second:-second),a*3+(sub?-b*2:b*2),a**2+(sub?-second:second),first,first+second+1]);
+}
 var OPS13=[
- [()=>{var a=rndRange(3,12),b=rndRange(2,20-a);return genPack('add20',a+' + '+b+' = ?',a+b,[a-b,a*b,a,b]);},()=>{var a=rndRange(6,20),b=rndRange(2,a-1);return genPack('sub20',a+' − '+b+' = ?',a-b,[a+b,a,b,a*b]);},()=>{var n=rndRange(4,18);return genPack('count20','كم دائرة ترى؟',n,[Math.floor(n/2),2*n,n-2,n+2],Array(n).fill('●').join(' '));},()=>{var a=rndRange(0,20),b=rndRange(0,20),x=comparison(a,b);return {...x,answer:a>b?'>':a<b?'<':'=',family:'compare20'};}],
- [()=>({...foundationalParity(),family:'parity'}),()=>{var t=rndRange(1,9),u=rndRange(1,9);return genPack('place','ما قيمة رقم العشرات في '+(10*t+u)+'؟',10*t,[t,u,10*u,10*t+u]);},()=>{var a=rndRange(12,69),b=rndRange(11,100-a);return genPack('add100',a+' + '+b+' = ?',a+b,[a-b,a,b,Math.abs(a-b)]);}],
+ [()=>{var a=rndRange(3,12),b=rndRange(2,20-a);return genPack('add20',a+' + '+b+' = ?',a+b,[a-b,a*b,a,b]);},()=>{var a=rndRange(6,20),b=rndRange(2,a-1);return genPack('sub20',a+' − '+b+' = ?',a-b,[a+b,a,b,a*b]);},()=>{var n=rndRange(4,18);return genPack('count20','كم دائرة ترى؟',n,[Math.floor(n/2),2*n,n-2,n+2],Array(n).fill('●').join(' '));},()=>{var a=rndRange(0,20),b=rndRange(0,20),x=comparison(a,b);return {...x,answer:a>b?'>':a<b?'<':'=',family:'compare20'};},()=>compareReversedDigits(1)],
+ [()=>({...foundationalParity(),family:'parity'}),()=>{var t=rndRange(1,9),u=rndRange(1,9);return genPack('place','ما قيمة رقم العشرات في '+(10*t+u)+'؟',10*t,[t,u,10*u,10*t+u]);},()=>{var a=rndRange(12,69),b=rndRange(11,100-a);return genPack('add100',a+' + '+b+' = ?',a+b,[a-b,a,b,Math.abs(a-b)]);},()=>compareReversedDigits(2)],
  [()=>{var a=rndRange(117,489),b=rndRange(118,479);return genPack('regroup',a+' + '+b+' = ?',a+b,[a+b-10,a+b+10,a-b,a+b-100]);},()=>{var a=rndRange(405,950),b=rndRange(105,399);return genPack('regroupSub',a+' − '+b+' = ?',a-b,[a+b,a-b+10,a-b+100,a]);},()=>{var a=rndRange(12,98)*10+rndRange(1,9);return genPack('round10','قرّب '+a+' إلى أقرب عشرة.',10*Math.round(a/10),[a,10*Math.floor(a/10),10*Math.ceil(a/10),100*Math.round(a/100)]);},()=>{var a=[2,5,10][rnd(3)],b=rndRange(3,10);return genPack('tables2510',a+' × '+b+' = ?',a*b,[a+b,a*(b-1),a*(b+1),b]);}],
  [()=>{var a=rndRange(3,10),b=rndRange(3,10);return genPack('tables10',a+' × '+b+' = ?',a*b,[a+b,a*(b-1),a*(b+1)]);},()=>{var a=rndRange(3,10),b=rndRange(3,10);return genPack('division10',a*b+' ÷ '+a+' = ?',b,[a,a*b,a*b-a,a+b]);},()=>{var d=rndRange(3,8),n=rndRange(1,d-1);return genPack('simpleFraction','أي كسر تمثله الدوائر الممتلئة؟',frac(n,d),[frac(d-n,d),frac(n,d+1),frac(d,n),'1'],Array(n).fill('●').concat(Array(d-n).fill('○')).join(' '));},()=>{var a=rndRange(2,8)*100+rndRange(11,89);return genPack('round100','قرّب '+a+' إلى أقرب مئة.',100*Math.round(a/100),[a,100*Math.floor(a/100),100*Math.ceil(a/100),10*Math.round(a/10)]);}],
  [()=>{var a=rndRange(12,89),b=rndRange(2,9);return genPack('multiply2x1',a+' × '+b+' = ?',a*b,[a+b,a*(b-1),a*b%10+10*Math.floor(a/10)]);},()=>{var b=rndRange(3,9),q=rndRange(3,12),r=rndRange(1,b-1);return genPack('remainder','ما باقي قسمة '+(b*q+r)+' على '+b+'؟',r,[q,b-r,b,b*q]);},()=>{var d=rndRange(3,9),n=rndRange(1,d-1),k=rndRange(2,5);return genPack('equivalent','أي كسر يكافئ '+frac(n,d)+'؟',frac(n*k,d*k),[frac(n,d*k),frac(n*k,d),frac(d,n)]);},()=>{var a=rndRange(2,9),b=rndRange(2,9);return genPack('tenths','كم يساوي '+frac(a,10)+' + '+frac(b,10)+'؟',(a+b)/10,[a+b,a/10+b,a*b/10,a/100+b/100]);}],
  [()=>{var a=rndRange(102,249),b=rndRange(11,26);return genPack('multiDigit',a+' × '+b+' = ?',a*b,[a+b,a*(b%10),a*Math.floor(b/10),a*(b-10)]);},()=>{var a=rndRange(12,25),b=rndRange(12,45);return genPack('longDivision',a*b+' ÷ '+a+' = ?',b,[a,a*b-a,a+b,a*b]);},()=>{var a=rndRange(1,4),d=rndRange(a+1,8),b=rndRange(1,3),e=d+rndRange(1,4),sub=rnd(2);return genPack('unlikeFractions',frac(a,d)+(sub?' − ':' + ')+frac(b,e)+' = ?',fracStr(a*e+(sub?-1:1)*b*d,d*e),[fracStr(a+b,d+e),fracStr(a-b,d+e),fracStr(a+b,d*e),fracStr(a*e+b*d,d*e),'0']);},()=>{var a=rndRange(12,89),b=rndRange(11,89);return genPack('hundredths',(a/100).toFixed(2)+' + '+(b/100).toFixed(2)+' = ?',(a+b)/100,[(a+b)/10,(a-b)/100,(a*b)/100,a/100]);},()=>{var a=rndRange(3,9),b=rndRange(3,9),c=rndRange(2,9);return genPack('precedence',a+' + '+b+' × '+c+' = ?',a+b*c,[(a+b)*c,a*b+c,a+b+c,a*b*c]);}],
  [()=>{var a=rndRange(2,9),b=rndRange(2,9);return genPack('decimalMultiply',(a/10)+' × '+(b/10)+' = ?',a*b/100,[a*b/10,(a+b)/10,(a+b)/100,a*b]);},()=>{var a=rndRange(2,9),b=rndRange(2,9),k=rndRange(2,5);return genPack('proportion','في النسبة '+a+' إلى '+b+'، إذا ضربنا الحدّين في '+k+'، فما الحدّ الأول الجديد؟',a*k,[a+k,b*k,a*b,a]);},()=>{var p=[10,20,25,50][rnd(4)],n=20*rndRange(3,12);return genPack('percent','كم يساوي '+p+'٪ من '+n+'؟',p*n/100,[p*n/10,n-p,p,n-p*n/100]);},()=>{var a=rndRange(2,12),b=rndRange(2,12);return genPack('negativeIntro','−'+a+' + '+b+' = ?',b-a,[a+b,a-b,-a-b,b]);},()=>{var d=rndRange(3,9),n=rndRange(1,d-1),k=rndRange(2,5);return genPack('fractionProduct',frac(n,d)+' × '+k+' = ?',fracStr(n*k,d),[fracStr(n,d*k),fracStr(n+k,d),fracStr(n,d),fracStr(n*k,d*k+1)]);}],
- [()=>{var a=rndRange(2,10),b=rndRange(3,9);return genPack('signedProduct','(−'+a+') × (−'+b+') = ?',a*b,[-a*b,-a-b,a+b,a-b]);},()=>{var a=rndRange(3,9),b=rndRange(2,3);return genPack('powers',a+(b===2?'²':'³')+' = ?',a**b,[a*b,a+b,a**(b+1),a]);},()=>{var a=rndRange(2,7),b=rndRange(3,8),x=rndRange(2,9);return genPack('evaluate','إذا كانت قيمة س = '+x+'، فما قيمة '+a+'س + '+b+'؟',a*x+b,[(a+b)*x,a+x+b,a*x-b,a*b+x]);},()=>{var a=rndRange(2,8),b=rndRange(2,9),k=rndRange(2,5);return genPack('proportion8','أكمل النسبة: '+a+' إلى '+b+' مثل '+(a*k)+' إلى كم؟',b*k,[b+k,a*k,b,a+b]);}],
+ [()=>{var a=rndRange(3,9),b=rndRange(4,9),c=rndRange(2,12),v=a*b-c;return genPack('signedProduct8','(−'+a+') × (−'+b+') − '+c+' = ?',v,[-a*b-c,a*b+c,a*(b-c),-v]);},levelEightPowers,()=>{var a=rndRange(2,7),b=rndRange(3,8),x=rndRange(2,9),v=a*x*x-b;return genPack('evaluate8','إذا كانت قيمة س = '+x+'، فما قيمة '+a+'س² − '+b+'؟',v,[a*x-b,(a*x)**2-b,a*x*x+b,a*(x*x-b)]);},()=>{var a=rndRange(2,7),b=rndRange(2,9),k=rndRange(3,7),removed=rndRange(1,5),v=b*k-removed;return genPack('proportionAdjust8','في خليط، لكل '+a+' أكواب من الماء تُضاف '+b+' أكواب من العصير. استُخدم '+(a*k)+' كوبًا من الماء، ثم أُزيل '+removed+' من أكواب العصير. كم كوبًا من العصير بقي؟',v,[b*k,b*k+removed,a*k-removed,b+k-removed,b*k+1]);}],
  [()=>{var a=rndRange(2,8),b=rndRange(2,9),x=rndRange(3,11),n=a*x+b;return genPack('linear','حلّ المعادلة: '+a+'س + '+b+' = '+n+'.',x,[n-b,n/a,n-b/a,(n+b)/a]);},()=>{var a=rndRange(4,15);return genPack('sqrt','√'+(a*a)+' = ?',a,[a*a,2*a,(a*a)/2,-a]);},()=>{var d=rndRange(3,9),n=rndRange(1,d-1),k=rndRange(2,5);return genPack('rational',frac(n,d)+' ÷ '+k+' = ?',fracStr(n,d*k),[fracStr(n*k,d),fracStr(d*k,n),fracStr(n,d+k),fracStr(n,d)]);}]
 ];
 var WORD13=[
@@ -1567,6 +1584,15 @@ for(const lang of ['ar','en']){
 }
 function reasonRank(item,k){return k==='dict'&&item.reason.startsWith('§7')?3:item.change==='REPLACED'?2:9;}
 
+// Add new prompts without reassigning earlier IDs or audio files.
+for(const [i,letter] of ['w','y','u','q'].entries()){
+ const id='EN-DICT-L2-'+String(9+i).padStart(2,'0'),file=id.toLowerCase()+'.mp3',text='Write the letter '+letter.toUpperCase()+'.';
+ const reason='تركيز المستوى الثاني على الحروف المتقاربة';
+ BANK13.en_dict[1].push({letter,say:text,id,audio:file,rule:'كتابة الحروف',change:'NEW',reason});
+ CHANGES.push([id,'','NEW',reason]);
+ SOUND13.push({id,skill:'dict',level:2,lang:'en',text,status:'NEW',availability:'READY',file,priority:1});
+}
+
 </script>
 <script>
 /* ===== سجل المهارات ===== */
@@ -1856,11 +1882,11 @@ function renderHome(root){
       if(canOpen){row.addEventListener('click',function(){startSkill(k.id);});}
       else {row.classList.add('locked');}
       gc.appendChild(row);
+      if(k.type==='aloud')addFluencyHome(gc,k.lang);
     });
     card.appendChild(gc);
   });
 
-  addFluencyHome(card);
   var foot=el('div',{cls:'mt center'});
   if(allDone()){
     var rb=el('button',{cls:'btn gold big',text:'عرض النتائج'});
@@ -1901,6 +1927,7 @@ function remaining(st,skill){var bank=bankFor(skill);return bank?bank[st.lvl-1].
 function pickVariant(skill,st){
   var available=remaining(st,skill), prior=planRemeasure?[]:previouslySeen(skill),fresh=available.filter(x=>!prior.includes(x.id));
   var list=fresh.length?fresh:available;if(!list.length)return null;
+ if(skill.id==='en_dict'&&st.lvl===2){var priority=list.filter(x=>/^[wuydbq]$/.test(x.letter));if(priority.length)list=priority;}
   var item=list[rnd(list.length)];st.seen[item.id]=1;try{if(!planRemeasure)localStorage.setItem('razi_seen_v13_'+session.sid+'_'+skill.id,JSON.stringify(Array.from(new Set(prior.concat(item.id)))));}catch(e){}
   return {variant:item,id:item.id};
 }
@@ -1955,7 +1982,7 @@ function renderTest(root){
   if(st.confirm)card.appendChild(feedbackBox(null,'فحص تأكيدي: السؤال '+(st.confirm.n+1)+' من '+RAZI.limits.confirm));
   var pending=st.pending;
   if(!pending&&['mathops','mathword'].includes(skill.type)){
-    var gen,signature;for(var i=0;i<120;i++){gen=generateMath(skill.type,st.lvl);signature=gen.q+'|'+(gen.visual||'');if(!st.seen[signature])break;}
+    var gen,signature;for(var i=0;i<120;i++){gen=skill.type==='mathops'&&st.lvl<=2&&!st.log.some(row=>row.lvl===st.lvl)?compareReversedDigits(st.lvl):generateMath(skill.type,st.lvl);signature=gen.q+'|'+(gen.visual||'');if(!st.seen[signature])break;}
     st.seen[signature]=1;gen.id=(skill.type==='mathops'?'MA-OPS':skill.type==='mathword'?'MA-WORD':'MA-SPEED')+'-L'+st.lvl+'-'+Math.abs(hashCode(gen.family+'|'+signature)).toString(36);pending=st.pending=gen;saveProg();
   }else if(!pending){pending=st.pending=pickVariant(skill,st);saveProg();}
   if(!pending){st.status='done';st.stoppedAt=st.lvl;if(planRemeasure){finishPlanRemeasure(st);return;}saveProg();screen='home';render();return;}
@@ -3321,66 +3348,135 @@ const fluencyTopics={
  ar:['السَّمَاءِ|الْبَحْرِ|الْجَبَلِ|الْوَادِي|الْغَابَةِ|الصَّحْرَاءِ|الْجَزِيرَةِ|الْمَدِينَةِ|الْحَدِيقَةِ|الْمَزْرَعَةِ|الْمَدْرَسَةِ|الْمَكْتَبَةِ|الشَّاطِئِ|النَّهْرِ|الْمَتْحَفِ|السُّوقِ|الْقَرْيَةِ|الطَّرِيقِ|الْمَطَارِ|الْمِينَاءِ|الْوَاحَةِ|السَّاحِلِ|الْمَلْعَبِ|الْبُسْتَانِ|الْمُخْتَبَرِ|الْمَصْنَعِ|الْمِضْمَارِ|الْهَضْبَةِ|الْمَرْفَأِ|الْجِسْرِ','نَقْرَأُ عَنْ|نَرْسُمُ صُورَةَ|نَتَعَلَّمُ عَنِ|نُشَاهِدُ مَشْهَدَ|نَبْحَثُ عَنْ|نَصِفُ جَمَالَ|نَكْتُبُ عَنْ|نَتَحَدَّثُ عَنِ|نَتَأَمَّلُ صُورَةَ|نَسْأَلُ عَنْ','الْبِيئَةِ الْبَحْرِيَّةِ|الطَّاقَةِ الْمُتَجَدِّدَةِ|الْمَوَارِدِ الطَّبِيعِيَّةِ|الثَّرْوَةِ الْحَيَوَانِيَّةِ|الظَّوَاهِرِ الْفَلَكِيَّةِ|الْمَعَالِمِ التَّارِيخِيَّةِ|الْخَرَائِطِ الْجُغْرَافِيَّةِ|الْعَمَلِيَّاتِ الْحِسَابِيَّةِ|الاِكْتِشَافَاتِ الْعِلْمِيَّةِ|التِّقْنِيَاتِ الْحَدِيثَةِ|التُّرَاثِ الشَّعْبِيِّ|الْحِرَفِ التَّقْلِيدِيَّةِ|الْفُنُونِ الْبَصَرِيَّةِ|الثَّقَافَةِ الْمَحَلِّيَّةِ|الْمَشَارِيعِ التَّعْلِيمِيَّةِ|الْمَجْمُوعَةِ الشَّمْسِيَّةِ|الزِّرَاعَةِ الْمَنْزِلِيَّةِ|الْحَيَاةِ الْبَرِّيَّةِ|الْمُخْتَبَرَاتِ الْمُتَخَصِّصَةِ|الْمَوَادِّ الْقَابِلَةِ لِلتَّدْوِيرِ|النَّبَاتَاتِ الصَّحْرَاوِيَّةِ|الْحَيَوَانَاتِ الْمُهَاجِرَةِ|الْحِسَابَاتِ التَّقْرِيبِيَّةِ|الْمَكْتَبَاتِ الإِلِكْتُرُونِيَّةِ|الْجَبَالِ الْبُرْكَانِيَّةِ|الاِخْتِرَاعَاتِ الْقَدِيمَةِ|الْمَعْلُومَاتِ الْجَدِيدَةِ|الْفُرُوقِ الدَّقِيقَةِ|الاِتِّصَالَاتِ الرَّقْمِيَّةِ|الْعُلُومِ التَّطْبِيقِيَّةِ','نَبْحَثُ فِي|نَقْرَأُ عَنِ|نَسْأَلُ عَنِ|نَتَعَلَّمُ عَنِ|نَكْتُبُ عَنْ|نَتَحَدَّثُ عَنِ|نُشَاهِدُ فِيلْمًا عَنِ|نَقْرَأُ مَقَالًا عَنِ|نَقْرَأُ تَقْرِيرًا عَنِ|نَسْتَمِعُ إِلَى حَدِيثٍ عَنِ'],
  en:['the sky|the sea|a mountain|a valley|the forest|the desert|an island|a city|the garden|the farm|a school|a library|the beach|the river|a museum|a market|a village|a road|an airport|a harbor|an oasis|the coast|a stadium|an orchard|a laboratory|a factory|a track|a plateau|a port|a bridge','read about|draw a picture of|learn about|look at|search for|talk about|write about|think about|study a map of|ask about','marine habitats|renewable energy|natural resources|animal migration|astronomical observations|historical landmarks|geographical maps|arithmetic operations|scientific discoveries|modern technologies|cultural heritage|traditional crafts|visual arts|local communities|educational projects|the solar system|urban gardening|wildlife protection|environmental research|recyclable materials|desert vegetation|endangered animals|approximate calculations|digital libraries|volcanic mountains|ancient inventions|recent discoveries|subtle differences|digital communication|applied sciences','research|read about|ask about|learn about|write about|discuss|watch a film about|read an article about|read a report about|listen to a talk about']
 };
-function fluencyItems(lang,attempt){
- const words=fluencyTiers[lang].flatMap(s=>fluencyLines(s).filter((_,i)=>i%3===attempt));
+// Shuffle across each difficulty band, then deal three non-overlapping attempt lists.
+function makeFluencyDecks(lang,randomize=shuffle){
+ const decks=[[],[],[]], deal=(pool,each)=>{const draw=randomize(pool);decks.forEach((d,i)=>d.push(...draw.slice(i*each,(i+1)*each)));};
+ fluencyTiers[lang].forEach(s=>deal(fluencyLines(s),10));
  const [places,frames,topics,advanced]=fluencyTopics[lang].map(fluencyLines);
- for(const [things,patterns,length] of [[places,frames,40],[topics,advanced,80]])for(let i=0;i<length;i++)words.push(patterns[Math.floor(i/10)]+' '+things[(i%10)*3+attempt]);
- return words;
+ for(const [things,patterns,length] of [[places,frames,4],[topics,advanced,8]])for(const frame of patterns.slice(0,length))deal(things.map(x=>frame+' '+x),10);
+ return decks;
 }
 var fluencyPilot=null;
 const fluencySessions={};
 function clearFluencySessions(){fluencyPilot=null;delete fluencySessions.ar;delete fluencySessions.en;}
 const fluencyNorm=(text,lang)=>lang==='ar'?String(text).normalize('NFKC').replace(AR_DIAC,'').replace(/[\p{Cf}]/gu,'').replace(/ٱ/g,'ا').replace(/[^\p{L}\s]/gu,' ').replace(/\s+/g,' ').trim():normEn(text);
-// A browser may spell a spoken pause with a final ha; do not soften any other letters.
-function fluencyTokenMatch(target,spoken,lang){return target===spoken||lang==='ar'&&target.endsWith('ة')&&spoken===target.slice(0,-1)+'ه';}
-function openFluency(lang){if(!session||!fluencyTiers[lang])return;fluencyPilot=fluencySessions[lang]||(fluencySessions[lang]={lang,scores:[]});screen='fluency';render();}
+// Permit the speech service to omit hamza on initial alif; preserve explicit variants and internal hamza.
+// A spoken pause may also be transcribed as final ha on targets ending in ta marbuta.
+function fluencyTokenMatch(target,spoken,lang){
+ if(target===spoken)return true;if(lang!=='ar')return false;
+ const plain=/^[أإ]/u.test(target)&&spoken.startsWith('ا')?'ا'+target.slice(1):target;
+ return plain===spoken||plain.endsWith('ة')&&spoken===plain.slice(0,-1)+'ه';
+}
+const FLUENCY_VISIBLE=4;
+function matchFluencyWindow(targets,start,spoken,lang){
+ let offset=0,steps=0;
+ for(let i=start;i<Math.min(targets.length,start+FLUENCY_VISIBLE);i++){
+  const target=targets[i];
+  const prefix=(j,n)=>target.slice(0,n).every((word,k)=>fluencyTokenMatch(word,spoken[j+k],lang));
+  let found=-1, tail=[];
+  // Find the current item first. After that, only consecutive items count.
+  for(let j=offset;j<spoken.length;j++){
+   const remaining=spoken.length-j;
+   if(prefix(j,Math.min(remaining,target.length))){if(remaining>=target.length){found=j;break;}if(!tail.length)tail=spoken.slice(j);}
+   if(steps)break;
+  }
+  if(found<0)return {steps,tail};
+  steps++;offset=found+target.length;
+ }
+ return {steps,tail:[]};
+}
+function openFluency(lang){if(!session||!fluencyTiers[lang])return;fluencyPilot=fluencySessions[lang]||(fluencySessions[lang]={lang,scores:[],decks:makeFluencyDecks(lang)});screen='fluency';render();}
 function renderFluency(root){
  const state=fluencyPilot;if(!state){screen='home';render();return;}
- const lang=state.lang, words=fluencyItems(lang,Math.min(2,state.scores.length)), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const lang=state.lang, words=state.decks[Math.min(2,state.scores.length)], targets=words.map(w=>fluencyNorm(w,lang).split(' ')), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const wrap=el('main',{cls:'main-card fluency-card'}), back=el('button',{cls:'btn ghost',text:'العودة إلى المهارات'});back.onclick=()=>{fluencyPilot=null;screen='home';render();};
- wrap.append(el('span',{cls:'fluency-tag',text:'نشاط تجريبي مستقل'}),el('h2',{text:lang==='ar'?'سرعة القراءة بالعربية':'سرعة القراءة بالإنجليزية'}),el('p',{cls:'note fluency-intro',text:'اقرأ العنصر الكبير بصوت واضح. إذا لم يتطابق، فأعِد قراءته. تكفي محاولة واحدة مدتها ٦٠ ثانية، ويمكنك المحاولة مرتين إضافيتين.'}),el('p',{cls:'note fluency-privacy',text:'قد يستخدم المتصفح خدمة تعرّف على الكلام عبر الإنترنت. لا تحفظ المنصة الصوت أو تفريغه أو نتيجة هذا النشاط، ولا تضيفها إلى كود النتيجة. تبقى نتائج التجربة ظاهرة ما دمت في الصفحة نفسها.'}));
+ wrap.append(el('span',{cls:'fluency-tag',text:'نشاط تجريبي مستقل'}),el('h2',{text:lang==='ar'?'سرعة القراءة بالعربية':'سرعة القراءة بالإنجليزية'}),el('p',{cls:'note fluency-intro',text:'ابدأ بالعنصر الكبير ثم تابع العناصر التالية بالترتيب. إذا لم يتطابق عنصر، استأنف القراءة من عنده. تكفي محاولة واحدة مدتها ٦٠ ثانية، ويمكنك المحاولة مرتين إضافيتين.'}),el('p',{cls:'note fluency-privacy',text:'قد يستخدم المتصفح خدمة تعرّف على الكلام عبر الإنترنت. لا تحفظ المنصة الصوت أو تفريغه أو نتيجة هذا النشاط، ولا تضيفها إلى كود النتيجة. تبقى نتائج التجربة ظاهرة ما دمت في الصفحة نفسها.'}));
  if(lang==='ar')wrap.append(el('p',{cls:'fluency-caveat fluency-limit',text:'قد لا يتعرّف البرنامج على التشكيل؛ المطابقة الآلية ليست حكمًا على دقة النطق.'}));
  if(state.scores.length){const report=el('div',{cls:'fluency-results'},...state.scores.map((n,i)=>el('p',{text:'المحاولة '+(i+1)+': '+n+' عنصرًا مطابقًا من '+words.length})));report.append(el('strong',{text:'أفضل نتيجة: '+Math.max(...state.scores)+' عنصرًا مطابقًا خلال مدة لا تتجاوز ٦٠ ثانية'}));wrap.append(report);}
  const rubric=el('details',{cls:'fluency-rubric'},el('summary',{text:'دليل قراءة النتيجة (تجريبي)'}),el('ul',{},
-  el('li',{text:'يُحسب كل عنصر يطابقه المتصفح مرة واحدة خلال الدقيقة. العبارة القصيرة عنصر واحد. أفضل عدد من المحاولات المكتملة هو نتيجة التجربة.'}),
+  el('li',{text:'يُحسب كل عنصر يطابقه المتصفح بالترتيب مرة واحدة خلال الدقيقة. العبارة القصيرة عنصر واحد. أفضل عدد من المحاولات المكتملة هو نتيجة التجربة.'}),
   el('li',{text:'العدد مؤشر لسرعة المطابقة في هذه المحاولة، وليس تقديرًا للنطق أو مستوى صفّيًا.'}),
   el('li',{text:'إذا خالف النص الذي سمعه المتصفح ما قرأه الطالب، أو أثّر الضجيج أو انقطاع الصوت، فراجع المحاولة مع المعلم ولا تستخدم نتيجتها للحكم على أداء الطالب.'})
  ));wrap.append(rubric);
+ const micLabel=el('span',{text:'الميكروفون متوقف'}), mic=el('div',{cls:'fluency-mic','data-state':'off',role:'status'},el('span',{cls:'fluency-mic-icon','aria-hidden':'true'}),micLabel);
+ const setMic=(state,label)=>{if(mic.dataset.state!==state)mic.dataset.state=state;if(micLabel.textContent!==label)micLabel.textContent=label;};
+ wrap.append(mic);
  const msg=el('p',{role:'status',cls:'fluency-status',text:state.notice||''});
  if(!SR||!window.isSecureContext){wrap.append(el('p',{cls:'fluency-caveat',text:'التعرّف الصوتي غير متاح هنا. جرّب Chrome عبر اتصال آمن (HTTPS). لم تُحتسب محاولة.'}),back);root.append(wrap);return;}
  if(state.scores.length>=3){wrap.append(msg,back);root.append(wrap);return;}
  if(state.scores.length)back.textContent='اكتفِ بهذه النتيجة';
- const controls=el('div',{cls:'fluency-controls'}), start=el('button',{cls:'btn big',text:['ابدأ المحاولة الأولى','ابدأ المحاولة الثانية (اختياري)','ابدأ المحاولة الثالثة (اختياري)'][state.scores.length]}), cancel=el('button',{cls:'btn secondary',text:'إلغاء المحاولة',hidden:true}), panel=el('div',{cls:'fluency-play',hidden:true}), elapsed=el('span',{cls:'fluency-timer',role:'timer','aria-label':'الوقت المتبقي',dir:'ltr'}), tally=el('span',{cls:'fluency-count'}), word=el('strong',{cls:'fluency-word',lang,dir:lang==='ar'?'rtl':'ltr','aria-live':'polite'});
- const preview=el('span',{cls:'fluency-preview-text',lang,dir:lang==='ar'?'rtl':'ltr'}), previewRow=el('div',{cls:'fluency-preview'},el('span',{text:'التالي (للاطّلاع فقط):'}),preview);
+ const controls=el('div',{cls:'fluency-controls'}), start=el('button',{cls:'btn big',text:['ابدأ المحاولة الأولى','ابدأ المحاولة الثانية (اختياري)','ابدأ المحاولة الثالثة (اختياري)'][state.scores.length]}), cancel=el('button',{cls:'btn secondary',text:'إلغاء المحاولة',hidden:true}), panel=el('div',{cls:'fluency-play',hidden:true}), elapsed=el('span',{cls:'fluency-timer',role:'timer','aria-label':'الوقت المتبقي',dir:'ltr'}), tally=el('span',{cls:'fluency-count'});
+ const stack=el('div',{cls:'fluency-stack','aria-label':'العنصر الحالي والعناصر التالية بالترتيب'}), announcement=el('span',{cls:'fluency-sr','aria-live':'polite'}), stackNodes=new Map(), previewLabel=el('small',{cls:'fluency-next-label',text:'تابع بالترتيب ↓'});
+ const reconnect=el('button',{cls:'btn ghost fluency-reconnect',text:'إعادة تشغيل الاستماع',hidden:true});
  const heard=el('bdi',{cls:'fluency-heard-final',dir:'auto'}), provisional=el('bdi',{cls:'fluency-heard-interim',dir:'auto'}), heardStrip=el('section',{cls:'fluency-heard','aria-label':'ما سمعه المتصفح',hidden:true},el('strong',{text:'ما سمعه المتصفح'}),el('div',{cls:'fluency-heard-line'},heard,provisional));
  let recent=[];
  const showHeard=(interim='')=>{heard.textContent=recent.join(' · ')||(!interim?'بانتظار الكلام…':'');provisional.textContent=interim?'قيد التعرّف: '+interim:'';};
- panel.append(el('div',{cls:'fluency-indicators'},elapsed,tally),word,previewRow);controls.append(start,cancel,back);wrap.append(panel,msg,controls,heardStrip);root.append(wrap);
- let rec=null,live=false,deadline=0,count=0,feedIndex=0,timer=null,readyTimer=null,restart=null,restarts=0,tail=[];
- const cut=()=>{live=false;clearInterval(timer);clearTimeout(readyTimer);clearTimeout(restart);let x=rec;rec=null;recent=[];heard.textContent='';provisional.textContent='';heardStrip.hidden=true;wrap.classList.remove('fluency-running');if(x)try{x.abort();}catch{}};
+ panel.append(el('div',{cls:'fluency-indicators'},elapsed,tally),previewLabel,stack,announcement);controls.append(start,cancel,back,reconnect);wrap.append(panel,msg,controls,heardStrip);root.append(wrap);
+ let rec=null,capturing=false,live=false,deadline=0,count=0,feedIndex=0,timer=null,readyTimer=null,restart=null,restarts=0,tail=[],soundAt=0;
+ const cut=()=>{live=false;capturing=false;setMic('off','الميكروفون متوقف');clearInterval(timer);clearTimeout(readyTimer);clearTimeout(restart);let x=rec;rec=null;recent=[];heard.textContent='';provisional.textContent='';heardStrip.hidden=true;reconnect.hidden=true;wrap.classList.remove('fluency-running');if(x)try{x.abort();}catch{}};
  const fail=m=>{cut();state.notice=m+' لم تُحتسب محاولة.';if(fluencyPilot===state&&screen==='fluency')render();};
  const finish=()=>{if(!live)return;cut();state.scores.push(count);state.notice=count===words.length?'أحسنت! أكملت قائمة العناصر.':'اكتملت المحاولة. يحسب النشاط العناصر التي طابقها التعرّف الصوتي فقط.';render();};
- function show(){word.textContent=words[count]||'اكتملت قائمة العناصر.';tally.textContent=count+' مطابقًا';preview.textContent=words[count+1]||'';previewRow.hidden=!words[count+1];}
- function update(){if(!live||!deadline)return;if(!panel.isConnected){cut();return;}const left=Math.max(0,Math.ceil((deadline-performance.now())/1000));elapsed.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finish();}
- function receive(event){if(!live||!deadline||performance.now()>=deadline)return;let matched=false,thereWasSpeech=false,interim='';
-  for(let i=Math.max(event.resultIndex||0,feedIndex);i<event.results.length;i++){const r=event.results[i],raw=String(r[0]?.transcript||'').replace(/\s+/g,' ').trim().slice(0,140);if(!r.isFinal){if(raw)interim=(interim+' '+raw).trim().slice(0,140);continue;}feedIndex=i+1;if(raw){recent.push(raw);recent=recent.slice(-3);}let spoken=fluencyNorm(r[0]?.transcript||'',lang).split(/\s+/).filter(Boolean);if(!spoken.length||count>=words.length)continue;thereWasSpeech=true;const target=fluencyNorm(words[count],lang).split(' ');const combined=tail.concat(spoken);const found=combined.some((_,j)=>j+target.length>tail.length&&j+target.length<=combined.length&&target.every((x,k)=>fluencyTokenMatch(x,combined[j+k],lang)));if(found&&!matched){matched=true;count++;tail=[];show();}else if(!matched){tail=combined.slice(Math.max(0,combined.length-Math.max(0,target.length-1)));}}
-  showHeard(interim);
-  if(count===words.length){finish();return;}
-  if(matched)msg.textContent='أحسنت! اقرأ العنصر التالي.';else if(thereWasSpeech&&count<words.length)msg.textContent='لم يتطابق العنصر. اقرأه مرة أخرى.';
+ function show(advance=0){
+  const animate=advance>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof stack.animate==='function';
+  const before=new Map();
+  if(animate)for(const [id,node] of stackNodes)before.set(id,node.getBoundingClientRect());
+  const oldMain=stack.querySelector('.fluency-word'), oldRect=oldMain?.getBoundingClientRect();
+  let ghost;
+  if(animate&&oldMain&&oldRect&&oldRect.height){ghost=oldMain.cloneNode(true);ghost.className='fluency-word fluency-ghost';ghost.setAttribute('aria-hidden','true');}
+  const desired=[];
+  for(let i=count;i<Math.min(words.length,count+FLUENCY_VISIBLE);i++){
+   const n=stackNodes.get(i)||el('div',{text:words[i],lang,dir:lang==='ar'?'rtl':'ltr'});
+   for(const a of n.getAnimations?.()||[])a.cancel();
+   n.className=i===count?'fluency-word':'fluency-queued-word';stackNodes.set(i,n);desired.push(n);
+  }
+  for(const i of stackNodes.keys())if(i<count)stackNodes.delete(i);
+  stack.replaceChildren(...desired);announcement.textContent=words[count]||'';tally.textContent=count+' مطابقًا';
+  if(!animate)return;
+  for(const [id,node] of stackNodes){const prev=before.get(id),next=node.getBoundingClientRect();
+   if(prev){const scale=id===count ? .68 : 1;node.animate([{transform:'translateY('+(prev.top-next.top)+'px) scale('+scale+')',opacity:.66},{transform:'none',opacity:1}],{duration:230,easing:'cubic-bezier(.18,.74,.24,1)'});}
+   else node.animate([{transform:'translateY(11px) scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'});
+  }
+  if(ghost){ghost.style.top=(oldRect.top-stack.getBoundingClientRect().top)+'px';stack.append(ghost);ghost.animate([{transform:'scale(1)',opacity:.7},{transform:'translateY(-21px) scale(.82)',opacity:0}],{duration:140,easing:'ease-in'}).onfinish=()=>ghost.remove();}
  }
- function segment(){if(!live)return;if(deadline&&performance.now()>=deadline){finish();return;}feedIndex=0;
+ function update(){if(!live||!deadline)return;if(!panel.isConnected){cut();return;}const left=Math.max(0,Math.ceil((deadline-performance.now())/1000));elapsed.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left){finish();return;}if(capturing&&soundAt&&performance.now()-soundAt>=3500)setMic('pause','التُقط صوت؛ لم يظهر نص بعد');}
+ function receive(event){if(!live||!deadline||performance.now()>=deadline)return;let tokens=[],interim='';
+  for(let i=Math.max(event.resultIndex||0,feedIndex);i<event.results.length;i++){
+   const r=event.results[i],text=String(r[0]?.transcript||''),raw=text.replace(/\s+/g,' ').trim().slice(0,140);
+   if(!r.isFinal){if(raw)interim=(interim+' '+raw).trim().slice(0,140);continue;}
+   feedIndex=i+1;if(raw){recent.push(raw);recent=recent.slice(-3);}tokens.push(...fluencyNorm(text,lang).split(' ').filter(Boolean));
+  }
+  showHeard(interim);if(!tokens.length)return;
+  const result=matchFluencyWindow(targets,count,tail.concat(tokens),lang);tail=result.tail;count+=result.steps;
+  if(count===words.length){finish();return;}
+  if(result.steps){show(result.steps);msg.textContent='تابع القراءة بالترتيب.';}
+  else if(tail.length){msg.textContent='أكمل قراءة العبارة.';}
+  else{msg.textContent='لم يتطابق العنصر. اقرأه مرة أخرى.';}
+ }
+ function segment(){if(!live)return;if(deadline&&performance.now()>=deadline){finish();return;}feedIndex=0;soundAt=0;
   try{const active=rec=new SR();active.lang=lang==='ar'?'ar-SA':'en-US';active.interimResults=true;active.continuous=true;active.maxAlternatives=1;
-   active.onstart=()=>{if(!live||rec!==active)return;clearTimeout(readyTimer);if(!deadline){deadline=performance.now()+60000;wrap.classList.add('fluency-running');panel.hidden=false;heardStrip.hidden=false;show();showHeard();timer=setInterval(update,100);update();}msg.textContent='الميكروفون يعمل. اقرأ العنصر الظاهر.';};
-   active.onresult=e=>{if(rec===active)receive(e);};
-   active.onerror=e=>{if(!live||rec!==active||e.error==='no-speech')return;if(deadline&&performance.now()>=deadline){finish();return;}const map={'not-allowed':'لم يُؤذَن باستخدام الميكروفون.','service-not-allowed':'خدمة التعرّف الصوتي غير متاحة.','audio-capture':'لم يتسنَّ الوصول إلى الميكروفون.','network':'تعذّر الاتصال بخدمة التعرّف الصوتي.','language-not-supported':'اللغة غير مدعومة في خدمة التعرّف.'};fail(map[e.error]||'توقّفت خدمة التعرّف الصوتي.');};
-   active.onend=()=>{if(!live||rec!==active)return;clearTimeout(readyTimer);if(!deadline||++restarts>12){fail('تعذّر استمرار الميكروفون.');return;}showHeard();restart=setTimeout(segment,220);};
+   active.onstart=()=>{if(!live||rec!==active)return;setMic('wait','بانتظار بدء التقاط الصوت');};
+   active.onaudiostart=()=>{if(!live||rec!==active)return;clearTimeout(readyTimer);capturing=true;setMic('listen','الميكروفون يستمع');if(!deadline){deadline=performance.now()+60000;wrap.classList.add('fluency-running');panel.hidden=false;heardStrip.hidden=false;reconnect.hidden=false;show();showHeard();timer=setInterval(update,100);update();}msg.textContent='ابدأ بالعنصر الكبير وتابع بالترتيب.';};
+   active.onsoundstart=()=>{if(live&&rec===active&&capturing){if(!soundAt)soundAt=performance.now();setMic('sound','التقط الميكروفون صوتًا');}};
+   active.onsoundend=()=>{if(live&&rec===active&&capturing)setMic('listen','الميكروفون يستمع');};
+   active.onaudioend=()=>{if(!live||rec!==active)return;capturing=false;setMic('pause','توقف التقاط الصوت مؤقتًا');};
+   active.onresult=e=>{if(rec!==active)return;if(Array.from(e.results||[]).slice(Math.max(e.resultIndex||0,feedIndex)).some(r=>r[0]?.transcript?.trim())){soundAt=0;if(capturing&&mic.dataset.state!=='sound')setMic('listen','الميكروفون يستمع');}receive(e);};
+   active.onerror=e=>{if(!live||rec!==active)return;if(e.error==='no-speech'){capturing=false;setMic('pause','لم يُلتقَط كلام');return;}if(deadline&&performance.now()>=deadline){finish();return;}const map={'not-allowed':'لم يُؤذَن باستخدام الميكروفون.','service-not-allowed':'خدمة التعرّف الصوتي غير متاحة.','audio-capture':'لم يتسنَّ الوصول إلى الميكروفون.','network':'تعذّر الاتصال بخدمة التعرّف الصوتي.','language-not-supported':'اللغة غير مدعومة في خدمة التعرّف.'};fail(map[e.error]||'توقّفت خدمة التعرّف الصوتي.');};
+   active.onend=()=>{if(!live||rec!==active)return;clearTimeout(readyTimer);if(!deadline||++restarts>12){fail('تعذّر استمرار الميكروفون.');return;}rec=null;capturing=false;setMic('pause','توقف الاستماع مؤقتًا؛ جارٍ الاستئناف');tail=[];showHeard();restart=setTimeout(segment,220);};
    readyTimer=setTimeout(()=>fail('لم يبدأ الميكروفون.'),12000);active.start();
   }catch{fail('تعذّر تشغيل التعرّف الصوتي.');}
  }
- start.onclick=()=>{if(live)return;state.notice='';live=true;back.textContent='العودة إلى المهارات';start.hidden=true;cancel.hidden=false;msg.textContent='في انتظار إذن الميكروفون…';segment();};
+ reconnect.onclick=()=>{if(!live||!deadline)return;if(performance.now()>=deadline){finish();return;}clearTimeout(readyTimer);clearTimeout(restart);const prior=rec;rec=null;capturing=false;tail=[];showHeard();setMic('wait','جارٍ إعادة تشغيل الاستماع');if(prior)try{prior.abort();}catch{}restart=setTimeout(segment,300);};
+ start.onclick=()=>{if(live)return;state.notice='';live=true;back.textContent='العودة إلى المهارات';start.hidden=true;cancel.hidden=false;setMic('wait','بانتظار إذن الميكروفون أو تشغيله');msg.textContent='' ;segment();};
  cancel.onclick=()=>fail('أُلغيت المحاولة.');stopTestAudio=cut;
 }
-function addFluencyHome(card){const section=el('section',{cls:'fluency-entry'},el('h3',{text:'سرعة القراءة | نشاط تجريبي'}),el('p',{cls:'note',text:'جرّب قراءة كلمات وعبارات لمدة دقيقة. تبقى اختبارات القراءة الجهرية الحالية كما هي، ولا يدخل النشاط التجريبي في درجتك.'}));for(const [lang,text] of [['ar','جرّب بالعربية'],['en','جرّب بالإنجليزية']]){const b=el('button',{type:'button',cls:'btn secondary',text});b.onclick=()=>openFluency(lang);section.append(b);}card.append(section);}
+function addFluencyHome(group,lang){
+ const title=lang==='ar'?'سرعة القراءة بالعربية':'سرعة القراءة بالإنجليزية';
+ const section=el('section',{cls:'fluency-entry fluency-group-entry','data-lang':lang,'aria-label':title},
+  el('div',{cls:'fluency-entry-head'},el('h4',{text:title}),el('span',{cls:'fluency-tag',text:'نشاط تجريبي'})),
+  el('p',{cls:'note',text:'قراءة لمدة دقيقة. لا يُحتسب هذا النشاط ضمن نتيجة القياس.'}));
+ const go=el('button',{type:'button',cls:'btn secondary','aria-label':'ابدأ نشاط '+title,text:'افتح النشاط'});
+ go.onclick=()=>openFluency(lang);section.append(go);group.append(section);
+}
 window.addEventListener('pagehide',()=>{if(screen==='fluency')stopTestAudio();});
 
 </script>
