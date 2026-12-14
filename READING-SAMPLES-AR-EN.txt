@@ -1,0 +1,627 @@
+﻿منصة الرازي | عيّنة بنك فهم المقروء
+فقرتان لكل مستوى ولكل لغة (٣٦ فقرة، ٧٦ سؤالًا مرشحًا). المفاتيح في آخر الملف.
+هذه عيّنة من بنك أكبر. أعداد الأسئلة في البنك ليست أعداد الأسئلة التي تظهر في المحاولة.
+محتوى منقّح للمراجعة المدرسية؛ الصعوبة المقترحة ليست معايرة ميدانية.
+
+======== العربية ========
+المستوى 1
+
+قلم خالد [AR-COMP-L1-01]
+مَعَ خَالِدٍ قَلَمٌ أَزْرَقُ.
+
+1. ما لون القلم؟
+   1) أزرق
+   2) أحمر
+   3) أخضر
+   4) أسود
+
+نبتة سارة [AR-COMP-V2-L1-01]
+سَقَتْ سارةُ النبتةَ في الصباح.
+
+1. ماذا سقت سارة؟
+   1) الوردة
+   2) الشجرة
+   3) النبتة
+   4) العشبة
+
+المستوى 2
+
+اللوحة [AR-COMP-L2-02]
+رسم ماجد نخلة بجانب بيت. ثم لوّنها بالأخضر.
+
+1. ما الذي يشير إليه الضمير في «لوّنها»؟
+   1) النخلة
+   2) البيت
+   3) اللون
+   4) القلم
+
+قبل النوم [AR-COMP-V2-L2-01]
+نظَّفتْ ريمُ أسنانَها، ثم قرأتْ قصةً قصيرة، وبعدها نامت.
+
+1. ماذا فعلت ريم قبل القراءة مباشرة؟
+   1) نظفت أسنانها
+   2) غسلت وجهها
+   3) رتبت سريرها
+   4) أطفأت المصباح
+
+المستوى 3
+
+الحذاء [AR-COMP-L3-01]
+بحث عمر عن حذائه في غرفته فلم يجده. وجده أخوه عند باب المنزل.
+
+1. ما ترتيب الحدثين؟
+   1) بحث عمر، ثم وجد أخوه الحذاء
+   2) وجد أخوه الحذاء، ثم بحث عمر
+   3) خرج عمر، ثم اشترى أخوه حذاءً
+   4) لبس عمر الحذاء، ثم وضعه عند الباب
+
+أجزاء النبات [AR-COMP-V2-L3-01]
+للنباتِ أجزاءٌ عدة. الجذورُ تمتصُّ الماءَ من التربة، والساقُ تنقلُه إلى الأوراق، والأوراقُ تصنعُ الغذاءَ بمساعدة ضوء الشمس.
+
+1. أي جزء يمتص الماء؟
+   1) الجذور
+   2) الأزهار
+   3) الثمار
+   4) الأوراق
+
+المستوى 4
+
+الرف العلوي [AR-COMP-L4-02]
+ترتّب ليلى الدفاتر بحسب موعد استعمالها حتى لا يلتبس دفتر اليوم بدفتر الأسبوع المقبل. وضعت دفاتر اليوم أسفل ودفاتر الأسبوع المقبل أعلى.
+
+1. لماذا خصصت ليلى رفّين للدفاتر؟
+   1) لكي لا تخلط بين الدفاتر ذات المواعيد المختلفة
+   2) لتزيّن الرف العلوي بالدفاتر
+   3) لأن الدفاتر كلها ستُستخدم اليوم
+   4) لأن الرف السفلي لا يتّسع لأي دفتر
+
+دورة الماء [AR-COMP-V2-L4-01]
+تسخِّنُ الشمسُ مياهَ البحارِ والأنهار، فيتبخرُ جزءٌ منها ويصعدُ في الهواء. وفي الأعلى يبردُ البخارُ ويتحولُ إلى قطراتٍ صغيرةٍ تتجمعُ على شكل سُحُب. وعندما تثقلُ القطراتُ تسقطُ مطرًا، فيعودُ الماءُ إلى الأرض.
+
+1. ماذا يحدث للبخار حين يبرد؟
+   1) يزداد سخونة وجفافًا
+   2) يعود إلى الشمس
+   3) يتحول إلى ملح
+   4) يتحول إلى قطرات
+
+المستوى 5
+
+آخر مقعد [AR-COMP-L5-01]
+وصل عمر والحافلة على وشك المغادرة. كان فيها مقعد واحد فارغ بجانب الباب. تركه لرجل مسن وانتظر الحافلة التالية.
+
+1. ماذا يرجح أن يحدث لو رفض عمر ترك المقعد للرجل؟
+   1) قد يجد الرجل مقعدًا شاغرًا في الخلف.
+   2) قد يعود السائق إلى المحطة السابقة.
+   3) قد ينتظر الرجل حافلة أخرى أو يقف.
+   4) قد يغادر ركاب آخرون قبل تحركها.
+2. لماذا انتظر عمر حافلة أخرى على الأرجح؟
+   1) كان يريد السفر إلى جهة أخرى.
+   2) لم ينتبه إلى أن الحافلة ستغادر.
+   3) أراد أن يستقل حافلة أقل سرعة.
+   4) رأى أن الرجل أولى بالمقعد الوحيد.
+
+النوم والتعلم [AR-COMP-V2-L5-01]
+يظنُّ بعضُ الطلابِ أن السهرَ قبلَ الاختبارِ يمنحهم وقتًا إضافيًا للمذاكرة. لكنَّ الدماغَ يرتبُ أثناءَ النومِ ما تعلَّمه في النهار، ويثبِّتُ كثيرًا منه. ولهذا قد يتذكرُ الطالبُ الذي نامَ جيدًا أكثرَ ممن سهرَ طويلًا، حتى لو قرأَ صفحاتٍ أقل.
+
+1. ما الفكرة الرئيسة؟
+   1) السهر يمنح وقتًا أنفع للدماغ
+   2) النوم الجيد يرسّخ ما نتعلّمه
+   3) كثرة الصفحات سبب التفوق
+   4) الاختبارات تمنع الطلاب من النوم
+2. ما معنى «يثبّت» هنا؟
+   1) يؤجل إلى الغد
+   2) يقرأ مرة أخرى
+   3) يحذف من الذهن
+   4) يرسّخ في الذاكرة
+
+المستوى 6
+
+ممرٌّ في الفناء [AR-COMP-L6-01]
+كان طلاب الصف يمرّون من باب واحد عند نهاية الدوام. رسم سامر خطًّا على الأرض ليبيّن مكان انتظار كل مجموعة، ووضعت هند إشارة قرب الباب تبين اتجاه الخروج. جرّب الطلاب الترتيب ثلاثة أيام، واكتشفوا أن المجموعة الأخيرة لم تعد تقف وسط الممر. أراد الفريق الاحتفاظ بالخط والإشارة، لأن كلًّا منهما يساعد الطلبة في خطوة مختلفة من الخروج. ثم عرضوا مخططهم على الصف المجاور الذي يستخدم ممرًا مشابهًا.
+
+1. أيّ عبارة تجمع الأفكار المهمة في النص؟
+   1) استخدم الصف إشارات بسيطة لتنظيم خروج الطلاب.
+   2) رسم سامر خطًّا لتزيين الفناء.
+   3) صار الطالب الأخير مسؤولًا عن إغلاق الباب.
+   4) قرّر الفريق أن يفتح بابًا جديدًا.
+2. ما العبارة التي تصلح وصفًا لتجربة الصف وما تلاها؟
+   1) اختبر خطة للخروج وشاركها مع صف يواجه وضعًا مشابهًا.
+   2) نقل مكان الباب ثم طلب أن يستخدمه الصف المجاور.
+   3) جرّب إغلاق الممر واتفق على إغلاق ممر آخر.
+   4) رسم خريطة للممر وأوقف استخدامها بعد أول تجربة.
+
+الزجاجات البلاستيكية [AR-COMP-V2-L6-01]
+قد تبدو الزجاجةُ البلاستيكيةُ خفيفةً وغيرَ مؤذية، لكنها لا تتحللُ بسهولة، وقد تبقى في البيئةِ مئاتِ السنين. ومع مرورِ الوقتِ تتفتتُ إلى قطعٍ دقيقةٍ تصلُ إلى الأنهارِ والبحار، فتبتلعُها الأسماك. إعادةُ التدويرِ تخففُ المشكلة، غيرَ أن الأفضلَ أن نقللَ استعمالَ ما يُرمى بعد مرةٍ واحدة.
+
+1. ما الحل الذي يفضله الكاتب؟
+   1) الاكتفاء بإعادة تدوير كل ما نرميه
+   2) جمعها ودفنها في أعماق الأرض
+   3) حرق الزجاجات بعيدًا عن المدن
+   4) تقليل ما يرمى بعد استعمال واحد
+2. ما وظيفة «غير أن» في الجملة الأخيرة؟
+   1) الترتيب
+   2) التمثيل
+   3) التعليل
+   4) الاستدراك
+
+المستوى 7
+
+فحص الجرس [AR-COMP-L7-01]
+انقطع صوت جرس أحد الصفوف لمدة يومين. فحص العامل الأسلاك من دون أن يلمسها الطلاب، ثم جرّب الجرس مرات عدة. لاحظ أن الصوت ينقطع حين يكون الباب موصدًا، فطلب من الطلاب تسجيل وقت الانقطاع بدل الاقتراب من لوحة الكهرباء.
+في الممر المجاور كان جرس آخر يعمل عند إغلاق الباب. قارنت المعلمة بين الحالتين، وسألت العامل إن كان نوع الباب يفسر الفرق. تبين أن الجرس الأول خلف حاجز يمتص جزءًا من صوته، بينما كان الآخر فوق الباب. لذلك غيّر العامل موضع الجرس، وجرّبه من داخل الصف ومن الممر قبل أن ينهي عمله.
+
+1. ما وظيفة بداية الفقرة الثانية في شرح المشكلة؟
+   1) تقدّم حالة مقارنة تجعل الفريق يفحص تفسيره الأول.
+   2) تعلن أن عمل الإصلاح انتهى قبل أي اختبار.
+   3) تعطي الطلاب خطوات إصلاح الأسلاك بأنفسهم.
+   4) تشرح لماذا يجب إغلاق كل أبواب المدرسة.
+2. لماذا ورد اختبار الجرس من داخل الصف ومن الممر في النهاية؟
+   1) لبيان أن الطلاب أعادوا فحص الأسلاك بأنفسهم.
+   2) لإظهار كيف تحقق العامل من أثر التعديل في موضعين.
+   3) لتفسير سبب تأخر الطلاب في تسجيل موعد الانقطاع.
+   4) للدلالة على أن موضع الجرس المجاور قد تغيّر أيضًا.
+3. ما وظيفة ذكر طلب العامل من الطلاب تسجيل وقت الانقطاع؟
+   1) يشرح كيف قرروا مكان وضع الجرس بعد انتهاء العمل.
+   2) يبين كيف شاركوا في الملاحظة من دون تعريض أنفسهم للخطر.
+   3) يقدم سببًا لعدم قدرة المعلمة على مقارنة الحالتين.
+   4) يوضح ما الذي جعل الجرس المجاور ينقطع في ذلك الوقت.
+
+الإعلانات [AR-COMP-V2-L7-01]
+«ثمانيةٌ من كلِّ عشرةٍ يفضلون منتجَنا». عبارةٌ كهذه تبدو مقنعة، لكنها لا تخبرنا كم شخصًا سُئل، ولا كيف اختيروا، ولا بأيِّ شيءٍ قورنَ المنتج. فلو سُئلَ عشرةُ موظفين في الشركةِ نفسِها لكانت النسبةُ صحيحةً ومضللةً معًا. القارئُ الواعي لا يرفضُ الأرقام، وإنما يسألُ عن طريقةِ الحصولِ عليها.
+
+1. ما موقف الكاتب من الأرقام؟
+   1) يرفضها لأنها تخدع دائمًا.
+   2) يعدّها أقل أهمية من الصور.
+   3) يقبلها إذا بدت دقيقة.
+   4) يقبلها بعد فحص مصدرها.
+2. لماذا ذكر موظفي الشركة؟
+   1) ليقدّم مثالًا على عيّنة منحازة
+   2) لبيان أن الموظفين خبراء بالمنتج
+   3) ليمدح العاملين فيها
+   4) دليلًا على نجاح الشركة في السوق
+3. أي معلومة تقوي الإعلان أكثر؟
+   1) طباعة النسبة بخط أكبر وألوان أوضح
+   2) سؤال جميع موظفي الشركة وأسرهم
+   3) ظهور لاعب مشهور يمدحه
+   4) سؤال ألف مستهلك اختيروا عشوائيًا
+
+المستوى 8
+
+بوابتان للحديقة [AR-COMP-L8-01]
+ناقش مجلس الحي مدخل الحديقة التي يستعملها الزوار بعد المدرسة. اقترحت مريم فتح بوابة ثانية من الطريق الرئيسي حتى لا يجتمع الجميع عند المدخل الصغير. وقالت إن المدخل الإضافي يتيح للعائلات اختيار طريق أقصر. لم يعترض راشد على معالجة الازدحام، لكنه اقترح توسيع المدخل الحالي ووضع خطين، أحدهما للدخول والآخر للخروج. رأى أن مراقبة بوابتين تحتاج عاملًا إضافيًا، وأن الطريق الرئيسي مزدحم بالسيارات. طلب المجلس رسم كل اقتراح على خريطة ومتابعة سير الزوار في يوم عادي ويوم مزدحم. لاحظوا أيضًا أن ممرّ المدخل الحالي ينحدر قليلًا نحو الشارع، لذلك يجب ألا تعيق الخطوط مرور كرسي متحرك. وقرروا تأجيل الاختيار حتى يتبين عدد الزوار والموضع الذي يتجمع الناس عنده، لا الاكتفاء بعدد البوابات وحده.
+
+1. على ماذا اتفقت مريم وراشد، وأين اختلفا؟
+   1) اتفقا على معالجة الازدحام، واختلفا بين إضافة بوابة وتعديل الحالية.
+   2) اتفقا على فتح بوابة ثانية، واختلفا على لون خطوطها.
+   3) اتفقا على إغلاق الحديقة، واختلفا على وقت الإغلاق.
+   4) اتفقا على أن المدخل الحالي كافٍ كما هو، واختلفا على رسم الخريطة.
+2. أي اعتبار يميّز اعتراض راشد على إضافة بوابة؟
+   1) قد يصبح الممر الحالي أطول ولا يعود مناسبًا للزوار.
+   2) قد تضطر الأسر إلى الانتظار وقتًا أطول قبل فتح الحديقة.
+   3) قد تزيد الحاجة إلى العاملين ويصعب الدخول من الطريق الرئيسي.
+   4) قد يؤدي تقسيم الممر إلى خطين إلى غلق بوابة قائمة.
+3. كيف اختار المجلس المفاضلة بين الاقتراحين؟
+   1) بسؤال الأسر أي المدخلين يبدو مناسبًا من صورة واحدة.
+   2) بمقارنة خريطتي المسارين ومراقبة حركة الزوار في أيام مختلفة.
+   3) بعدّ البوابات التي تستعملها حدائق أخرى في الحي.
+   4) بتقدير الفرق بين الرواتب من دون متابعة حركة الدخول.
+4. أي معيار إضافي ينبغي مراعاته ولو اختلفت طريقة تخفيف الازدحام؟
+   1) تقليل عدد الأيام التي يسمح فيها بدخول العائلات.
+   2) بقاء مسار المدخل مناسبًا لمرور الكرسي المتحرك.
+   3) اختيار لون موحّد لبوابات الحدائق المجاورة.
+   4) استبدال الطريق الرئيسي بطريق بعيد عن الحديقة.
+
+سقي الأشجار [AR-COMP-L8-05]
+يقترح عامل الحديقة سقي جميع الأشجار باكرًا حسب جدول أسبوعي. يسهّل ذلك توزيع عمل الفريق ويقلل انتظار الزوار عند الممرات. تقترح متطوعة فحص رطوبة التربة قبل سقي كل مجموعة؛ فالأشجار القريبة من الظل لا تجف بالسرعة نفسها التي تجف بها الأشجار عند الجدار الدافئ. يؤكد الطرفان أن الأشجار الصغيرة تحتاج إلى متابعة أكبر من الأشجار التي مضى على غرسها عدة أعوام. طلبت الإدارة تقدير كمية الماء التي يستخدمها كل اقتراح خلال فترة متقاربة في الطقس. ولم تكتف بقياس الاستهلاك؛ طلبت فحص الأوراق والتربة حتى لا ينخفض الماء على حساب صحة الأشجار. اتفق الفريق على تسجيل من قام بالفحص ومتى، كي يكون من الممكن اتباع الطريقة نفسها إذا غاب أحد العاملين. وفي نهاية التجربة طلبوا أن يشمل القرار طريقة واضحة للتعامل مع موجات الحر.
+
+1. بماذا يختلف الاقتراحان في تحديد موعد السقي؟
+   1) العامل يتبع جدولًا ثابتًا، والمتطوعة تربط السقي بحالة التربة.
+   2) العامل يتابع رطوبة كل شجرة، والمتطوعة تتبع موعدًا ثابتًا.
+   3) العامل يرفض سقي الأشجار الصغيرة، والمتطوعة تسقيها كل يوم دون فحص.
+   4) الطرفان يحددان الموعد بعد فحص التربة، لكنهما يختلفان على عدد العاملين.
+2. على ماذا اتفق العامل والمتطوعة رغم اختلافهما في طريقة السقي؟
+   1) يجب أن تسقى الأشجار كلها في الساعة نفسها صباحًا.
+   2) يكفي أن يُقاس الماء دون النظر إلى حالة أوراق الأشجار.
+   3) الأشجار الصغيرة تحتاج إلى متابعة أكثر من الأشجار الأقدم.
+   4) التربة عند الجدار تبقى رطبة أطول من التربة في الظل.
+3. ماذا أرادت الإدارة أن تقارن إلى جانب كمية الماء؟
+   1) عدد الزوار الذين دخلوا الحديقة صباحًا.
+   2) أوقات انتهاء العاملين من أعمالهم الأخرى.
+   3) حالة الأوراق والتربة عند تجربة الطريقتين.
+   4) عمر الجدار الذي يحيط بجزء من الحديقة.
+4. في أي حالة يمكن أن توصي المتطوعة بتأجيل سقي بعض الأشجار؟
+   1) عندما يبلغ الفريق موعد السقي الأسبوعي المعتاد.
+   2) عندما يبين الفحص أن تربتها ما زالت رطبة.
+   3) عندما يرتفع عدد العابرين قرب المدخل صباحًا.
+   4) عندما يغيب عامل لم يشارك في تجربة السقي.
+
+المستوى 9
+
+المروحة والنافذة [AR-COMP-L9-01]
+اشتكى طلاب مختبر من ارتفاع حرارة الغرفة بعد الظهر. في الأسبوع الأول وضع المعلم مروحة صغيرة قرب الباب وطلب إلى الطلاب تسجيل الحرارة عند بدء الحصة ونهايتها. كانت بعض القراءات أقل من المعتاد. أعلن أحد الطلاب أن المروحة هي السبب، لكن زميلته راجعت الدفتر ولاحظت أن نافذة كانت مغلقة في الأيام السابقة فُتحت أيضًا في الأسبوع نفسه. في بعض الأيام كانت الشمس خلف الغيوم، ولم يسجل الطلاب حرارة الفناء. اقترحت الزميلة أن يقارنوا أيامًا متقاربة في الطقس، وأن يغيّروا شيئًا واحدًا في كل مرة: يفتحون النافذة وحدها، ثم يشغّلون المروحة والنافذة مغلقة، ثم يجرّبون الجمع بينهما. كما اتفقوا على وضع ميزان الحرارة في المكان نفسه وألّا يقف أحد بجانبه أثناء التسجيل. وبعد أسبوعين صار لديهم سجل يبيّن وقت كل قراءة وحالة النافذة والمروحة. لم يكن الهدف اختيار أسرع حل فقط، فقد أرادوا معرفة أي تغيير يفيد في الأيام التي لا يستطيعون فيها فتح النافذة بسبب الضوضاء في الساحة. حفظ المعلم الدفتر ليستخدم الفريق الطريقة نفسها في غرف أخرى عند الحاجة.
+
+1. أيّ حكم على قراءات الأسبوع الأول هو الأدق؟
+   1) أثبتت القراءات أن المروحة وحدها خفّضت الحرارة.
+   2) انخفضت الحرارة دون أن يتّضح سبب الانخفاض.
+   3) أثبتت القراءات أن فتح النافذة لم يغيّر الحرارة.
+   4) انخفضت الحرارة في الساحة لا في المختبر.
+2. أي تعديل يقلل أثر تغير الطقس على المقارنة؟
+   1) تشغيل المروحة في يوم مشمس فقط كل أسبوع.
+   2) نقل ميزان الحرارة إلى مكان مختلف كل يوم.
+   3) قياس الحرارة مرة واحدة بعد الحصة الأخيرة.
+   4) إعادة التجربة في أيام متقاربة في حالة الطقس.
+3. أي مقارنة تختبر فتح النافذة وحده؟
+   1) النافذة مفتوحة ومغلقة في ظروف متقاربة والمروحة متوقفة.
+   2) النافذة مفتوحة والمروحة متوقفة ثم تشغيلهما معًا.
+   3) النافذة مغلقة والمروحة تعمل ثم إيقافها وفتح النافذة.
+   4) النافذة مفتوحة في المرتين مع تغيير موقع الميزان.
+4. ما الذي تضيفه كتابة حالة النافذة والمروحة بجوار كل قراءة؟
+   1) تحدد سبب ارتفاع الحرارة في كل يوم على وجه اليقين.
+   2) تربط درجة الحرارة بالإعداد الذي كانت الغرفة عليه.
+   3) تجعل درجات حرارة الساحة مساوية لدرجات المختبر.
+   4) تغني عن مراعاة وقت القراءة ومكان ميزان الحرارة.
+
+رسائل المكتبة [AR-COMP-L9-02]
+أرسلت مكتبة المدرسة رسالة قصيرة لتذكير الطلاب بموعد إعادة الكتب. في الشهر التالي زادت الكتب المعادة في الوقت المحدد. رأى بعض المعلمين أن الرسالة نجحت، واقترحوا تعميمها فورًا على كل الصفوف. راجعت أمينة المكتبة بيانات الشهرين، فلاحظت أن الرسالة أُرسلت قبل أسبوع القراءة المدرسي، حين نظم المعلمون زيارات للصفوف إلى المكتبة. كما تبين لها أن بعض الصفوف التي لم تستلم الرسالة أعادت عددًا أكبر من الكتب أيضًا. سجّل مساعدها عدد الكتب المستعارة في كل صف؛ فقد يكون الصف الذي يستعير كتبًا كثيرة أكثر عرضة لتأخير بعض الكتب. اقترحت الأمينة تجربة الرسالة في شهر عادي، مع مقارنة صفوف متقاربة في عدد الإعارات ومواعيدها. أرادت أن تقيس النسبة من الكتب المعارة، لا عدد الكتب المعادة وحده. وسألت الطلاب كذلك عن سبب التأخير، حتى تميّز بين نسيان الموعد وبين عدم القدرة على زيارة المكتبة خارج الحصة. كانت مستعدة للإبقاء على الرسالة إذا ساعدت الطلاب، لكنها لم ترد أن تطلب من المعلمين متابعة عمل إضافي اعتمادًا على شهر واحد غير معتاد.
+
+1. أيّ دليل يضعف ادعاء أن الرسالة وحدها سببت التحسن؟
+   1) حدّدت الرسالة موعد إعادة الكتب بوضوح.
+   2) تحسّنت الإعادة أيضًا في صفوف لم تُبلَّغ.
+   3) حسبت الأمينة نسبة الإعادة إلى الاستعارة.
+   4) سجّل الفريق عدد الإعارات في كل صف.
+2. لماذا فضّلت أمينة المكتبة النسبة على العدد؟
+   1) لأن عدد الكتب المعادة قد يزيد لمجرد زيادة عدد الكتب المستعارة.
+   2) لأن عدد الكتب المعارة يبقى ثابتًا في جميع الصفوف.
+   3) لأن النسبة تبين أي طالب قرأ الكتاب حتى آخر صفحة.
+   4) لأن تسجيل العدد يتطلب سؤال كل طالب عن سبب التأخير.
+3. أي مقارنة تساعد على عزل أثر الرسالة عن أثر أسبوع القراءة؟
+   1) مقارنة صفوف متقاربة في شهر عادي، بعضها يتلقى التذكير وبعضها لا.
+   2) مقارنة الصف الأكثر استعارة ببقية الصفوف خلال أسبوع القراءة.
+   3) إرسال التذكير مرة أخرى وقياس عدد الزيارات يوم الإرسال.
+   4) مقارنة عدد الرسائل بعدد الكتب في الشهر نفسه لكل صف.
+4. لماذا لا يدلّ التأخير وحده على نسيان الموعد؟
+   1) لأن جميع الكتب المستعارة لها عادة موعد واحد ثابت.
+   2) لأن بعض الطلاب قد يتذكرون الموعد ولا تتاح لهم زيارة المكتبة.
+   3) لأن المكتبة أرسلت الرسالة بعد عودة كل الكتب المتأخرة.
+   4) لأن الإعارة لا تسجّل الصف الذي ينتمي إليه الطالب.
+
+======== English ========
+المستوى 1
+
+On the wall [EN-COMP-L1-02]
+A clock is on the wall.
+
+1. What is on the wall?
+   1) A clock
+   2) A map
+   3) A bag
+   4) A hat
+
+The ball [EN-COMP-V2-L1-01]
+Ali has a green ball.
+
+1. What colour is the ball?
+   1) white
+   2) black
+   3) brown
+   4) green
+
+المستوى 2
+
+At the Stop [EN-COMP-L2-01]
+Ali waits with his brother at the bus stop. Ali sees a bus and tells his brother, ‘That one is ours.’
+
+1. What does ‘that one’ refer to?
+   1) The bus he sees
+   2) The bus stop
+   3) Ali's brother
+   4) A bus ticket
+
+Cold day [EN-COMP-V2-L2-03]
+It was very cold, so Sami wore his thick coat.
+
+1. Why did Sami wear the coat?
+   1) it was very cold
+   2) it was very sunny
+   3) it was raining hard
+   4) it was a new one
+
+المستوى 3
+
+After school [EN-COMP-L3-01]
+Tariq planned to play outside, but the ground was wet. He and his sister stayed inside and drew pictures.
+
+1. Which event came first?
+   1) Tariq planned to play outside.
+   2) The children drew pictures.
+   3) They decided to stay inside.
+   4) They finished a drawing.
+
+Plants [EN-COMP-V2-L3-02]
+A plant has different parts. Roots take in water from the soil. The stem carries it up to the leaves. The leaves use sunlight to make food.
+
+1. Which part takes in water?
+   1) the flowers
+   2) the stem
+   3) the leaves
+   4) the roots
+
+المستوى 4
+
+A longer route [EN-COMP-L4-01]
+Sal takes the longer road home. It adds five minutes, but there is a crossing with lights on that road.
+
+1. Why does Sal choose the longer road?
+   1) It has a crossing with lights.
+   2) It saves five minutes.
+   3) It has a bus stop.
+   4) It passes a shop.
+
+The new pupil [EN-COMP-V2-L4-03]
+On his first day, Karim sat alone and hardly spoke. At break, Faisal asked him to join their game and explained the rules slowly. By the end of the week, Karim was the one inviting others.
+
+1. How did Karim probably feel on the first day?
+   1) sleepy and bored
+   2) angry and rude
+   3) proud and excited
+   4) shy and unsure
+
+المستوى 5
+
+A stronger tower [EN-COMP-L5-01]
+Milo built a tall tower from paper cups. It fell when he took his hand away. Next he used three cups at the bottom instead of one. The new tower stood by itself.
+
+1. If the next tower is just as tall, what change is most likely to make it fall again?
+   1) Using just one cup at the bottom again
+   2) Using three cups at the bottom again
+   3) Placing it on the same flat table
+   4) Checking that it can stand before leaving
+2. Why did Milo probably build the tower a second time?
+   1) He wanted to count the cups before putting them away.
+   2) He wanted to see whether a tower could hold water.
+   3) He wanted a tower that could stand without help.
+   4) He wanted to make the cups easier to carry home.
+
+Sleep [EN-COMP-V2-L5-01]
+Some pupils stay up late to study before a test. However, the brain sorts and stores new learning during sleep. A tired pupil may read more pages but remember less. A better plan is to review a little each day and go to bed on time.
+
+1. What does the brain do during sleep?
+   1) it removes old lessons
+   2) it reads the pages again
+   3) it stops until morning
+   4) it stores new learning
+2. "However" shows:
+   1) an example
+   2) a result
+   3) a sequence
+   4) a contrast
+
+المستوى 6
+
+The Bike Check [EN-COMP-L6-02]
+Before a class bike ride, the teacher asked the students to check their bicycles in pairs. They tested the brakes, looked at the tires, and made sure each seat was fixed at the right height. One student found that a brake did not work and borrowed a different bike. The group left a little later than planned, but everyone reached the park safely.
+
+1. What is the main idea?
+   1) Checking bicycles before the ride helped the class travel safely.
+   2) The class used one type of bicycle.
+   3) The park was a short ride from the school.
+   4) One student had no bicycle at home.
+2. Which summary keeps the most important events in order?
+   1) The class reached the park and then tested its bikes in pairs.
+   2) The class checked its bikes, replaced an unsafe one, and completed the ride.
+   3) The teacher fixed the seats after the pupils returned from the park.
+   4) A pupil borrowed a bike, and the class cancelled its trip to the park.
+
+Screens at night [EN-COMP-V2-L6-01]
+Many people use phones in bed. The bright screen can make the body feel that it is still daytime, and exciting messages keep the mind busy. Falling asleep then takes longer. Some families keep all phones in one place outside the bedroom. The rule works best when adults follow it too.
+
+1. Why can a screen delay sleep?
+   1) it keeps body and mind alert
+   2) it tells the body that night has come
+   3) it makes messages arrive faster
+   4) it makes the bedroom too warm
+2. Where do some families keep phones?
+   1) inside school bags
+   2) beside their beds
+   3) outside the bedroom
+   4) under their pillows
+
+المستوى 7
+
+One Loose Wheel [EN-COMP-L7-02]
+A school club repairs broken toys after class. A loose wheel on one toy car could be tightened with a screwdriver. The pupils fixed it in a few minutes, and it rolled straight again.
+Another car looked similar from the outside. When they turned it over, they saw that the plastic around the wheel had split. Tightening a screw did not help. The club saved the working parts and explained that two toys with the same problem on the outside may need different decisions after inspection.
+
+1. What job does the second example do?
+   1) It shows why a screwdriver works on most toys.
+   2) It reviews the repair already described in the first paragraph.
+   3) It explains why spare toy parts are hard to find.
+   4) It shows that similar faults can need different repairs.
+2. What does the first car's repair provide for the second paragraph?
+   1) A list of the spare parts the club saved from both cars.
+   2) An example of a repair the pupils decided not to finish.
+   3) A reason why the club began to meet after school.
+   4) A simple case the reader can compare with the harder one.
+3. Why does the writer mention that the club saved the working parts?
+   1) To give the reason the wheel on the first car became loose.
+   2) To explain why the pupils did not notice the split at first.
+   3) To describe what the pupils did when the usual repair did not work.
+   4) To show that the two cars were tested on the same road.
+
+Survey claims [EN-COMP-V2-L7-01]
+"Nine out of ten pupils love our app." The sentence sounds strong, but it hides key details. How many pupils were asked? Who chose them? If the company asked only its most active users, the figure may be correct and still give a false picture. Good readers do not reject numbers; they ask where the numbers came from.
+
+1. The writer's attitude to numbers is:
+   1) accept them if they sound strong
+   2) check where they come from
+   3) trust them if a company gives them
+   4) avoid them because they mislead
+2. Why are "most active users" a problem?
+   1) they are too busy to answer well
+   2) they usually dislike new apps
+   3) they may not represent everyone
+   4) they may not know how to read
+3. Which would make the claim stronger?
+   1) a star repeating it
+   2) using a brighter poster
+   3) asking a large random group
+   4) asking only its best users
+
+المستوى 8
+
+Lunch Outside [EN-COMP-L8-01]
+The school council discussed where pupils should eat lunch when the hall was being repaired. Mia suggested using the covered area near the playground. It had fresh air and plenty of space, but there were only a few tables. Yusuf suggested using two classrooms instead. Pupils would have desks and could stay indoors if it rained, but staff would need to clean the rooms before lessons. Both members wanted pupils to have enough time to eat without missing the next class. The council walked through both plans. It found that the covered area could work if some tables were borrowed, while the classrooms would need a small change to the afternoon timetable. Staff agreed to test each plan for one day before deciding.
+
+1. Where do Mia and Yusuf agree, and where do they differ?
+   1) Both want outdoor space; Mia wants desks, Yusuf wants benches.
+   2) Both want classrooms; Mia favors one room, Yusuf favors two.
+   3) Both want fresh air; Mia fears rain, Yusuf fears heat.
+   4) Both want time to eat; Mia prefers outside, Yusuf inside.
+2. Which trade-off did Mia's plan involve compared with Yusuf's?
+   1) It kept pupils dry but needed rooms cleaned before lessons.
+   2) It used more classrooms but saved time on the timetable.
+   3) It provided more desks but left no room near the playground.
+   4) It provided space and fresh air but needed more tables.
+3. What did both plans need to protect?
+   1) Access to a desk for every afternoon class.
+   2) Space for every pupil on the playground.
+   3) Time to eat without missing the next class.
+   4) A way to keep classes outdoors when it rained.
+4. How did the council decide to compare the options?
+   1) It planned to try each option for one school day.
+   2) It chose the covered area before looking at the classrooms.
+   3) It asked Mia and Yusuf to run one plan at the same time.
+   4) It moved all afternoon lessons before testing either option.
+
+Two Routes Home [EN-COMP-L8-03]
+A school wanted to recommend a safe walking route home. Lina preferred the route along the main road. It had a crossing with lights and shopkeepers nearby, but traffic made it noisy. Hani preferred the route through the park. It was quieter and already popular with families on warm days, but one part had no lights after sunset. Both pupils wanted younger children to feel comfortable on the way home. Teachers walked the routes at the time pupils usually left and again later, when after-school clubs ended. They made notes about where children crossed and whether there was enough space to walk beside a friend. The school did not assume that one route would suit everyone at every time of day.
+
+1. What is the main difference between the two arguments?
+   1) Lina values a controlled road crossing; Hani values a quieter path.
+   2) Lina likes the park after dark; Hani wants to use shop lighting.
+   3) They both argue that the main road is the quietest route.
+   4) They disagree about whether younger pupils should walk at all.
+2. Which added concern matters especially for the park route after clubs?
+   1) There are no lights along one part after sunset.
+   2) There are few shopkeepers near the traffic lights.
+   3) It becomes noisier when classes finish for the day.
+   4) The crossing lights are hard to see in sunshine.
+3. What broad goal did both pupils share?
+   1) They wanted all pupils to use the park on warm days.
+   2) They wanted shops to stay open near the school after dark.
+   3) They wanted younger pupils to feel safe and at ease walking home.
+   4) They wanted the route to avoid every road crossing.
+4. Why did the teachers walk both routes at two times?
+   1) To make the park path take as long as the main road.
+   2) To check whether conditions at normal dismissal and after clubs differed.
+   3) To count only the pupils who walked home before lunch.
+   4) To decide which pupil should walk to school with a friend.
+
+المستوى 9
+
+The Lunch Survey [EN-COMP-L9-02]
+The student council wanted to know whether pupils were happy with a new lunch menu. It put a short survey beside the counter and left it there for one day. Most pupils who filled in the form said that they liked the menu. A council member reported that almost everyone in the school liked it. The lunch supervisor asked who had answered the form. The council realized that it had not heard from pupils who brought food from home or left the line when their favorite meal was not offered. It also had no record of how many pupils saw the survey but did not stop. The council decided to ask each class to take part the following week. It added a question about how often pupils used the counter and then compared replies from regular customers and other pupils. The members wanted to keep good meals, but they also wanted to find out why some pupils chose not to buy lunch at all.
+
+1. Why does the first survey not show what almost everyone in school thinks?
+   1) The survey includes pupils from every class in the school.
+   2) The council counted replies before asking what pupils thought of lunch.
+   3) The forms show that all the pupils preferred food from home.
+   4) The replies omit pupils who missed or skipped the counter survey.
+2. Which result would give the council a broader picture of opinion?
+   1) More replies from regular customers standing by the counter.
+   2) A second survey taken only when the favorite meal is sold.
+   3) Responses from every class, including pupils who bring lunch.
+   4) A count of forms completed by pupils who like the menu.
+3. Why ask how often each pupil uses the counter?
+   1) To find the exact number of meals served each day.
+   2) To make sure every pupil buys lunch the next week.
+   3) To decide which classes should be served first.
+   4) To compare the views of regular customers and others.
+4. Which statement stays within what the first survey showed?
+   1) Most pupils in every class preferred buying food at school.
+   2) Almost everyone who brought food from home liked the menu.
+   3) Most pupils who completed the first form liked the menu.
+   4) Most pupils who left the line wanted the menu to stay.
+
+Seeds in the Window [EN-COMP-L9-03]
+Two pupils wanted to know if a clear cover would help seeds grow. They put six seeds in a tray beside the window and covered it. They put six more seeds in another tray near the classroom door without a cover. After a week, five seeds had started to grow in the covered tray and only two in the other tray. The pupils concluded that the cover helped. Their teacher asked them to think about other things that might be different. The tray by the window had more light during the day. It also felt warmer, especially in the afternoon. The pupils planned to put both trays side by side on the same shelf next time and to give them the same amount of water. They wrote a label for each tray and asked another group to check their records. They kept their first results in the notebook, but made a note that the two positions had not been the same.
+
+1. Which finding is supported by the first test alone?
+   1) The cover alone caused three more seeds to sprout in one week.
+   2) More seeds sprouted in the tray that was covered and by the window.
+   3) The tray by the door received more light than the covered tray.
+   4) Both trays received equal warmth, so heat cannot explain the difference.
+2. Why is putting both trays on one shelf a better next step?
+   1) It reduces differences in light and warmth between the trays.
+   2) It makes more seeds stay covered by the end of the week.
+   3) It helps pupils give each tray a different amount of water.
+   4) It allows pupils to judge the trays on two different days.
+3. Which design compares the cover most directly?
+   1) Use two covered trays and put one beside a colder door.
+   2) Water an uncovered tray more often than a covered tray.
+   3) Use two nearby trays with equal care and cover only one.
+   4) Move the covered tray while leaving the other by the door.
+4. Why keep the note about the trays' original positions?
+   1) It proves which tray would grow better in every classroom.
+   2) It shows that the second group had checked the first trial.
+   3) It records another difference that may account for the result.
+   4) It replaces the need to count the seeds in the next trial.
+
+
+مفاتيح العيّنة
+AR
+المستوى 1
+AR-COMP-L1-01: 1 → 1
+AR-COMP-V2-L1-01: 1 → 3
+المستوى 2
+AR-COMP-L2-02: 1 → 1
+AR-COMP-V2-L2-01: 1 → 1
+المستوى 3
+AR-COMP-L3-01: 1 → 1
+AR-COMP-V2-L3-01: 1 → 1
+المستوى 4
+AR-COMP-L4-02: 1 → 1
+AR-COMP-V2-L4-01: 1 → 4
+المستوى 5
+AR-COMP-L5-01: 1 → 3, 2 → 4
+AR-COMP-V2-L5-01: 1 → 2, 2 → 4
+المستوى 6
+AR-COMP-L6-01: 1 → 1, 2 → 1
+AR-COMP-V2-L6-01: 1 → 4, 2 → 4
+المستوى 7
+AR-COMP-L7-01: 1 → 1, 2 → 2, 3 → 2
+AR-COMP-V2-L7-01: 1 → 4, 2 → 1, 3 → 4
+المستوى 8
+AR-COMP-L8-01: 1 → 1, 2 → 3, 3 → 2, 4 → 2
+AR-COMP-L8-05: 1 → 1, 2 → 3, 3 → 3, 4 → 2
+المستوى 9
+AR-COMP-L9-01: 1 → 2, 2 → 4, 3 → 1, 4 → 2
+AR-COMP-L9-02: 1 → 2, 2 → 1, 3 → 1, 4 → 2
+EN
+المستوى 1
+EN-COMP-L1-02: 1 → 1
+EN-COMP-V2-L1-01: 1 → 4
+المستوى 2
+EN-COMP-L2-01: 1 → 1
+EN-COMP-V2-L2-03: 1 → 1
+المستوى 3
+EN-COMP-L3-01: 1 → 1
+EN-COMP-V2-L3-02: 1 → 4
+المستوى 4
+EN-COMP-L4-01: 1 → 1
+EN-COMP-V2-L4-03: 1 → 4
+المستوى 5
+EN-COMP-L5-01: 1 → 1, 2 → 3
+EN-COMP-V2-L5-01: 1 → 4, 2 → 4
+المستوى 6
+EN-COMP-L6-02: 1 → 1, 2 → 2
+EN-COMP-V2-L6-01: 1 → 1, 2 → 3
+المستوى 7
+EN-COMP-L7-02: 1 → 4, 2 → 4, 3 → 3
+EN-COMP-V2-L7-01: 1 → 2, 2 → 3, 3 → 3
+المستوى 8
+EN-COMP-L8-01: 1 → 4, 2 → 4, 3 → 3, 4 → 1
+EN-COMP-L8-03: 1 → 1, 2 → 1, 3 → 3, 4 → 2
+المستوى 9
+EN-COMP-L9-02: 1 → 4, 2 → 3, 3 → 4, 4 → 3
+EN-COMP-L9-03: 1 → 2, 2 → 1, 3 → 3, 4 → 3
