@@ -277,6 +277,9 @@ table.report tr:nth-child(even){background:#faf8f3}
 
 .logos{display:flex;justify-content:center;align-items:center;gap:28px;margin-bottom:12px}
 .logos img{max-height:64px;max-width:140px;object-fit:contain}
+.subject-button-grid,.subject-skill-list{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}.subject-choice,.subject-skill{width:100%;min-height:66px;border:1px solid #c5dbd1;border-radius:12px;background:#f1f8f5;color:#123a2e;padding:14px 16px;text-align:start;display:grid;gap:6px;font:inherit}.subject-choice strong{font-size:1.05rem}.subject-choice span,.subject-skill span{font-size:.88rem;color:#3f5c50}.subject-choice:hover,.subject-skill:not(.locked):hover{background:#e1f2e9}.subject-choice:focus-visible,.subject-skill:focus-visible{outline:3px solid #126252;outline-offset:3px}.subject-skill.locked{background:#fff}.subject-home h3{margin-block:14px 6px}.placement-move{min-height:1.4em;color:#185d46;font-weight:700}.placement-move:empty{display:none}@media(min-width:800px){.subject-button-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.subject-result-code{box-sizing:border-box;display:block;width:100%;margin:.8rem 0;font-size:1rem;padding:.8rem;border:1px solid #bdcfc6;border-radius:10px;background:#fff}.subject-result-row{border-bottom:1px solid #e5eee9;padding:.35rem 0}.subject-home .test-head .lvl-pill{unicode-bidi:plaintext}
+
 </style>
 </head>
 <body data-page="plan">
@@ -1831,12 +1834,18 @@ var SKILLS=[
   {id:'math_ops',group:'math',name:'أساسيات الحساب والحسّ العددي',type:'mathops',lang:'ar'},
   {id:'math_word',group:'math',name:'حلّ المسائل اللفظية',type:'mathword',lang:'ar'}
 ];
-var names=['فهم القراءة','القراءة بصوت عالٍ','الإملاء (الكتابة مما تسمع)','فهم الاستماع','معاني الكلمات'];
+var names=['الفهم والاستيعاب','القراءة الجهرية','الإملاء','الاستماع','المفردات'];
+var englishSkillNames=['Reading Comprehension','Reading Aloud','Dictation','Listening','Vocabulary'];
 var descriptions=['قراءة نص واختيار إجابته','قراءة جملة بالميكروفون','كتابة الحرف أو النص المسموع','الاستماع إلى نص وفهمه','فهم معنى الكلمة أو ضدها'];
-SKILLS.forEach(function(k,i){if(i<10){k.name=names[i%5]+(i>=5?' (إنجليزي)':'');k.desc=descriptions[i%5];}else{k.name=i===10?'الأعداد والعمليات':'المسائل الكلامية';k.desc=i===10?'فهم الأعداد وإجراء العمليات':'اختيار العملية المناسبة لحل مسألة';}});
+SKILLS.forEach(function(k,i){if(i<10){k.name=i>=5?englishSkillNames[i%5]:names[i%5];k.desc=descriptions[i%5];}else{k.name=i===10?'الأعداد والعمليات':'المسائل الكلامية';k.desc=i===10?'فهم الأعداد وإجراء العمليات':'اختيار العملية المناسبة لحل مسألة';}});
 SKILLS.push({id:'math_speed',group:'math',name:'سرعة الحساب',desc:'كم مسألة تحلّ بشكل صحيح في دقيقة؟',type:'speed',lang:'ar'});
 function skillById(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)return SKILLS[i];return null;}
-function bankFor(skill){return BANK13[skill.id]||null;}
+const expandedTextVocab={};
+function bankFor(skill){
+ const b=BANK13[skill.id]||null;if(skill.type!=='vocab'||!b)return b;
+ const rows=window.RAZI_COMPREHENSION_BANK?.textPractice?.vocabulary?.[skill.lang];if(!rows)return b;
+ return expandedTextVocab[skill.id]||(expandedTextVocab[skill.id]=b.map((r,i)=>Array.from(new Map([...r,...(rows[i]||[])].map(x=>[x.id,x])).values())));
+}
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='gate';
@@ -1957,10 +1966,11 @@ function render(){
   else if(screen==='home')renderHome(root);
   else if(screen==='test')renderTest(root);
   else if(screen==='results')renderResults(root);
+  else if(screen==='subjectResult')renderSubjectResult(root);
   else if(screen==='teacher')renderTeacher(root);
   else if(screen==='report')renderIndividualReport(root);
   else if(screen==='plan')renderPlans(root);
-  else if(screen==='fluency')renderFluency(root);
+
   if(typeof syncTransferHeader==='function')syncTransferHeader();
   window.scrollTo(0,0);
 }
@@ -2046,7 +2056,7 @@ function renderLogin(root){
     loadProg();screen='home';render();
   });
   card.appendChild(startBtn);
-  card.appendChild(el('p',{cls:'note center',text:'لتجاوز كل مستوى، في كل مهارة جديدة، تكفي إجابة صحيحة للانتقال إلى المستوى التالي حتى أول خطأ محتسب فيها. بعده يلزم جوابان صحيحان متتاليان في كل مستوى من تلك المهارة. تواصل المهارة التي بدأتَها قبل التحديث بقواعدها السابقة. تظل نتائج الإصدارات السابقة محفوظة دون إعادة تصنيفها.'}));
+  card.appendChild(el('p',{cls:'note center',text:'يُحفظ تقدّمك في كل مادة. في المحاولة الجديدة، تنتقل بالإجابة الصحيحة وتُثبّت مستواك عند الحاجة.'}));
   card.appendChild(el('p',{cls:'note center',text:'ملاحظة: اختبارا القراءة الجهرية والاستماع والإملاء يعملان بشكل أفضل في متصفح كروم مع سماعة ومايكروفون.'}));
   var fl=el('div',{cls:'footer-link'});
   var tl=el('button',{cls:'btn ghost',text:'رجوع لاختيار نوع الدخول'});
@@ -2056,71 +2066,38 @@ function renderLogin(root){
 }
 
 /* ===== الشاشة الرئيسية ===== */
+/* واجهة التقييم: اختَر المادة وأكمل مهاراتها على مهل */
+var chosenSubject=null;
+var subjectTitles={ar:'تقييم الفاقد التعليمي في اللغة العربية',en:'تقييم الفاقد التعليمي في اللغة الإنجليزية',math:'تقييم الفاقد التعليمي في الرياضيات'};
+function liveAssessmentSkills(id){return SKILLS.filter(k=>k.type!=='aloud'&&(!id||k.group===id));}
+function subjectReady(id){return liveAssessmentSkills(id).every(k=>['done','skipped'].includes(prog.skills[k.id].status));}
+function subjectCompletion(id){const choices=liveAssessmentSkills(id);return choices.length?Math.round(choices.filter(k=>['done','skipped'].includes(prog.skills[k.id].status)).length/choices.length*100):0;}
 function renderHome(root){
-  if(reconcileMinuteMath(prog.skills.math_speed))saveProg();
-  var card=el('div',{cls:'main-card'});
-  var head=el('div',{cls:'test-head'});
-  head.appendChild(el('h2',{text:'أهلًا '+session.name}));
-  head.appendChild(el('span',{cls:'lvl-pill',text:'الصف '+session.cls}));
-  card.appendChild(head);
-  var op=overallProgress();
-  card.appendChild(el('p',{cls:'muted',text:'نسبة الإنجاز الكلية: '+op+'٪'}));
-  var bar=el('div',{cls:'pbar mt'+(allDone()?' done':'')});bar.appendChild(el('span'));bar.firstChild.style.width=op+'%';
-  card.appendChild(bar);
-
-  GROUPS.forEach(function(g){
-    var ks=SKILLS.filter(function(k){return k.group===g.id;});
-    var gc=el('div',{cls:'group-card'});
-    var h3=el('h3');h3.appendChild(el('span',{text:g.name}));
-    h3.appendChild(el('span',{cls:'group-pct',text:groupProgress(g.id)+'٪'}));
-    gc.appendChild(h3);
-    var gb=el('div',{cls:'pbar'});gb.appendChild(el('span'));gb.firstChild.style.width=groupProgress(g.id)+'%';
-    gc.appendChild(gb);
-    ks.forEach(function(k){
-      var st=prog.skills[k.id];
-      var row=el('div',{cls:'skill-row'});
-      var canOpen=st.status==='active'||k.type==='speed'&&st.status==='done';
-      row.appendChild(el(canOpen?'button':'span',{cls:'nm skill-name',type:canOpen?'button':null,text:k.name.replace(/ بالإنجليزية$|الإنجليزية:/,'').replace(/^المفردات المرادفات/,'المفردات: المرادفات')}));
-      var stTxt,stBadge;
-      if(k.type==='speed'&&st.status==='done'){stTxt=st.speedRound?'محاولة إضافية جارية':'المحاولات المكتملة: '+(st.rounds?.length||0);stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
-      else if(k.type==='speed'&&st.rounds?.length){stTxt='المحاولات المكتملة: '+st.rounds.length;stBadge=el('span',{cls:'badge b-prog',text:'جارٍ'});}
-      else if(st.status==='done'&&st.stoppedAt){stTxt='توقف عند المستوى '+st.stoppedAt;stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
-      else if(st.status==='done'){stTxt='أتمّ كل المستويات';stBadge=el('span',{cls:'badge b-done',text:'مكتمل'});}
-      else if(st.status==='skipped'){stTxt='تم تخطيه';stBadge=el('span',{cls:'badge b-skip',text:'مخطي'});}
-      else if(st.achieved>0||st.strikes>0||Object.keys(st.used).length){stTxt='المستوى '+st.lvl+' من '+MAX_LEVEL;stBadge=el('span',{cls:'badge b-prog',text:'جارٍ'});}
-      else {stTxt='لم يبدأ';stBadge=el('span',{cls:'badge b-new',text:'جديد'});}
-      row.appendChild(stBadge);row.appendChild(el('small',{cls:'skill-desc',text:k.desc}));
-      var mini=el('div',{cls:'mini'});var mb=el('div',{cls:'pbar'});mb.appendChild(el('span'));
-      mb.firstChild.style.width=Math.round(100*completionPoints(st)/MAX_LEVEL)+'%';
-      mini.appendChild(mb);row.appendChild(mini);
-      row.appendChild(el('span',{cls:'st',text:stTxt}));
-      if(canOpen){row.addEventListener('click',function(){startSkill(k.id);});}
-      else {row.classList.add('locked');}
-      gc.appendChild(row);
-      if(k.type==='aloud')addFluencyHome(gc,k.lang);
-    });
-    card.appendChild(gc);
-  });
-
-  var foot=el('div',{cls:'mt center'});
-  if(allDone()){
-    var rb=el('button',{cls:'btn gold big',text:'عرض النتائج'});
-    rb.addEventListener('click',function(){go('report','results');});
-    foot.appendChild(rb);
-    foot.appendChild(el('p',{cls:'note',text:'أتممت كل الاختبارات. اضغط الزر لنسخ كود النتيجة وإرساله.'}));
-  }else{
-    foot.appendChild(el('p',{cls:'muted',text:'أكمل كل المهارات لتفعيل زر عرض النتائج.'}));
-  }
-  var sw=el('button',{cls:'btn ghost',text:'تغيير الطالب'});
-  sw.addEventListener('click',function(){clearFluencySessions();session=null;screen='login';render();});
-  foot.appendChild(sw);
-  card.appendChild(foot);
-  root.appendChild(card);
+ if(reconcileMinuteMath(prog.skills.math_speed))saveProg();
+ const card=el('main',{cls:'main-card subject-home'});
+ const head=el('div',{cls:'test-head'},el('h2',{text:'أهلًا '+session.name}),el('span',{cls:'lvl-pill',text:'الصف '+session.cls}));card.append(head);root.append(card);
+ if(!chosenSubject){
+  card.append(el('h3',{text:'اختر مادة التقييم'}),el('p',{cls:'note',text:'يمكنك إكمال كل مادة في جلسة أو أكثر. يُحفظ التقدّم في هذا المتصفّح.'}));
+  const buttons=el('div',{cls:'subject-button-grid'});
+  for(const g of GROUPS){const b=el('button',{cls:'subject-choice',type:'button'},el('strong',{text:subjectTitles[g.id]}),el('span',{text:subjectCompletion(g.id)+'٪ من مهارات المادة مكتملة'}));b.onclick=()=>{chosenSubject=g.id;render();};buttons.append(b);}
+  card.append(buttons);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
+ }
+ const back=el('button',{cls:'btn ghost',text:'العودة إلى المواد'});back.onclick=()=>{chosenSubject=null;render();};
+ card.append(back,el('h3',{text:subjectTitles[chosenSubject]}));
+ const area=el('div',{cls:'subject-skill-list'}),order=['read','listen','dict','vocab','mathops','mathword','speed'];
+ const skills=liveAssessmentSkills(chosenSubject).sort((a,b)=>order.indexOf(a.type)-order.indexOf(b.type));
+ for(const k of skills){
+  const st=prog.skills[k.id],enabled=st.status==='active'||k.type==='speed'&&st.status==='done';
+  const caption=st.status==='skipped'?'تمّ التخطي':st.status==='done'?(k.type==='speed'?'محاولات مكتملة: '+(st.rounds?.length||0):st.achieved?'المستوى المسجّل: '+st.achieved:'لم يثبت المستوى الأول'):(st.recovery?.provisional?'مبدئي • مراجعة المعلّم':st.log?.length||st.pending?'جارٍ • المستوى '+st.lvl:'لم يبدأ');
+  const b=el(enabled?'button':'div',{cls:'subject-skill '+(enabled?'':'locked'),type:enabled?'button':null},el('strong',{text:k.name,lang:k.lang,dir:k.lang==='en'?'ltr':'rtl'}),el('span',{text:caption}));if(enabled)b.onclick=()=>startSkill(k.id);area.append(b);
+ }
+ card.append(area);
+ if(typeof renderSubjectActions==='function')renderSubjectActions(card,chosenSubject);
 }
 
 function go(page, view, extra){
  if(location.protocol==='file:'){screen=view;render();return;}
- try{sessionStorage.setItem('razi_v13_route',JSON.stringify({page:page,view:view,session:session,extra:extra||null}));}catch(e){screen=view;render();return;}
+ try{sessionStorage.setItem('razi_v13_route',JSON.stringify({page:page,view:view,session:session,subject:chosenSubject,extra:extra||null}));}catch(e){screen=view;render();return;}
  location.assign(page+'.html');
 }
 
@@ -2132,6 +2109,7 @@ var testCtx=null;
 function startSkill(skillId){
   var st=skillState(skillId);
   var k=skillById(skillId);
+  if(!k||k.type==='aloud')return;
   if(st.status!=='active'&&!(k.type==='speed'&&st.status==='done'))return;
  if(k.type!=='speed'&&st.assessmentRule===undefined&&!st.pending&&!st.log?.length&&!st.achieved&&st.lvl===1&&!st.regular&&!st.strikes&&!st.streak&&!st.confirm&&!Object.keys(st.seen||{}).length){st.assessmentRule='first-error';saveProg();}
   testCtx={skill:k,st:st};
@@ -2152,13 +2130,19 @@ function skipSkill(){
 function testHeader(card,skill,st){
   var head=el('div',{cls:'test-head'});
   head.appendChild(el('h2',{text:skill.name}));
-  head.appendChild(el('span',{cls:'lvl-pill',text:'المستوى '+st.lvl+' من '+MAX_LEVEL}));
+  head.appendChild(el('span',{cls:'lvl-pill',text:'مستوى السؤال: '+st.lvl+' من '+MAX_LEVEL}));
   card.appendChild(head);
   var mb=el('div',{cls:'pbar'});mb.appendChild(el('span'));mb.firstChild.style.width=Math.round(100*st.achieved/MAX_LEVEL)+'%';
   card.appendChild(mb);
   card.appendChild(el('p',{cls:'note level-status',text:levelStatus(st)}));
 }
-function levelStatus(st){if(st.readPlacement?.v===1){const x=st.readPlacement;return x.mode==='pair'?'تثبيت المستوى: السؤال '+(x.pair.length+1)+' من 2':x.mode==='tie'?'السؤال الفاصل': 'تحديد المستوى';}return 'الصحيح المتتالي: '+(st.streak||0)+' من '+neededCorrect(st)+' | الأخطاء في هذا المستوى: '+st.strikes+' من '+STRIKES_MAX;}
+function levelStatus(st){if(st.recovery)return recoveryHud(st);if(st.readPlacement?.v===1){const x=st.readPlacement;return x.mode==='pair'?'تثبيت المستوى: السؤال '+(x.pair.length+1)+' من 2':x.mode==='tie'?'السؤال الفاصل': 'تحديد المستوى';}return 'الصحيح المتتالي: '+(st.streak||0)+' من '+neededCorrect(st)+' | الأخطاء في هذا المستوى: '+st.strikes+' من '+STRIKES_MAX;}
+function placementMoveNote(before,after,status,achieved){
+  if(status==='done')return achieved?'أحسنت إكمال المحاولة. المستوى المسجّل: '+achieved+'.':'أحسنت إكمال المحاولة. لم يثبت المستوى الأول بعد.';
+  if(after>before)return '↑ أحسنت! انتقلت من المستوى '+before+' إلى المستوى '+after+'.';
+  if(after<before)return '↓ سنثبّت الأساس خطوةً خطوة: من المستوى '+before+' إلى المستوى '+after+'.';
+  return '';
+}
 function exitBtn(){
   var b=el('button',{cls:'btn ghost',text:'خروج من الاختبار (يُحفظ تقدمك)'});
   b.addEventListener('click',function(){saveProg();if(planRemeasure){var rec=planRemeasure.rec;planRemeasure=null;selectedReport=rec;screen='report';}else screen='home';render();});
@@ -2179,6 +2163,15 @@ function feedbackBox(ok,text){
 }
 function continueBtn(passed,answer,choice){
   var st=testCtx.st,skill=testCtx.skill,prev=st.lvl,pending=st.pending,ms=Math.max(0,Math.round(performance.now()-testCtx.started)),rushed=choice&&!passed&&!st.confirm&&st.rush<RAZI.limits.rushFree&&ms<(prev<=2?RAZI.limits.rushEarlyMs:RAZI.limits.rushMs);
+  if(st.recovery){
+    const move=!testCtx.recorded?(testCtx.recorded=true,recoveryRecord(st,skill,pending,passed,answer,ms,testCtx.usedRate)):'';
+    const label=$('.level-status');if(label&&move)label.textContent=move;
+    const b=el('button',{cls:'btn big mt',text:st.status==='done'?'إنهاء المهارة':'السؤال التالي'});
+    const owningCtx=testCtx;let advanced=false;const advance=()=>{if(advanced||screen!=='test'||testCtx!==owningCtx||!(b.isConnected||skill.type==='dict'))return;advanced=true;if(st.status==='done')screen='home';render();};
+    b.addEventListener('click',advance,{once:true});
+    if(skill.type==='read'){b.hidden=true;setTimeout(advance,1000);}
+    return b;
+  }
   if(!testCtx.recorded){
     testCtx.recorded=true;
     var remainingItems=remaining(st,skill), canConfirm=remainingItems===null||remainingItems.length>=RAZI.limits.confirm;
@@ -2193,7 +2186,8 @@ function continueBtn(passed,answer,choice){
 }
 function renderTest(root){
   var skill=testCtx.skill,st=initMeasure(testCtx.st),card=el('div',{cls:'main-card'});root.appendChild(card);
-  testCtx.recorded=false;testCtx.usedRate=null;if(skill.type==='speed'){renderSpeed(card,st);return;}testHeader(card,skill,st);
+  testCtx.recorded=false;testCtx.usedRate=null;if(recoveryEligible(skill,st))recoveryState(st);if(skill.type==='speed'){renderSpeed(card,st);return;}testHeader(card,skill,st);
+  if(recoveryEligible(skill,st)){showRecovery(card,skill,st);return;}
   if(readPlacementNew(skill,st)){renderReadPlacement(card,skill,st);return;}
   if(st.confirm)card.appendChild(feedbackBox(null,'فحص تأكيدي: السؤال '+(st.confirm.n+1)+' من '+RAZI.limits.confirm));
   var pending=st.pending;
@@ -2320,8 +2314,9 @@ function renderMCQ(card,skill,qText,pack,visual,line){
       if(answered)return;answered=true;
       var ok=(i===pack.answer);
       var btns=qb.querySelectorAll('.opt');
-      btns[pack.answer].classList.add('correct');
+      if(!testCtx.st.recovery)btns[pack.answer].classList.add('correct');
       if(!ok)b.classList.add('wrong');
+      if(testCtx.st.recovery)btns.forEach(x=>x.disabled=true);
       qb.appendChild(feedbackBox(ok,ok?'إجابة صحيحة، أحسنت!':'إجابة غير صحيحة.'));
       qb.appendChild(continueBtn(ok,opt,true));
     });
@@ -2333,7 +2328,7 @@ function renderMCQ(card,skill,qText,pack,visual,line){
 /* قياس فهم المقروء: نصوص ومستويات مستقلة لكل لغة */
 function readPlacementNew(skill,st){return skill.type==='read'&&!planRemeasure&&(st.readPlacement?.v===1||(!st.pending&&!st.log?.length&&!st.regular&&st.lvl===1&&!st.achieved));}
 function readPlacementState(st){return st.readPlacement||(st.readPlacement={v:1,mode:'route',direction:'initial',pair:[],usedTexts:{},confirmed:0});}
-function readBankLevel(lang,level){const bank=window.RAZI_COMPREHENSION_BANK;return bank?.version==='2026-12-14-review-1'?bank.levels[lang]?.[level-1]:null;}
+function readBankLevel(lang,level){const bank=window.RAZI_COMPREHENSION_BANK;return ['2026-12-14-review-1','2026-12-15-shared-1'].includes(bank?.version)?bank.levels[lang]?.[level-1]:null;}
 function makeReadPending(st,lang,prior=[]){
  const s=readPlacementState(st), pool=readBankLevel(lang,st.lvl)||[];
  if(s.mode==='pair'&&s.pair.length===1&&st.lvl>=5){
@@ -2396,6 +2391,167 @@ function renderReadPlacement(card,skill,st){
    const ownCard=card;setTimeout(()=>{if(screen!=='test'||testCtx!==ctx||!ownCard.isConnected)return;if(st.status==='done')screen='home';render();},1000);
   };
  });
+}
+
+/* المسار الجديد، يُستخدم للمحاولات التي لم تبدأ على النسخة السابقة */
+function recoveryState(st){return st.recovery||(st.recovery={v:1,mode:'route',pair:[],confirmed:0,frontier:{},usedTexts:{}});}
+function recoveryAnswer(st,ok){
+ const s=recoveryState(st), l=st.lvl, before=l;
+ function end(at){st.achieved=at;st.stoppedAt=at===9?null:before;st.status='done';s.mode='done';s.pair=[];}
+ function next(n,mode){st.lvl=n;s.mode=mode;s.pair=[];}
+ function descend(n){if(n<1||n<=s.confirmed){end(s.confirmed);return;}next(n,'pair');}
+ function failFrontier(){const n=(s.frontier[l]||0)+1;s.frontier[l]=n;if(n>=2){end(s.confirmed);return;}descend(Math.max(1,l-1));}
+ function verdict(ok,top){
+  if(ok){s.confirmed=Math.max(l,s.confirmed);st.achieved=l;if(l===9)end(9);else next(l+1,'route');}
+  else if(top)failFrontier();else descend(l-1);
+ }
+ if(s.mode==='route'){
+  if(!ok){failFrontier();return;}
+  if(l===9){next(9,'top');return;}
+  next(l+1,'route');return;
+ }
+ if(s.mode==='tie'||s.mode==='topTie'){verdict(ok,s.mode==='topTie');return;}
+ const top=s.mode==='top';s.pair.push(ok);
+ if(s.pair.length===2){if(s.pair[0]===s.pair[1])verdict(ok,top);else s.mode=top?'topTie':'tie';}
+}
+function recoveryNeverStarted(s){return !s.pending&&!s.log?.length&&!s.regular&&s.lvl===1&&!s.achieved;}
+function recoveryEligible(k,s){return !planRemeasure&&k.type!=='speed'&&k.type!=='aloud'&&(!!s.recovery||(!s.readPlacement&&recoveryNeverStarted(s)));}
+function recoveryHud(st){const s=st.recovery;
+ if(!s)return '';
+ switch(s.mode){case 'pair':case 'top':return 'تثبيت المستوى: السؤال '+(s.pair.length+1)+' من 2';case 'tie':case 'topTie':return 'السؤال الفاصل لتثبيت المستوى';default:return 'سؤال الصعود';}
+}
+function recoveryPick(k,st){
+ const s=recoveryState(st),l=st.lvl, prior=previouslySeen(k);
+ function choose(pool){const unused=pool.filter(x=>!prior.includes(x.key));return shuffle(unused.length?unused:pool)[0]||null;}
+ if(k.type==='read'){
+  const bank=readBankLevel(k.lang,l);if(!bank)return {missing:true};
+  const paired=(s.mode==='pair'||s.mode==='top')&&s.pair.length===1&&l>=5;
+  const p=paired?bank.find(x=>x.id===s.pairText):choose(bank.filter(x=>!s.usedTexts[x.id]).map(x=>({key:x.id,p:x})))?.p;
+  if(!p)return null;
+  const q=shuffle(p.questions.filter(x=>!st.seen[x.id]))[0];if(!q)return null;
+  return {id:q.id,pid:p.id,order:shuffle([0,1,2,3])};
+ }
+ if(k.group==='math'){
+  for(let i=0;i<180;i++){
+   const x=i===0&&k.type==='mathops'&&l<=2&&!st.log.some(r=>r.lvl===l)?generateMathOpening(l):generateMath(k.type,l);
+   const key=x.q+'|'+(x.visual||'')+'|'+JSON.stringify(x.line||null);
+   if(!s.usedTexts[key])return {...x,id:'V13R-'+k.id+'-L'+l+'-'+Math.abs(hashCode(key)).toString(36),key};
+  }return null;
+ }
+ const bank=bankFor(k)?.[l-1];if(!bank)return {missing:true};
+ let list=bank.map(v=>({id:v.id,key:v.audio||v.id})).filter(x=>!st.seen[x.id]&&!s.usedTexts[x.key]);
+ // Preserve the reviewed English L2 priority, without selecting the same recording twice.
+ if(k.id==='en_dict'&&l===2){const preferred=list.filter(x=>/^[wuydbq]$/.test(bank.find(v=>v.id===x.id)?.letter||''));if(preferred.length)list=preferred;}
+ return choose(list);
+}
+function recoveryRecord(st,k,p,ok,answer,ms,rate){
+ const s=recoveryState(st),l=st.lvl,mode=s.mode;
+ const key=p.pid||p.key||p.id;
+ if(k.type==='read'&&(mode==='pair'||mode==='top')&&!s.pair.length)s.pairText=p.pid;
+ s.usedTexts[key]=1;st.seen[p.id]=1;
+ st.log.push({id:p.id,lvl:l,ok,answer:answer??'',ms,rate:rate||null,phase:mode});delete st.pending;
+ if(st.log.length){try{const prior=previouslySeen(k).filter(x=>typeof x==='string');localStorage.setItem('razi_seen_v13_'+session.sid+'_'+k.id,JSON.stringify(Array.from(new Set(prior.concat(key))).slice(-1000)));}catch(e){}}
+ recoveryAnswer(st,ok);if(st.status==='done'&&st.achieved===9)st.errors9=st.log.filter(x=>x.lvl===9&&!x.ok).length;
+ st.moveNote=placementMoveNote(l,st.lvl,st.status,st.achieved);saveProg();return st.moveNote;
+}
+function showRecovery(card,k,st){
+ const s=recoveryState(st);if(st.moveNote)card.append(el('p',{cls:'placement-move',role:'status',text:st.moveNote}));
+ const p=st.pending||(st.pending=recoveryPick(k,st));
+ if(!p||p.missing){delete st.pending;
+  const text=p?.missing?'تعذّر تحميل بنك الأسئلة. أعد تحميل الصفحة؛ لم تُحتسب أي إجابة.':((s.confirmed?'نتيجة مبدئية: المستوى المثبّت '+s.confirmed+'. ':'نتيجة مبدئية: لم يثبت مستوى بعد. ')+'لا تتوفر بنود جديدة هنا، ولم تُحتسب إجابة خاطئة. راجع المعلّم لاستكمال القياس.');
+  if(!p)st.recovery.provisional=true;
+  saveProg();card.append(feedbackBox(null,text),exitBtn());return;
+ }
+ s.provisional=false;saveProg();testCtx.started=performance.now();
+ if(k.type==='read'){
+  const r=readBankLevel(k.lang,st.lvl)?.find(x=>x.id===p.pid),q=r?.questions.find(x=>x.id===p.id);if(!q){card.append(feedbackBox(null,'تعذّر تحميل السؤال. لم تُحتسب إجابة.'),exitBtn());return;}
+  const d=k.lang==='en'?'ltr':'rtl', v=el('div',{cls:'passage'+(d==='ltr'?' en':''),dir:d,lang:k.lang});
+  v.append(el('div',{cls:'q-text',text:r.title}));r.passage.split('\n').forEach(t=>v.append(el('p',{cls:'read-passage-paragraph',text:t})));card.append(v);
+  renderMCQ(card,k,q.prompt,{options:p.order.map(i=>q.options[i]),answer:p.order.indexOf(q.answer_index-1)});
+ }else if(k.group==='math')renderMCQ(card,k,p.q,p.mcq,p.visual,p.line);
+ else{
+  const v=bankFor(k)[st.lvl-1].find(x=>x.id===p.id);
+  if(!v){card.append(feedbackBox(null,'تعذّر تحميل السؤال. لم تُحتسب إجابة.'),exitBtn());return;}
+  if(k.type==='listen')renderListen(card,k,v,v.audio);else if(k.type==='dict')renderDict(card,k,v,v.audio);else renderMCQ(card,k,v.q,shuffleOpts(v));
+ }
+ card.append(exitBtn());
+}
+function validateRecovery(st,k){
+ const r=st.recovery;if(!plainObj(r)||r.v!==1||!['route','pair','tie','top','topTie','done'].includes(r.mode)||!whole(r.confirmed,0,9)||!Array.isArray(r.pair)||r.pair.length>2||r.pair.some(v=>typeof v!=='boolean')||!plainObj(r.frontier)||Object.entries(r.frontier).some(([a,b])=>!/^[1-9]$/.test(a)||!whole(b,1,2))||!plainObj(r.usedTexts)||Object.entries(r.usedTexts).some(([a,b])=>!sized(a,1,1000)||b!==1)||r.provisional!=null&&typeof r.provisional!=='boolean')return false;
+ if(r.pairText!=null&&!sized(r.pairText,1,160))return false;
+ if(st.moveNote!=null&&!sized(st.moveNote,0,250))return false;
+ const q=st.pending;if(!q)return true;
+ if(!plainObj(q)||!sized(q.id,1,160))return false;
+ if(k.type==='read')return Array.isArray(q.order)&&q.order.length===4&&new Set(q.order).size===4&&q.order.every(i=>whole(i,0,3))&&!!readBankLevel(k.lang,st.lvl)?.find(p=>p.id===q.pid)?.questions.some(x=>x.id===q.id);
+ if(k.group==='math')return (q.visual==null||sized(q.visual,1,240))&&(q.line==null||plainObj(q.line)&&whole(q.line.n,1,30)&&plainObj(q.line.marks)&&Object.values(q.line.marks).every(a=>sized(a,1,35)))&&sized(q.key,1,1000)&&/^[A-Za-z0-9_-]+$/.test(q.id)&&sized(q.q,1,2200)&&plainObj(q.mcq)&&Array.isArray(q.mcq.options)&&q.mcq.options.length===4&&q.mcq.options.every(x=>sized(x,1,180))&&whole(q.mcq.answer,0,3);
+ return !!bankFor(k)?.[st.lvl-1]?.some(v=>v.id===q.id&&(v.audio||v.id)===q.key);
+}
+
+/* روابط تسليم النتائج لكل مادة. الصق الروابط الرسمية هنا، واترك الخانة فارغة إذا لم يُعتمد رابطها. لا تُضمّن أسماء أو أكواد في الروابط. */
+var SUBJECT_FORMS_URLS={
+ ar:'',   // رابط نموذج اللغة العربية
+ en:'',   // رابط نموذج اللغة الإنجليزية
+ math:''  // رابط نموذج الرياضيات
+};
+function subjectSubmitURL(id){
+ const text=String(window.PQ_CONFIG?.subjectFormsUrls?.[id]||SUBJECT_FORMS_URLS[id]||'').trim();
+ if(!text)return null;try{const u=new URL(text);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch(e){return null;}
+}
+function subjectResultDraft(id){
+ const draft=resultPayload(), school='مدرسة الرازي للبنين - الحلقة 2';
+ const result=liveAssessmentSkills(id).map(k=>({skill:k.id,label:k.name,value:draft.s[k.id],math:k.id==='math_speed'?draft.m.math_speed.rounds.map(r=>r.correct):null}));
+ const prefix=[school,subjectTitles[id],'الطالب: '+session.name,'الصف: '+session.cls].join('\n');
+ return {prefix,result};
+}
+function renderSubjectActions(card,id){
+ const skills=liveAssessmentSkills(id), provisional=skills.filter(k=>prog.skills[k.id].recovery?.provisional&&prog.skills[k.id].status==='active');
+ if(provisional.length){card.append(feedbackBox(null,'النتيجة مبدئية: يلزم استكمال القياس في '+provisional.map(k=>k.name).join('، ')+'. لا يوجد كود نتيجة نهائي بعد.'));}
+ if(!subjectReady(id)){card.append(el('p',{cls:'note',text:'يمكنك عرض نتيجة المادة وإرسالها بعد إكمال مهارات هذه المادة فقط.'}));return;}
+ const open=el('button',{cls:'btn big mt',text:'عرض نتيجة المادة وإرسالها'});open.onclick=()=>{screen='subjectResult';render();};card.append(open);
+}
+function makeSubjectCode(id){
+ const {prefix,result}=subjectResultDraft(id);
+ const compact=result.filter(x=>x.skill!=='math_speed').map(x=>x.value===null?'_':x.value).join('');
+ const speed=result.find(x=>x.skill==='math_speed');
+ const speedState=speed?speed.value==='s'?'s':minuteRounds(resultPayload().m.math_speed).map(x=>x.correct.toString(36)+'.'+x.seconds.toString(36)).join(','):'';
+ const raw=[id,compact,speedState].join('|');return prefix+'\nRAZI-S1-'+b64urlEncode(raw)+checksum(raw);
+}
+function renderSubjectResult(root){
+ if(!chosenSubject||!subjectReady(chosenSubject)){screen='home';renderHome(root);return;}
+ const id=chosenSubject, draft=subjectResultDraft(id),panel=el('main',{cls:'main-card subject-home'});
+ const back=el('button',{cls:'btn ghost',text:'العودة إلى المادة'});back.onclick=()=>{screen='home';render();};
+ panel.append(back,el('h2',{text:subjectTitles[id]}),el('p',{text:session.name+' | الصف '+session.cls}));
+ for(const x of draft.result){const value=x.value==='s'?'تمّ التخطي':x.skill==='math_speed'?minuteScore(resultPayload().m.math_speed):x.value===0?'لم يثبت المستوى الأول':'المستوى '+x.value+' من 9';panel.append(el('p',{cls:'subject-result-row'},el('bdi',{text:x.label}),': '+value));}
+ const code=makeSubjectCode(id); const box=el('textarea',{cls:'subject-result-code',readonly:true,rows:6,'aria-label':'كود نتيجة المادة'});box.value=code;panel.append(box);
+ const status=el('p',{cls:'note',role:'status'}),copy=el('button',{cls:'btn',text:'نسخ كود نتيجة المادة'});
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='تم نسخ الكود.';}catch(e){box.focus();box.select();status.textContent='حدّدنا الكود. انسخه من جهازك.';}};panel.append(copy,status);
+ const report=el('button',{cls:'btn secondary mt',text:'التقرير الفردي وخطط التقوية'});report.onclick=()=>{const rec=resultPayload();savePlans(rec,seedPlans(rec,fetchPlans(rec)));selectedReport=rec;screen='report';render();};panel.append(report);
+ const url=subjectSubmitURL(id);if(url)panel.append(el('a',{cls:'btn secondary mt',target:'_blank',rel:'noopener noreferrer',href:url,text:'فتح نموذج المادة'}));else panel.append(el('p',{cls:'note',text:'لم يضبط المعلّم رابط نموذج هذه المادة بعد.'}));
+ panel.append(el('p',{cls:'note',text:'يتضمن الكود اسم الطالب وصفّه. شاركه عبر القناة المدرسية المعتمدة فقط. درجات المهارات مرمّزة وليست مشفّرة.'}));root.append(panel);
+}
+function decodeSubjectCode(block){
+ const lines=String(block).trim().split(/\r?\n/).map(x=>x.trim());if(lines.length!==5||lines[0]!=='مدرسة الرازي للبنين - الحلقة 2')return null;
+ const name=lines[2].match(/^الطالب: (.{1,150})$/u)?.[1],cls=lines[3].match(/^الصف: (.{1,80})$/u)?.[1]; if(!name||!gradeOf(cls||''))return null;
+ const m=lines[4].match(/^RAZI-S1-([A-Za-z0-9_-]{1,160})([A-Za-z0-9_-]{2})$/);if(!m)return null;
+ try{
+  const raw=b64urlDecode(m[1]);if(checksum(raw)!==m[2])return null;
+  const a=raw.split('|');if(a.length!==3)return null;
+  const [id,v,speed]=a;if(!Object.hasOwn(subjectTitles,id)||lines[1]!==subjectTitles[id]||!/^[0-9s]+$/.test(v))return null;
+  const keys=liveAssessmentSkills(id).filter(k=>k.type!=='speed');if(v.length!==keys.length)return null;
+  const out=keys.map((k,j)=>({label:k.name,value:v[j]==='s'?'تمّ التخطي':v[j]==='0'?'لم يثبت المستوى الأول':'المستوى '+v[j]+' من 9'}));
+  if(id==='math'){
+   if(speed==='s')out.push({label:'سرعة الحساب',value:'تمّ التخطي'});
+   else {const r=speed.split(',');if(r.length<1||r.length>3||!r.every(x=>/^[0-9a-z]{1,4}\.[0-9a-z]{1,2}$/.test(x)))return null;const rr=r.map(x=>x.split('.').map(z=>parseInt(z,36)));if(rr.some(([correct,seconds])=>![60,90].includes(seconds)||correct>6000||seconds!==rr[0][1])||rr.length===3&&rr[0][1]!==60)return null;out.push({label:'سرعة الحساب',value:minuteScore({mode:'minute',rounds:rr.map(([correct,seconds])=>({correct,seconds}))})});}
+  }else if(speed)return null;
+  return {id,name,cls,out};
+ }catch(e){return null;}
+}
+function renderSubjectCodeReader(host){
+ const box=el('details',{cls:'group-card'},el('summary',{text:'قراءة كود نتيجة مادة (RAZI-S1)'}));
+ const input=el('textarea',{cls:'subject-result-code',rows:6,placeholder:'ألصق الكود كاملًا مع سطور المدرسة والمادة والاسم والصف.','aria-label':'كود نتيجة مادة'});
+ const output=el('div',{role:'status'}), button=el('button',{cls:'btn',text:'عرض النتيجة محليًا'});
+ button.onclick=()=>{output.replaceChildren();const d=decodeSubjectCode(input.value);if(!d){output.append(feedbackBox(false,'الكود غير صالح. تأكّد من لصق النص كاملًا.'));return;}output.append(el('h3',{text:subjectTitles[d.id]}),el('p',{text:d.name+' | الصف '+d.cls}));for(const x of d.out)output.append(el('p',{text:x.label+': '+x.value}));};
+ box.append(input,button,output);host.append(box);
 }
 
 /* المسار السابق لمن بدأ قبل التحديث */
@@ -3397,6 +3553,51 @@ var otherPlanMaterial=planMaterial;planMaterial=function(p,d,f){return p.id.ends
 
 </script>
 <script>
+/* مكتبة التدريب المشتركة. بنك الفحص الختامي مستقل. */
+function sharedPlanExercises(p,day){
+ const k=skillById(p.id),l=p.t;if(!k||!['read','vocab'].includes(k.type))return [];
+ const rows=k.type==='read'?readBankLevel(k.lang,l):bankFor(k)?.[l-1];if(!rows?.length)return [];
+ const offset=(day-1)*2,out=[];
+ for(let i=0;i<Math.min(2,rows.length);i++){
+  const a=rows[(offset+i)%rows.length];
+  if(k.type==='read'){
+   const q=a.questions[Math.floor((offset+i)/rows.length)%a.questions.length];if(!q)continue;
+   out.push(qChoice(q.prompt,q.options,{key:'shared-'+q.id,passage:a.passage,lang:k.lang,answer:q.options[q.answer_index-1]}));
+  }else if(a.o?.length===4){out.push(qChoice(a.q,a.o,{key:'shared-'+a.id,lang:k.lang,answer:a.o[a.a]}));}
+ }
+ return out;
+}
+const planBeforeShared=planMaterial;
+planMaterial=function(p,d,f){
+ const base=planBeforeShared(p,d,f);if(f||d>=20)return base;
+ const shared=sharedPlanExercises(p,d);return shared.length?{cards:base.cards,list:[...shared,...base.list]}:base;
+};
+
+function optionalSharedPractice(host,p){
+ const k=skillById(p.id);if(!k||!['dict','mathops','mathword'].includes(k.type))return;
+ const open=el('details',{cls:'group-card'},el('summary',{text:'تدريب إضافي من بنك القياس'})), body=el('div'), next=el('button',{cls:'btn secondary',text:'اعرض تمرينًا تدريبيًا'});open.append(next,body);host.append(open);
+ const seen=new Set();let clip=null;
+ function stop(){if(clip){clip.pause();clip=null;}}
+ open.addEventListener('toggle',()=>{if(!open.open)stop();});
+ next.onclick=()=>{
+  stop();body.replaceChildren();let x=null;
+  if(k.type==='dict'){
+   const row=shuffle((bankFor(k)?.[p.t-1]||[]).filter(v=>v.audio&&!seen.has(v.audio)))[0];
+   if(row){seen.add(row.audio);
+    const replay=el('button',{cls:'btn secondary',text:'استمع إلى التسجيل الموجود'}), f=el('form'),answer=el('input',{type:'text',dir:k.lang==='en'?'ltr':'rtl',autocomplete:'off','aria-label':'اكتب ما سمعت'}), submit=el('button',{cls:'btn',type:'submit',text:'تحقّق'}),status=el('p',{role:'status'});
+    replay.onclick=()=>{stop();clip=new Audio('audio/'+row.audio);const playing=clip.play();if(playing)playing.catch(()=>{status.textContent='تعذّر تشغيل التسجيل.';});};
+    f.append(answer,submit);f.onsubmit=e=>{e.preventDefault();if(!answer.value.trim())return;stop();const ok=dictAnswerAccepted(answer.value,row,k.lang,p.t);status.textContent=ok?'إجابة صحيحة.':'حاول مرة أخرى، ثم قارن إجابتك بـ «'+(row.letter||row.text)+'».';};body.append(replay,f,status);return;
+   }
+  }else for(let i=0;i<100;i++){
+   const q=generateMath(k.type,p.t),key=q.q+'|'+(q.visual||'')+'|'+JSON.stringify(q.line||null);
+   if(seen.has(key))continue;seen.add(key);x=q;break;
+  }
+  if(!x){body.append(el('p',{cls:'note',text:'لا يتوفر تمرين جديد في هذه الجولة.'}));return;}
+  const question=el('p');appendMathText(question,x.q,true);body.append(question);if(x.visual)body.append(appendMathText(el('div',{cls:'task-visual',dir:'ltr'}),x.visual));if(x.line)body.append(renderNumberLine(x.line));
+  const f=el('p',{role:'status'});shuffle(x.mcq.options).forEach(o=>{const b=el('button',{cls:'opt',dir:'ltr'});appendMathText(b,o);b.onclick=()=>{f.textContent=String(o)===String(x.mcq.options[x.mcq.answer])?'إجابة صحيحة.':'راجع خطواتك وحاول مرة أخرى.';};body.append(b);});body.append(f);
+ };
+}
+
 /* Sentences below are for an adult-guided print sheet, not the test bank. */
 var PLAN_ORAL_LEVELS={ar:{
 2:'حَمَلَ حَمَدٌ دَلْوًا صَغِيرًا.|جَلَسَتْ نُورُ قُرْبَ الْفَلَجِ.|سَقَتْ مَوْزَةُ نَخْلَةً صَغِيرَةً.|رَفَعَ الْوَلَدُ صَدَفَةً بَيْضَاءَ.|جَرَى الْمَاءُ بَيْنَ الصُّخُورِ.|نَامَ الْحَمَامُ فَوْقَ السَّطْحِ.|رَكِبَتْ شَمْسَةُ قَارِبًا أَزْرَقَ.|رَسَمَ سَالِمٌ خَيْمَةً كَبِيرَةً.|نَسَجَتِ الْجَدَّةُ شَرِيطًا أَحْمَرَ.|وَقَفَ الصَّقْرُ فَوْقَ الْغُصْنِ.',
@@ -3524,6 +3725,7 @@ function renderPlans(root){
  card.append(el('p',{text:planStatus(state)+' | ⭐ '+p.sessions.length+' من '+PLAN_LIMIT+' | أيام متتالية: '+planStreak(p)}));
  if(!r.teacher&&AR_DIGITAL.includes(p.id)){let cycle=getCompletedCycle(p);if(cycle?.at(-1)?.final){let summary=summarizeArabicPlan(p,cycle);if(meetsCertificate(summary)){let b=el('button',{cls:'btn secondary',text:'عرض شهادة الإكمال'});b.onclick=()=>certHTML(card,rec,summary);card.append(b);}}}
  if(state==='done'){var last=p.sessions.at(-1);card.append(el('p',{text:last.total?Math.round(100*last.correct/last.total)+'٪ في الفحص الختامي':'لم يُقَس الفحص الختامي'}));if(last.total&&last.correct/last.total>=PLAN_END&&!r.teacher){var re=el('button',{cls:'btn',text:'إعادة قياس المهارة'});re.onclick=()=>startPlanRemeasure(rec,p);card.append(re);}else if(!last.total||last.correct/last.total<PLAN_END){card.append(el('p',{text:'يُوصى بتكرار الخطة مع المعلم.'}));}return;}
+ if(!r.teacher&&state==='active')optionalSharedPractice(card,p);
  if(state!=='active'||r.teacher){card.append(el('p',{cls:'note',text:r.teacher?'وضع المعلم للمتابعة والطباعة.':state==='paused'?'الخطة متوقفة حتى يستأنفها المعلم.':'ستتاح الجلسة بعد تفعيل الخطة.'}));return;}
  if(data.lastDay===today){card.append(el('p',{text:'أَكْمَلْتَ جَلْسَةَ الْيَوْمِ. عُدْ غَدًا.'}));return;}
  var start=el('button',{cls:'btn big',text:'اِبْدَأْ جَلْسَةَ الْيَوْمِ'}),body=el('div',{cls:'plan-body'});card.append(start,body);
@@ -3532,7 +3734,7 @@ function renderPlans(root){
 function cardJourney(node){return node.closest('.plan-card')?.querySelector('.journey');}
 function runPlanSession(host,rec,p,day){
  var started=Date.now(),today=dayKey(),m=planMaterial(p,day,false),final=day===PLAN_LIMIT,allItems=Object.values(p.archive||{}),lookup=Object.fromEntries(allItems.map(x=>[x.key,x]));
- if(day>=16&&day<20&&p.id.endsWith('_vocab')){var unmastered=allItems.filter(x=>p.items[x.key]?.good<2),pool=unmastered.length?unmastered:allItems;pool=pool.slice().sort((a,b)=>(p.items[a.key]?.last||'').localeCompare(p.items[b.key]?.last||''));if(pool.length)m={cards:[],list:pool.slice(0,5).map(x=>x.recall?{...x.recall,key:x.key}:x)};}
+ if(day>=16&&day<20&&p.id.endsWith('_vocab')){var unmastered=allItems.filter(x=>p.items[x.key]?.good<2),pool=unmastered.length?unmastered:allItems;pool=pool.slice().sort((a,b)=>(p.items[a.key]?.last||'').localeCompare(p.items[b.key]?.last||''));if(pool.length)m={cards:[],list:[...sharedPlanExercises(p,day),...pool.slice(0,5).map(x=>x.recall?{...x.recall,key:x.key}:x)]};}
  if(!final)m.list.forEach(x=>{if(!lookup[x.key])lookup[x.key]=x;});
  var review=dueItems(p,today).map(id=>lookup[id]).filter(Boolean).slice(0,5),extraQuick=p.id.endsWith('_read')&&!final?Object.values(lookup).filter(x=>!m.list.some(y=>y.key===x.key)&&!review.some(y=>y.key===x.key)).slice(-5):[],quickPool=[...m.list,...extraQuick],quiz=final?planFinalItems(p,lookup):Array.from({length:5},(_,i)=>quickPool[i%quickPool.length]);if(!quiz.length||quiz.some(x=>!x)){host.append(el('p',{text:'لم يُستكمل محتوى هذه الجلسة بعد.'}));return;}
  if(final&&quiz.length<10){host.append(el('p',{text:'الفحص الختامي غير متاح لهذا النموذج؛ يلزم استكمال بنك الأسئلة المستقلة.'}));return;}
@@ -3598,6 +3800,7 @@ function validAssessmentState(x,k){
  if(k.type==='speed'){
   if(x.speedMode!=='minute'||x.speedPool!=='basic-v1'||x.pending!=null||x.rounds&&(!Array.isArray(x.rounds)||x.rounds.length>3||!x.rounds.every(roundRow)||x.rounds.length===3&&x.rounds.some(r=>r.seconds!==60))||x.speedSeen&&(!Array.isArray(x.speedSeen)||!x.speedSeen.every(a=>sized(a,1,100))))return false;
   if(x.speedRound){if(x.rounds?.length>=3||x.rounds?.length&&x.rounds.some(r=>r.seconds!==x.speedRound.seconds))return false;let a=x.speedRound,q=a?.question,m=typeof q?.q==='string'&&q.q.match(/^(\d{1,2}) ([+−×÷]) (\d{1,2}) = \?$/);if(!roundRow(a)||!whole(a.answered,a.correct,6000)||!whole(a.deadline,1,Date.now()+86400000)||!whole(a.questionAt,1,a.deadline)||!Array.isArray(a.seen)||!a.seen.every(a=>sized(a,1,100))||!m)return false;let y=+m[1],z=+m[3];if(q.answer!==({'+':y+z,'−':y-z,'×':y*z,'÷':y/z}[m[2]]))return false;}
+ }else if(x.recovery!=null){if(k.type==='aloud'||!validateRecovery(x,k))return false;
  }else if(x.readPlacement!=null){if(k.type!=='read'||!readPendingValid(x,k))return false;
  }else if(x.pending){let q=x.pending;
   if(!plainObj(q)||!sized(q.id,1,160))return false;
@@ -4007,6 +4210,7 @@ function renderTeacher(root){
   row.appendChild(fl);row.appendChild(fi);
   card.appendChild(row);
 
+  renderSubjectCodeReader(card);
   renderArabicTeacher(card);
   var store=teacherStore();
   var ids=Object.keys(store);
@@ -4112,10 +4316,11 @@ window.addEventListener('DOMContentLoaded',function(){
   if(page==='plan')try{planRoute=JSON.parse(sessionStorage.getItem('razi_v13_plan_route')||'null');if(planRoute){if(!planRoute.teacher&&planRoute.session){session=planRoute.session;loadProg();}screen='plan';if(new URLSearchParams(location.search).get('print')==='1'&&!planRoute.print)planRoute.print=true;}}catch(e){}
   if(page!=='index'&&page!=='plan')try{
     var route=JSON.parse(sessionStorage.getItem('razi_v13_route')||'null');
+    if(route?.subject&&subjectTitles[route.subject])chosenSubject=route.subject;
     if(route&&route.page===page){
       session=route.session;if(session)loadProg();
       if(page==='test'&&session&&route.extra?.remeasure){resumePlanRemeasure(route.extra.remeasure);}
-      if(page==='test'&&session&&!route.extra?.remeasure&&skillById(route.extra)&&(skillState(route.extra).status==='active'||route.extra==='math_speed'&&skillState(route.extra).status==='done')){testCtx={skill:skillById(route.extra),st:skillState(route.extra)};screen='test';}
+      if(page==='test'&&session&&!route.extra?.remeasure&&skillById(route.extra)&&skillById(route.extra).type!=='aloud'&&(skillState(route.extra).status==='active'||route.extra==='math_speed'&&skillState(route.extra).status==='done')){testCtx={skill:skillById(route.extra),st:skillState(route.extra)};screen='test';}
       if(page==='report'&&['teacher','results'].includes(route.view)&&(route.view==='teacher'||session)){screen=route.view;if(route.extra?.profile&&route.extra.teacher===(route.view==='teacher')){selectedReport=route.extra.profile;screen='report';}} 
     }
   }catch(e){}
@@ -4126,7 +4331,7 @@ var selectedReport=null;
 function drawProfile(root, rec, source){
  var panel=el('div',{cls:'main-card report-page'}),grade=gradeOf(rec.c),sum=attainment(rec);
  var action=el('div',{cls:'report-actions'}), back=el('button',{cls:'btn secondary',text:'رجوع'}),print=el('button',{cls:'btn',text:'طباعة A4 / حفظ PDF'});
- back.onclick=()=>{screen=source;render();};print.onclick=()=>window.print();action.append(back,print);panel.append(action);
+ back.onclick=()=>{screen=source==='results'&&chosenSubject?'subjectResult':source;render();};print.onclick=()=>window.print();action.append(back,print);panel.append(action);
  panel.append(el('h2',{text:'تقرير الطالب | منصة ردم الفاقد التعليمي'}),el('p',{cls:'report-meta'},el('bdi',{text:rec.n}),' | الصف ',el('bdi',{dir:'ltr',text:rec.c}),' | ',el('bdi',{dir:'ltr',text:rec.i}),' | ',el('bdi',{dir:'ltr',text:rec.d})),el('p',{cls:'note',text:gradeGuide(grade)}));
  panel.append(el('p',{cls:'report-meta',text:sum.total?'أقل من المتوقع: '+(sum.total-sum.met)+' من '+sum.total+' مهارة مقاسة':'لا توجد مهارات قابلة للتصنيف على السلم الحالي'}));
  var groups=el('div',{cls:'report-groups'});GROUPS.forEach(g=>{var rs=SKILLS.filter(k=>k.group===g.id).map(k=>raziRank(rec.s[k.id],grade,rec.r,rec.m?.[k.id]?.e)).filter(r=>r!==null);groups.append(el('div',{text:g.name+': '+(rs.length?rs.filter(r=>r>=2).length+' من '+rs.length+' حققت المتوقع':'لا نتائج مقارنة')}));});panel.append(groups,skillBreakdown(rec.s,grade,rec.r,rec.m));
