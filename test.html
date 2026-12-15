@@ -609,16 +609,41 @@ function pinReadBank(st){
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='gate';
+var progStorageKey=null,progStorageRaw=null,progWriteIssue='',progRecoveryPending=false,progInvalidStored=false;
 function progKey(){return 'razi_prog_v13_'+session.sid;}
 function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{},assessmentRule:'first-error'};});p.skills.math_speed.speedMode='minute';p.skills.math_speed.speedPool='basic-v1';return p;}
-function saveProg(){try{localStorage.setItem(progKey(),JSON.stringify(prog));}catch(e){}}
-function loadProg(){
-  try{
-    var saved=localStorage.getItem(progKey());
-    if(saved){prog=JSON.parse(saved);var old=prog.skills.math_speed;if(old?.speedRound?.countVersion===1)old.speedRound.interrupted=true;if(old&&(old.speedMode!=='minute'||old.speedPool!=='basic-v1')){if(old.speedMode==='minute')prog.legacyMinuteMathSpeed=old;else prog.legacyMathSpeed=old;prog.skills.math_speed=freshProg().skills.math_speed;prog.skills.math_speed.speedMode='minute';saveProg();}else if(reconcileMinuteMath(old)||old?.speedRound?.countVersion===1)saveProg();return true;}
-
-  }catch(e){}
-  prog=freshProg();return false;
+// Never replace progress with a stale snapshot from another open assessment view.
+function saveProg(){
+ const key=progKey();
+ if(progInvalidStored){progWriteIssue='unreadable';finalShowProgressNotice();return false;}
+ try{
+  if(progStorageKey!==key||localStorage.getItem(key)!==progStorageRaw){
+   progWriteIssue='changed';finalShowProgressNotice();
+   if(!progRecoveryPending){progRecoveryPending=true;queueMicrotask(()=>{progRecoveryPending=false;if(session&&progKey()===key)finalReloadStudentProgress('changed',true);});}
+   return false;
+  }
+  const data=JSON.stringify(prog);if(data!==progStorageRaw)localStorage.setItem(key,data);progStorageRaw=data;
+  if(progWriteIssue==='io'){progWriteIssue='';finalShowProgressNotice();}
+  return true;
+ }catch(e){progWriteIssue='io';finalShowProgressNotice();return false;}
+}
+function loadProg(resumeSpeed=false){
+ const key=progKey();progStorageKey=key;progStorageRaw=null;progInvalidStored=false;progWriteIssue='';
+ try{progStorageRaw=localStorage.getItem(key);}catch(e){prog=freshProg();progWriteIssue='io';return false;}
+ if(progStorageRaw===null){prog=freshProg();return false;}
+ try{
+  const existing=JSON.parse(progStorageRaw);if(!existing||!existing.skills||typeof existing.skills!=='object'||Array.isArray(existing.skills))throw Error('invalid progress');
+  prog=existing;
+  // Older records may not know every skill. Add missing entries in memory, preserving existing evidence.
+  const defaults=freshProg().skills;for(const k of SKILLS){if(!Object.hasOwn(prog.skills,k.id))prog.skills[k.id]=defaults[k.id];else if(!prog.skills[k.id]||typeof prog.skills[k.id]!=='object'||Array.isArray(prog.skills[k.id]))throw Error('invalid skill');}
+  const old=prog.skills.math_speed;let changed=false;
+  if(resumeSpeed&&old.speedRound?.countVersion===1&&!old.speedRound.interrupted){old.speedRound.interrupted=true;changed=true;}
+  if(old.speedMode!=='minute'||old.speedPool!=='basic-v1'){
+   if(old.speedMode==='minute')prog.legacyMinuteMathSpeed=old;else prog.legacyMathSpeed=old;
+   prog.skills.math_speed=defaults.math_speed;changed=true;
+  }else if(reconcileMinuteMath(old))changed=true;
+  if(changed)saveProg();return true;
+ }catch(e){prog=freshProg();progInvalidStored=true;progWriteIssue='unreadable';return false;}
 }
 function skillState(id){return prog.skills[id];}
 function allDone(){return SKILLS.every(function(k){var s=prog.skills[k.id];return s.status==='done'||s.status==='skipped';});}
@@ -729,6 +754,8 @@ function render(){
   else if(screen==='results')finalStudentResult(root);
   else if(screen==='subjectResult')finalStudentResult(root);
   else if(screen==='teacher'||screen==='report'){if(finalTeacherOn())finalTeacherReport(root);else{screen='teacherGate';finalGate(root);}}
+  finalRememberStudentView();
+  finalShowProgressNotice();
   finalWesternize(root);
   window.scrollTo(0,0);
 }
@@ -823,6 +850,7 @@ function go(page, view, extra){
 var testCtx=null;
 
 function startSkill(skillId){
+  if(progInvalidStored||progWriteIssue==='io'){finalShowProgressNotice();return;}
   var st=skillState(skillId);
   var k=skillById(skillId);
   if(!k||k.type==='aloud')return;
