@@ -24,3 +24,14 @@ const MORE_WORD=[
  ()=>{let a=rndRange(3,8),b=rndRange(2,5),d=a+b+2;return genPack('coloredProbability','في علبة '+a+' بطاقات زرقاء و'+b+' صفراء وبطاقتان خضراوان. اختيرت بطاقة واحدة عشوائيًا. ما احتمال ألّا تكون صفراء؟',fracStr(a+2,d),[fracStr(b,d),fracStr(a,d),fracStr(a+2,a+b),fracStr(2,d)]);}
 ];
 MORE_WORD.forEach((fn,i)=>WORD13[i].push(fn));
+
+// ENR-1: عائلات سياقية جديدة (L1-L3 بنى جمع/مقارنة/قياس، L8 متعدد الخطوات، L9 مساران متنافسان).
+const MORE_WORD2={
+ 0:[()=>{var a=rndRange(6,15),b=rndRange(2,a-2);return genPack('missingPart','كان مع سالم '+counted(a,'pen')+'. أعطى بعضها لأخيه، فبقي معه '+counted(b,'pen')+'. كم قلمًا أعطى أخاه؟',a-b,[a+b,b,a-b+1,a-2,a-b-1]);},
+    ()=>{var a=rndRange(4,10),b=rndRange(a+1,a+9);return genPack('compareMore','مع هند '+counted(a,'card')+'، ومع أخيها '+counted(b,'card')+'. بكم تزيد بطاقات أخيها عن بطاقات هند؟',b-a,[a+b,b,a,b-a+1]);}],
+ 1:[()=>{var a=rndRange(4,9),b=rndRange(4,9),c=rndRange(3,9);return genPack('joinThree','قرأت هند '+a+' صفحات صباحًا، و'+b+' صفحات مساءً، وبقي عليها '+c+' صفحات. كم صفحة في الكتاب كله؟',a+b+c,[a+b,a+b+c-1,a+b+c+1,a+c,b+c]);}],
+ 2:[()=>{var b=rndRange(2,6),q=rndRange(3,9);return genPack('measureDivision','شريط طوله '+(b*q)+' سنتيمترًا. قُطّع إلى قطع متساوية طول كل منها '+b+' سنتيمترات. كم قطعة نتجت؟',q,[b,b*q,q+1,q-1]);}],
+ 7:[()=>{var p=rndRange(3,9),d=rndRange(8,15),m=rndRange(2,3),n=rndRange(2,3);var spent=p*m+d*n;if(spent>=100){d=6;spent=p*m+d*n;}return genPack('purchaseChange','سعر القلم '+p+' دراهم، وسعر الدفتر '+d+' درهمًا. اشترت هند '+m+' أقلام و'+n+' دفاتر، ودفعت ورقة من فئة 100 درهم. كم بقي معها من الدراهم؟',100-spent,[spent,100-spent+10,100-spent-10,100-p*m,100-d*n]);}],
+ 8:[()=>{var x=rndRange(4,10),b=rndRange(3,6),dc=rndRange(1,b-1),f=(b-dc)*x;return genPack('equalCost','تتقاضى المطبعة الأولى رسمًا ثابتًا '+f+' درهمًا و'+dc+' درهم عن كل صفحة، بينما تتقاضى الثانية '+b+' دراهم عن كل صفحة بلا رسم ثابت. عند أي عدد من الصفحات تتساوى الكلفتان؟',x,[f,x+1,x-1,f+b,b*x]);}]
+};
+Object.keys(MORE_WORD2).forEach(i=>WORD13[i].push(...MORE_WORD2[i]));

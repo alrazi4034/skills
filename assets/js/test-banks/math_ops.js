@@ -32,3 +32,11 @@ var OPS13=[
  [()=>{var a=rndRange(3,9),b=rndRange(4,9),c=rndRange(2,12),v=a*b-c;return genPack('signedProduct8','(−'+a+') × (−'+b+') − '+c+' = ?',v,[-a*b-c,a*b+c,a*(b-c),-v]);},levelEightPowers,()=>{var a=rndRange(2,7),b=rndRange(3,8),x=rndRange(2,9),v=a*x*x-b;return genPack('evaluate8','إذا كانت قيمة x = '+x+'، فما قيمة '+a+'x² − '+b+'؟',v,[a*x-b,(a*x)**2-b,a*x*x+b,a*(x*x-b)]);},()=>{var a=rndRange(2,6),b=rndRange(3,9),k=rndRange(3,7),c=rndRange(2,5),v=b*k-c;return genPack('ratioThenDifference8','إذا كان x/'+b+' = '+frac(a*k,a)+'، فما قيمة x − '+c+'؟',v,[b*k,b*k+c,a*k-c,b+k-c,b*k+1]);}],
  [()=>{var a=rndRange(2,8),b=rndRange(2,9),x=rndRange(3,11),n=a*x+b;return genPack('linear','حلّ المعادلة: '+a+'x + '+b+' = '+n+'.',x,[x+b,x-b,x+1,x-1,a*x]);},()=>{var a=rndRange(4,15);return genPack('sqrt','√'+(a*a)+' = ?',a,[a*a,2*a,a+1,-a]);},()=>{var d=rndRange(3,9),n=rndRange(1,d-1),k=rndRange(2,5);return genPack('rational',frac(n,d)+' ÷ '+k+' = ?',fracStr(n,d*k),[fracStr(n*k,d),fracStr(d*k,n),fracStr(n,d+k),fracStr(n,d)]);}]
 ];
+
+// ENR-1: توسيع عائلات المستوى 9 بنفس مهارات الروبرك (معادلة خطية، جذور تربيعية، أعداد نسبية).
+const MORE_OPS9=[
+ ()=>{var a=rndRange(2,8),x=rndRange(2,9),b=rndRange(1,12),c=a*x+b;return genPack('linearSubtract9','حلّ المعادلة: '+c+' − '+a+'x = '+b+'.',x,[x+1,x-1,c-b,a+b]);},
+ ()=>{var a=rndRange(2,12),b=rndRange(2,12);return genPack('sqrtSum9','√'+(a*a)+' + √'+(b*b)+' = ?',a+b,[a*a+b*b,a*b,Math.abs(a-b),a+b+2]);},
+ ()=>{var k=rndRange(2,9),d=rndRange(2,9);return genPack('unitFractionDivision9',k+' ÷ '+frac(1,d)+' = ?',k*d,[k+d,k*d-d,k*d+d,Math.max(1,Math.round(k/d))]);}
+];
+MORE_OPS9.forEach(fn=>OPS13[8].push(fn));
