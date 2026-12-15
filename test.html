@@ -257,6 +257,31 @@ body[data-ui=student] .subject-choice{grid-template-columns:48px minmax(0,1fr) 1
 body[data-ui=student] .position-card{border-color:#c9dedb;background:linear-gradient(110deg,#f1f9f7,#f0f6fc);border-radius:16px}body[data-ui=student] .position-title{color:#264d58}body[data-ui=student] :is(.q-text,.opt){line-height:1.65}body[data-ui=student] .opt{min-height:48px;border-radius:13px}body[data-ui=student] .passage{border-radius:15px}
 .student-result-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:.5rem;margin:.9rem 0;padding:0}.student-result-steps li{display:flex;align-items:center;gap:.45rem;min-height:58px;padding:.52rem;border-radius:12px;background:#edf7f5;color:#214f57;font-size:.9rem;line-height:1.3}.student-result-steps li>span{border-radius:50%;flex:none;width:1.45rem;height:1.45rem;background:#cfe9e2;display:grid;place-items:center;color:#1b5349;font-weight:800}.final-student-result .subject-result-code{min-height:84px;font-size:clamp(.82rem,3vw,.95rem);overflow-wrap:anywhere}.final-student-result button,.final-student-result a.btn{margin-block:.3rem}.assessment-student-summary .assessment-profile-skill{background:#f8fbfa;border-radius:14px}
 @media(max-width:520px){body[data-ui=student] .main-card{padding:15px}body[data-ui=student] .topbar{padding-inline:64px 20px;text-align:start}body[data-ui=student] .topbar .platform-school-logo{right:11px;width:42px;top:24px}.student-result-steps{grid-template-columns:1fr;gap:.35rem}.student-result-steps li{min-height:37px}.student-entry-card .assessment-login-links{gap:.35rem}.student-entry-card .assessment-login-links a{padding-block:.45rem}}
+/* Local policy teacher views and independent print shell */
+.assessment-a4{display:none}.assessment-tabs{display:flex;gap:.5rem;padding:.28rem;margin:.7rem 0;background:#e9f3ee;border:1px solid #d5e7df;border-radius:.8rem}.assessment-tabs .assessment-tab{min-height:44px;flex:1;box-shadow:none;color:#234b43;background:transparent;border:1px solid transparent;border-radius:.6rem}.assessment-tabs .assessment-tab[aria-pressed=true]{background:#155c4e;color:white;font-weight:800}.assessment-tabs .assessment-tab:focus-visible,.assessment-open-student:focus-visible{outline:3px solid #176e99;outline-offset:2px}
+.assessment-report:not(.assessment-individual-mode) .assessment-lenses{grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}.assessment-local-caption{margin:.32rem 0;color:#31534c}.assessment-filter-rule{border-inline-start:3px solid #a9cabc;padding-inline-start:.65rem}.assessment-classes{margin-top:1.15rem}.assessment-classes-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}.assessment-register-count{padding:.28rem .65rem;border-radius:30px;background:#e7f4ee;color:#1b5d4b;font-weight:700;font-size:.8rem}.assessment-search-label input{display:block;max-width:24rem;margin-top:.35rem;min-height:44px;width:100%;border:1px solid #bdd3c8;border-radius:8px;padding:.55rem;font:inherit}.assessment-empty{border:1px dashed #bed5ca;padding:1rem;border-radius:.8rem;background:#f3f9f6;color:#345f54}.assessment-class-table{width:100%;table-layout:fixed}.assessment-class-table th:first-child{width:23%}.assessment-class-table th:last-child{width:14%}.assessment-class-table tbody th small{color:#3a5c53;display:block;font-weight:400;margin-top:.23rem}.assessment-class-table th,.assessment-class-table td{vertical-align:top;overflow-wrap:anywhere}.assessment-class-table tr:nth-child(2n){background:#f6faf8}.assessment-class-table .assessment-open-student{border-width:1px;font-size:.8rem;min-height:42px;padding:.4rem .5rem;width:100%;line-height:1.3}.assessment-rating-box{display:grid;justify-items:start;gap:.27rem}.assessment-rating-box small{font-size:.77rem;line-height:1.45;color:#354d47}.assessment-rating{display:inline-block;padding:.24em .55em;border-radius:.55rem;border:1px solid transparent;font-size:.85em;font-weight:750;line-height:1.4}.assessment-rank-0{background:#fcedea;color:#7d2920;border-color:#efccc5}.assessment-rank-1{background:#fff3d9;color:#69450e;border-color:#ecd5a6}.assessment-rank-2{background:#e6f4f0;color:#155c4c;border-color:#bedfd6}.assessment-rank-3{background:#e6eefb;color:#224c74;border-color:#c6d8ed}.assessment-evidence-incomplete,.assessment-evidence-none,.assessment-evidence-older{background:#eef1f3;color:#364653;border-color:#dce2e6}.assessment-evidence-conflict{background:#f6eaf5;color:#6f305f;border-color:#e7cce3}.assessment-subject-overall{display:flex;align-items:start;gap:.65rem;flex-wrap:wrap;padding:.35rem 0}.assessment-subject-overall .note{margin:0}.assessment-back-classes{margin-block:.36rem}
+@media(max-width:670px){.assessment-class-table-wrap{overflow:visible}.assessment-class-table tr{margin-block:.55rem;padding:.6rem}.assessment-class-table td{min-width:0!important}.assessment-class-table .assessment-open-student{width:auto;min-height:44px}.assessment-class-table th:first-child,.assessment-class-table th:last-child{width:auto}.assessment-classes-head{align-items:start}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body:has(.assessment-individual-mode){background:#fff!important;margin:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body:has(.assessment-individual-mode) #app{margin:0!important;padding:0!important;max-width:none!important}
+ .assessment-individual-mode{margin:0!important;padding:0!important;max-width:none!important;border:0!important;box-shadow:none!important}
+ .assessment-individual-mode>:not(.assessment-a4){display:none!important}.assessment-tabs,.assessment-local-caption{display:none!important}
+ .assessment-a4{display:block;color:#172c28;font:9pt/1.37 Tahoma,Arial,sans-serif;text-align:start;overflow-wrap:anywhere;break-inside:avoid}
+ .assessment-a4-head{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:center;border-block-end:1.2pt solid #186759;padding:0 0 3mm;margin:0 0 3mm}
+ .assessment-a4-head h1{font-size:18pt;line-height:1.15;margin:1mm 0 0;color:#154e43}.assessment-a4-head aside{background:#eef7f2;border-radius:2mm;padding:2mm 3mm}.assessment-a4-head aside strong{font-size:11pt}.assessment-a4-head p{margin:0}
+ .assessment-a4-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.7pt;line-height:1.38;margin:0}
+ .assessment-a4-table th,.assessment-a4-table td{border:.55pt solid #bdd4cc;text-align:start;padding:1.4mm 1.65mm;vertical-align:middle}.assessment-a4-table thead th{background:#155c4e;color:#fff}.assessment-a4-table tbody tr:not(.assessment-a4-subject):nth-child(even){background:#f8fbfa}
+ .assessment-a4-subject th{background:#e5f2eb}.assessment-a4-subject div{display:flex;align-items:center;gap:2mm 4mm;flex-wrap:wrap}.assessment-a4-subject small{margin-inline-start:auto;font-weight:400}.assessment-a4-table .assessment-rating{font-size:8.15pt;padding:.15em .4em}.assessment-a4-subject strong{font-size:9.5pt}
+ .assessment-print-gap{display:grid;gap:1mm;justify-items:center}.assessment-print-track{display:block;position:relative;height:1.5pt;width:88%;background:#77998f;border-radius:3pt;margin:1mm 0}.assessment-print-track i{position:absolute;top:50%;width:4.5pt;height:4.5pt;transform:translate(-50%,-50%);background:#1b6958;border-radius:50%;border:.5pt solid #fff}.assessment-print-track i.assessment-print-target{background:#fff;border:1pt solid #355b75;border-radius:0;transform:translate(-50%,-50%) rotate(45deg);width:6.5pt;height:6.5pt}
+ .assessment-a4-speed,.assessment-a4-next{font-size:8.8pt;background:#f0f7f3;border-inline-start:2.3pt solid #569581;padding:1.6mm 2.3mm;margin-top:2.4mm;break-inside:avoid}.assessment-a4-next h2{font-size:11pt;color:#20584b;margin:0 0 1mm}.assessment-a4-next p{margin:0 0 .85mm}.assessment-a4-foot{font-size:8pt;color:#3d5550;margin-top:2.2mm}.assessment-a4-foot p{margin:.8mm 0}
+}
+.assessment-subject-profile .assessment-grid td.assessment-objective-cell{vertical-align:top}.assessment-skill-objective{min-width:0;text-align:start;line-height:1.4}.assessment-skill-objective p{margin:.25rem 0}.assessment-objective-kind{font-size:.77rem;font-weight:750;color:#23594b;background:#e6f3ed;padding:.18rem .35rem;border-radius:.3rem;display:inline-block}
+@media(max-width:670px){.assessment-grid td.assessment-objective-cell{grid-column:1/-1;min-width:0!important}}
+@media print{.assessment-a4-objective{display:grid;gap:.25mm;line-height:1.28;font-size:8.1pt}.assessment-a4-objective strong{font-size:8.4pt;color:#193c33}.assessment-a4-speed-goal{margin:.7mm 0 0}.assessment-a4-table th,.assessment-a4-table td{padding:1.15mm 1.35mm}}
+.assessment-objective-bullets{padding-inline-start:1rem;margin:.3rem 0 0}.assessment-objective-bullets li{margin:.22rem 0}.assessment-objective-bullets li::marker{color:#2d7864}
+@media print{.assessment-a4-objective{display:block;margin:0;padding-inline-start:2.7mm}.assessment-a4-objective li{margin:0 0 .25mm}.assessment-a4-objective li::marker{color:#226b57}.assessment-a4-table th,.assessment-a4-table td{padding:.95mm 1.3mm}.assessment-a4-speed .assessment-a4-objective{margin-top:.6mm}.assessment-a4-objective li:last-child{margin-bottom:0}}
+@media print{.assessment-print-review{font-size:8pt;line-height:1.2;margin:1.3mm 0 0;color:#684831}.assessment-a4-table th,.assessment-a4-table td{padding:.85mm 1.25mm}}
 
 </style>
 <style>
@@ -314,7 +339,7 @@ body[data-ui=student] .position-card{border-color:#c9dedb;background:linear-grad
   <div class="logos">
   </div>
   <h1>منصة تقييم المهارات الأساسية</h1>
-  <p>نقيس المهارات، ونحدّد أولويات الدعم</p>
+  <p>من تقييم المهارات إلى خطة دعم واضحة</p>
 </div>
 <div class="wrap" id="app"></div>
 <script src="students.js"></script>
@@ -552,12 +577,12 @@ var GROUPS=[
   {id:'math',name:'مهارات الحساب'}
 ];
 var SKILLS=[
-  {id:'ar_read',group:'ar',name:'فهم النص المقروء',type:'read',lang:'ar'},
+  {id:'ar_read',group:'ar',name:'الفهم والاستيعاب',type:'read',lang:'ar'},
   {id:'ar_aloud',group:'ar',name:'القراءة الجهرية',type:'aloud',lang:'ar'},
   {id:'ar_dict',group:'ar',name:'الإملاء والكتابة من السماع',type:'dict',lang:'ar'},
   {id:'ar_listen',group:'ar',name:'فهم المسموع',type:'listen',lang:'ar'},
   {id:'ar_vocab',group:'ar',name:'المفردات: المرادفات والأضداد',type:'vocab',lang:'ar'},
-  {id:'en_read',group:'en',name:'فهم النص المقروء بالإنجليزية',type:'read',lang:'en'},
+  {id:'en_read',group:'en',name:'الفهم والاستيعاب بالإنجليزية',type:'read',lang:'en'},
   {id:'en_aloud',group:'en',name:'القراءة الجهرية بالإنجليزية',type:'aloud',lang:'en'},
   {id:'en_dict',group:'en',name:'الإملاء والكتابة من السماع بالإنجليزية',type:'dict',lang:'en'},
   {id:'en_listen',group:'en',name:'فهم المسموع بالإنجليزية',type:'listen',lang:'en'},
@@ -566,7 +591,7 @@ var SKILLS=[
   {id:'math_word',group:'math',name:'حلّ المسائل اللفظية',type:'mathword',lang:'ar'}
 ];
 var names=['الفهم والاستيعاب','القراءة الجهرية','الإملاء','الاستماع','المفردات'];
-var englishSkillNames=['Reading Comprehension','Reading Aloud','Dictation','Listening','Vocabulary'];
+var englishSkillNames=['الفهم والاستيعاب بالإنجليزية','Reading Aloud','Dictation','Listening','Vocabulary'];
 var descriptions=['قراءة نص واختيار إجابته','قراءة جملة بالميكروفون','كتابة الحرف أو النص المسموع','الاستماع إلى نص وفهمه','فهم معنى الكلمة أو ضدها'];
 SKILLS.forEach(function(k,i){if(i<10){k.name=i>=5?englishSkillNames[i%5]:names[i%5];k.desc=descriptions[i%5];}else{k.name=i===10?'الأعداد والعمليات':'المسائل الكلامية';k.desc=i===10?'فهم الأعداد وإجراء العمليات':'اختيار العملية المناسبة لحل مسألة';}});
 SKILLS.push({id:'math_speed',group:'math',name:'سرعة الحساب',desc:'كم مسألة تحلّ بشكل صحيح في دقيقة؟',type:'speed',lang:'ar'});
@@ -590,7 +615,7 @@ function saveProg(){try{localStorage.setItem(progKey(),JSON.stringify(prog));}ca
 function loadProg(){
   try{
     var saved=localStorage.getItem(progKey());
-    if(saved){prog=JSON.parse(saved);var old=prog.skills.math_speed;if(old&&(old.speedMode!=='minute'||old.speedPool!=='basic-v1')){if(old.speedMode==='minute')prog.legacyMinuteMathSpeed=old;else prog.legacyMathSpeed=old;prog.skills.math_speed=freshProg().skills.math_speed;prog.skills.math_speed.speedMode='minute';saveProg();}else if(reconcileMinuteMath(old))saveProg();return true;}
+    if(saved){prog=JSON.parse(saved);var old=prog.skills.math_speed;if(old?.speedRound?.countVersion===1)old.speedRound.interrupted=true;if(old&&(old.speedMode!=='minute'||old.speedPool!=='basic-v1')){if(old.speedMode==='minute')prog.legacyMinuteMathSpeed=old;else prog.legacyMathSpeed=old;prog.skills.math_speed=freshProg().skills.math_speed;prog.skills.math_speed.speedMode='minute';saveProg();}else if(reconcileMinuteMath(old)||old?.speedRound?.countVersion===1)saveProg();return true;}
 
   }catch(e){}
   prog=freshProg();return false;
@@ -630,7 +655,7 @@ function resultPayload(){
   if(reconcileMinuteMath(prog.skills.math_speed))saveProg();
   var s={};SKILLS.forEach(function(k){var st=prog.skills[k.id];s[k.id]=st.status==='skipped'?'s':st.status==='done'?(st.achieved||0):null;});
   var meta={};SKILLS.forEach(function(k){var st=prog.skills[k.id],logs=st.log||[],sp=logs.filter(x=>x.ok);meta[k.id]={e:st.errors9,h:st.rush||0,dict:logs.filter(x=>!x.ok&&x.rule).reduce((acc,x)=>(acc[x.rule]=(acc[x.rule]||0)+1,acc),{}),ms:k.type==='speed'&&sp.length?Math.round(sp.reduce((sum,x)=>sum+x.ms,0)/sp.length):null};});
-  meta.math_speed={mode:'minute',pool:'basic-v1',rounds:(prog.skills.math_speed.rounds||[]).map(x=>({correct:x.correct,seconds:x.seconds}))};
+  meta.math_speed={mode:'minute',pool:'basic-v1',rounds:(prog.skills.math_speed.rounds||[]).map(minuteCanonicalRound)};
   s.math_speed=prog.skills.math_speed.status==='skipped'?'s':null;
   return {v:1,r:13,m:meta,c:session.cls,n:session.name,i:session.sid,d:new Date().toISOString().slice(0,10),s:s};
 }
@@ -704,6 +729,7 @@ function render(){
   else if(screen==='results')finalStudentResult(root);
   else if(screen==='subjectResult')finalStudentResult(root);
   else if(screen==='teacher'||screen==='report'){if(finalTeacherOn())finalTeacherReport(root);else{screen='teacherGate';finalGate(root);}}
+  finalWesternize(root);
   window.scrollTo(0,0);
 }
 
@@ -779,7 +805,7 @@ function renderHome(root){
  for(const k of skills){
   const st=prog.skills[k.id],enabled=st.status==='active'||k.type==='speed'&&st.status==='done';
   const caption=st.status==='skipped'?'تمّ التخطي':st.status==='done'?(k.type==='speed'?'محاولات مكتملة: '+(st.rounds?.length||0):'اكتمل القياس'):(st.recovery?.provisional?'مبدئي • مراجعة المعلّم':st.log?.length||st.pending?'جارٍ • المستوى '+st.lvl:'لم يبدأ');
-  const b=el(enabled?'button':'div',{cls:'subject-skill '+(enabled?'':'locked'),type:enabled?'button':null},el('strong',{text:k.name,lang:k.lang,dir:k.lang==='en'?'ltr':'rtl'}),el('span',{text:caption}));if(enabled)b.onclick=()=>startSkill(k.id);area.append(b);
+  const b=el(enabled?'button':'div',{cls:'subject-skill '+(enabled?'':'locked'),type:enabled?'button':null},el('strong',{text:k.name,lang:k.type==='read'?'ar':k.lang,dir:k.lang==='en'&&k.type!=='read'?'ltr':'rtl'}),el('span',{text:caption}));if(enabled)b.onclick=()=>startSkill(k.id);area.append(b);
  }
  card.append(area);
  if(typeof renderSubjectActions==='function')renderSubjectActions(card,chosenSubject);
@@ -824,7 +850,7 @@ function testHeader(card,skill,st){
   const row=el('ol',{cls:'position-track','aria-label':'خط المستويات من واحد إلى تسعة'});
   const reached=st.recovery?.confirmed??st.readPlacement?.confirmed??st.achieved;
   for(let i=1;i<=MAX_LEVEL;i++){
-   const item=el('li',{cls:'position-stop'+(i===st.lvl?' is-current':'')+(i<=reached?' is-confirmed':'')},el('i',{'aria-hidden':'true'}),el('bdi',{text:i.toLocaleString('ar-AE-u-nu-arab')}));
+   const item=el('li',{cls:'position-stop'+(i===st.lvl?' is-current':'')+(i<=reached?' is-confirmed':'')},el('i',{'aria-hidden':'true'}),el('bdi',{text:String(i)}));
    if(i===st.lvl)item.setAttribute('aria-current','step');row.append(item);
   }
   const callout=el('div',{cls:'position-callout'},el('p',{cls:'position-mode level-status',text:levelStatus(st)}));
@@ -885,6 +911,8 @@ function continueBtn(passed,answer,choice){
 }
 function renderTest(root){
   var skill=testCtx.skill,st=initMeasure(testCtx.st),card=el('div',{cls:'main-card'});root.appendChild(card);
+  // Replace only these retired, unanswered idioms when resuming a saved attempt.
+  if(skill.id==='en_vocab'&&['EN-VOC-V2-L7-06','EN-VOC-L9-02'].includes(st.pending?.id)){delete st.pending;saveProg();}
   testCtx.recorded=false;testCtx.usedRate=null;if(!knownTestBank(skill)){card.append(feedbackBox(null,'بنك هذا الاختبار غير متاح. لم تُسجّل نتيجة. أعد تحميل الصفحة أو راجع المعلّم.'),exitBtn());return;}if(skill.type==='read'&&!planRemeasure)pinReadBank(st);if(recoveryEligible(skill,st))recoveryState(st);if(skill.type==='speed'){renderSpeed(card,st);return;}testHeader(card,skill,st);
   if(recoveryEligible(skill,st)){showRecovery(card,skill,st);return;}
   if(readPlacementNew(skill,st)){renderReadPlacement(card,skill,st);return;}
@@ -906,11 +934,16 @@ function renderTest(root){
   else {var v=bankFor(skill)[st.lvl-1].find(x=>x.id===pending.id)||pending.variant;if(skill.type==='read')renderRead(card,skill,v);else if(skill.type==='listen')renderListen(card,skill,v,v.audio);else if(skill.type==='dict')renderDict(card,skill,v,v.audio);else if(skill.type==='aloud')renderAloud(card,skill,v.text);else renderMCQ(card,skill,v.q,shuffleOpts(v));}
   card.appendChild(exitBtn());
 }
+function minuteCanonicalRound(x){
+ const row={correct:x.correct,seconds:x.seconds};
+ if(x.countVersion===1&&Number.isInteger(x.submitted)&&x.submitted>=x.correct&&x.submitted<=6000&&typeof x.interrupted==='boolean')Object.assign(row,{countVersion:1,submitted:x.submitted,interrupted:x.interrupted});return row;
+}
+function finishMinuteRound(r){return minuteCanonicalRound({correct:r.correct,seconds:r.seconds,countVersion:r.countVersion,submitted:r.answered,interrupted:r.interrupted});}
 function reconcileMinuteMath(st){
  if(!st||st.speedMode!=='minute'||st.speedPool!=='basic-v1')return false;
  st.rounds=st.rounds||[];
  if(st.status==='active'&&(st.speedRound?.seconds===90||st.rounds.some(x=>x.seconds===90))){prog.retiredExtendedSpeed=structuredClone(st);st.rounds=[];delete st.speedRound;delete st.speedSeen;st.log=[];return true;}
- if(st.speedRound?.seconds===60&&Date.now()>=st.speedRound.deadline){if(st.rounds.length<3)st.rounds.push({correct:st.speedRound.correct,seconds:60});delete st.speedRound;st.status='done';return true;}
+ if(st.speedRound?.seconds===60&&Date.now()>=st.speedRound.deadline){if(st.rounds.length<3)st.rounds.push(finishMinuteRound(st.speedRound));delete st.speedRound;st.status='done';return true;}
  if(st.status==='active'&&st.rounds.length&&st.rounds.every(x=>x.seconds===60)){st.status='done';return true;}
  return false;
 }
@@ -919,9 +952,9 @@ function renderSpeed(card,st){
  st.speedMode='minute';st.rounds=st.rounds||[];
  if(reconcileMinuteMath(st))saveProg();
  var heading=el('h2',{text:'سرعة الحساب'}), summary=el('div',{cls:'speed-summary','aria-live':'polite'}), body=el('div',{cls:'speed-body'}),back=el('button',{cls:'btn ghost mt',text:'رجوع إلى المهارات'});
- card.append(heading,el('p',{cls:'note',text:'في كل محاولة: جمع وطرح وضرب وقسمة بأعداد صغيرة. مدة كل محاولة جديدة ٦٠ ثانية. تكفي محاولة واحدة، ويمكنك إعادة المحاولة مرتين. نتيجتك هي أعلى عدد من الإجابات الصحيحة في المحاولات المكتملة. الخطأ لا يخصم من العدد.'}),summary,body,back);
+ card.append(heading,el('p',{cls:'note',text:'في كل محاولة: جمع وطرح وضرب وقسمة بأعداد صغيرة. مدة كل محاولة جديدة 60 ثانية. تكفي محاولة واحدة، وتكرارها اختياري. يُسجَّل عدد الإجابات الصحيحة وإجمالي الإجابات المُرسلة والزمن. أجب بهدوء؛ لا تُطلب منك سرعة معيّنة.'}),summary,body,back);
  if(prog.retiredExtendedSpeed&&!st.rounds.length&&!st.speedRound)card.append(el('p',{cls:'note',text:'حُفظت بيانات المحاولات السابقة ذات الوقت الممتد في السجل المحلي. ابدأ محاولة جديدة مدتها دقيقة.'}));
- function home(){saveProg();screen='home';render();}
+ function home(){if(st.speedRound?.countVersion===1)st.speedRound.interrupted=true;saveProg();screen='home';render();}
  back.onclick=home;
  function scoreText(){
   summary.replaceChildren();
@@ -930,7 +963,7 @@ function renderSpeed(card,st){
  }
  function complete(){
   var r=st.speedRound;if(!r)return;
-  st.rounds.push({correct:r.correct,seconds:r.seconds});delete st.speedRound;
+  st.rounds.push(finishMinuteRound(r));delete st.speedRound;
   st.status='done';
   saveProg();render();
  }
@@ -945,14 +978,17 @@ function renderSpeed(card,st){
   var seconds=standard,start=el('button',{cls:'btn '+(st.rounds.length?'secondary':'big')+' mt speed-start'+(st.rounds.length?' big':''),text:['ابدأ المحاولة الأولى','ابدأ المحاولة الثانية (اختياري)','ابدأ المحاولة الثالثة (اختياري)'][st.rounds.length]});
   body.append(el('p',{text:'المحاولة '+(st.rounds.length+1)+' من 3 | '+seconds+' ثانية'}),start);
   if(st.rounds.length)back.textContent='اكتفِ بالمحاولات المكتملة';
-  start.onclick=()=>{if(st.speedRound||st.rounds.length>=3)return;st.speedRound={seconds:seconds,deadline:Date.now()+seconds*1000,correct:0,answered:0,seen:st.speedSeen||[]};st.speedSeen=st.speedRound.seen;next(st.speedRound);saveProg();render();};return;
+  start.onclick=()=>{if(st.speedRound||st.rounds.length>=3)return;st.speedRound={seconds:seconds,deadline:Date.now()+seconds*1000,correct:0,answered:0,countVersion:1,interrupted:false,seen:st.speedSeen||[]};st.speedSeen=st.speedRound.seen;next(st.speedRound);saveProg();render();};return;
  }
  if(Date.now()>=r.deadline){complete();return;}
  var meter=el('div',{cls:'speed-meter','aria-hidden':'true'},el('span')),time=el('div',{cls:'speed-time',role:'timer','aria-label':'الوقت المتبقي'}),q=el('p',{cls:'speed-question',dir:'ltr'}),form=el('form',{cls:'speed-form'}),inp=el('input',{inputmode:'numeric',type:'text',dir:'ltr',placeholder:'اكتب الناتج','aria-label':'الناتج',autocomplete:'off'}),submit=el('button',{type:'submit',cls:'btn',text:'إجابة'}),feedback=el('p',{cls:'note',role:'status'});
  form.append(inp,submit);body.append(el('p',{cls:'note',text:'المحاولة '+(st.rounds.length+1)+' من 3'}),time,meter,q,form,feedback);q.textContent=r.question.q;back.textContent='الرجوع إلى المهارات (الوقت يستمر)';
  var timer;
  function update(){var left=Math.max(0,r.deadline-Date.now()), sec=Math.ceil(left/1000);time.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');meter.firstChild.style.transform='scaleX('+(left/(1000*r.seconds))+')';if(left<=0){clearInterval(timer);complete();}}
- timer=setInterval(update,75);stopTestAudio=()=>clearInterval(timer);update();
+ function markInterrupted(){if(r.countVersion===1&&st.speedRound===r&&Date.now()<r.deadline){r.interrupted=true;saveProg();}}
+ function visibility(){if(document.visibilityState==='hidden')markInterrupted();}
+ document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',markInterrupted);
+ timer=setInterval(update,75);stopTestAudio=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',markInterrupted);};update();
  form.onsubmit=e=>{e.preventDefault();if(Date.now()>=r.deadline){update();return;}var v=inp.value.trim().replace(/[٠-٩۰-۹]/g,d=>'٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10);if(!/^-?\d+$/.test(v)){feedback.textContent='أدخل رقمًا صحيحًا.';return;}
   var now=Date.now();if(now>=r.deadline){update();return;}var ok=Number(v)===r.question.answer;r.answered++;if(ok)r.correct++;
   st.log.push({id:'MA-SPEED-BASIC-'+Math.abs(hashCode(r.question.q)).toString(36),lvl:null,answer:v,ok:ok,ms:Math.max(0,now-r.questionAt),rate:null,rushed:false,phase:'محاولة '+(st.rounds.length+1),rule:null});
@@ -1026,7 +1062,7 @@ function renderMCQ(card,skill,qText,pack,visual,line){
   card.appendChild(qb);
 }
 
-/* قياس فهم المقروء: نصوص ومستويات مستقلة لكل لغة */
+/* قياس الفهم والاستيعاب: نصوص ومستويات مستقلة لكل لغة */
 function readPlacementNew(skill,st){return skill.type==='read'&&!planRemeasure&&(st.readPlacement?.v===1||(!st.pending&&!st.log?.length&&!st.regular&&st.lvl===1&&!st.achieved));}
 function readPlacementState(st){return st.readPlacement||(st.readPlacement={v:1,mode:'route',direction:'initial',pair:[],usedTexts:{},confirmed:0});}
 function readBankSet(lang,st){
@@ -1085,7 +1121,7 @@ function renderReadPlacement(card,skill,st){
  const hist=planRemeasure?[]:previouslySeen(skill);
  const pending=st.pending||(st.pending=makeReadPending(st,skill.lang,hist));
  const p=pool?.find(x=>x.id===pending?.pid), q=p?.questions.find(x=>x.id===pending?.qid);
- if(!p||!q){delete st.pending;card.append(feedbackBox(null,'لم يُحمَّل بنك فهم المقروء أو لم تتوفر فقرة جديدة. لم تُحتسب إجابة. أعد تحميل الصفحة أو راجع المعلم.'),exitBtn());return;}
+ if(!p||!q){delete st.pending;card.append(feedbackBox(null,'لم يُحمَّل بنك الفهم والاستيعاب أو لم تتوفر فقرة جديدة. لم تُحتسب إجابة. أعد تحميل الصفحة أو راجع المعلم.'),exitBtn());return;}
  saveProg();
  const dir=skill.lang==='en'?'ltr':'rtl';
  const text=el('div',{cls:'passage'+(dir==='ltr'?' en':''),lang:skill.lang,dir});
