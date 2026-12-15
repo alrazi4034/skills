@@ -230,7 +230,7 @@ var SKILLS=[
   {id:'ar_dict',group:'ar',name:'الإملاء والكتابة من السماع',type:'dict',lang:'ar'},
   {id:'ar_listen',group:'ar',name:'فهم المسموع',type:'listen',lang:'ar'},
   {id:'ar_vocab',group:'ar',name:'المفردات: المرادفات والأضداد',type:'vocab',lang:'ar'},
-  {id:'en_read',group:'en',name:'الفهم والاستيعاب بالإنجليزية',type:'read',lang:'en'},
+  {id:'en_read',group:'en',name:'Reading Comprehension',type:'read',lang:'en'},
   {id:'en_aloud',group:'en',name:'القراءة الجهرية بالإنجليزية',type:'aloud',lang:'en'},
   {id:'en_dict',group:'en',name:'الإملاء والكتابة من السماع بالإنجليزية',type:'dict',lang:'en'},
   {id:'en_listen',group:'en',name:'فهم المسموع بالإنجليزية',type:'listen',lang:'en'},
@@ -403,7 +403,7 @@ function render(){
   stopTestAudio();stopTestAudio=function(){};
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
   document.body.dataset.ui=['login','home','test','results','subjectResult','subjectSummary'].includes(screen)?'student':'teacher';
-  var root=$('#app');root.innerHTML='';
+  var root=$('#app');root.innerHTML='';finalApplyLocale();
   if(screen==='gate'||screen==='teacherGate')finalGate(root);
   else if(screen==='login')renderLogin(root);
   else if(screen==='home')renderHome(root);
@@ -477,7 +477,7 @@ function subjectCompletion(id){const choices=liveAssessmentSkills(id);return cho
 function renderHome(root){
  if(reconcileMinuteMath(prog.skills.math_speed))saveProg();
  const card=el('main',{cls:'main-card subject-home'});
- const head=el('div',{cls:'test-head'},el('h2',{text:'أهلًا '+session.name}),el('span',{cls:'lvl-pill'},'الصف ',el('bdi',{dir:'ltr',text:session.cls})));card.append(head);root.append(card);
+ const head=el('div',{cls:'test-head'},el('h2',{},finalEnglish()?'Welcome, ':'أهلًا ',el('bdi',{dir:'auto',text:session.name})),el('span',{cls:'lvl-pill'},'الصف ',el('bdi',{dir:'ltr',text:session.cls})));card.append(head);root.append(card);
  if(!chosenSubject){
   card.append(el('h3',{text:'اختر مادة لتبدأ'}),el('p',{cls:'note',text:'يمكنك إكمال المادة لاحقًا من نفس المتصفّح.'}));
   const buttons=el('div',{cls:'subject-button-grid'});
@@ -491,7 +491,7 @@ function renderHome(root){
  for(const k of skills){
   const st=prog.skills[k.id],enabled=st.status==='active'||k.type==='speed'&&st.status==='done';
   const caption=st.status==='skipped'?'تمّ التخطي':st.status==='done'?(k.type==='speed'?'محاولات مكتملة: '+(st.rounds?.length||0):'اكتمل القياس'):(st.recovery?.provisional?'مبدئي • مراجعة المعلّم':st.log?.length||st.pending?'جارٍ • المستوى '+st.lvl:'لم يبدأ');
-  const b=el(enabled?'button':'div',{cls:'subject-skill '+(enabled?'':'locked'),type:enabled?'button':null},el('strong',{text:k.name,lang:k.type==='read'?'ar':k.lang,dir:k.lang==='en'&&k.type!=='read'?'ltr':'rtl'}),el('span',{text:caption}));if(enabled)b.onclick=()=>startSkill(k.id);area.append(b);
+  const b=el(enabled?'button':'div',{cls:'subject-skill '+(enabled?'':'locked'),type:enabled?'button':null},el('strong',{text:k.name,lang:k.lang,dir:k.lang==='en'?'ltr':'rtl'}),el('span',{text:caption}));if(enabled)b.onclick=()=>startSkill(k.id);area.append(b);
  }
  card.append(area);
  if(typeof renderSubjectActions==='function')renderSubjectActions(card,chosenSubject);
@@ -659,7 +659,8 @@ function renderSpeed(card,st){
  function scoreText(){
   summary.replaceChildren();
   if(!st.rounds.length){summary.textContent=st.speedRound?'المحاولة الأولى جارية.':'لم تبدأ أي محاولة بعد.';return;}
-  summary.textContent='عدد المحاولات المكتملة: '+st.rounds.length+'. يراجع المعلّم النتيجة عند استلام الكود.';
+  const last=st.rounds[st.rounds.length-1];
+  summary.append(el('p',{cls:'speed-last-result',text:'نتيجة المحاولة '+st.rounds.length}),el('p',{text:last.countVersion===1?'عدد الإجابات: '+last.submitted+' · الصحيحة: '+last.correct:'إجابات صحيحة: '+last.correct+'. إجمالي الإجابات غير مسجّل لهذه المحاولة القديمة.'}));
  }
  function complete(){
   var r=st.speedRound;if(!r)return;
@@ -1013,14 +1014,6 @@ function decodeSubjectCode(block){
   return {id,name,cls,out};
  }catch(e){return null;}
 }
-function renderSubjectCodeReader(host){
- const box=el('details',{cls:'group-card'},el('summary',{text:'قراءة كود نتيجة مادة (RAZI-S1)'}));
- const input=el('textarea',{cls:'subject-result-code',rows:6,placeholder:'ألصق الكود كاملًا مع سطور المدرسة والمادة والاسم والصف.','aria-label':'كود نتيجة مادة'});
- const output=el('div',{role:'status'}), button=el('button',{cls:'btn',text:'عرض النتيجة محليًا'});
- button.onclick=()=>{output.replaceChildren();const d=decodeSubjectCode(input.value);if(!d){output.append(feedbackBox(false,'الكود غير صالح. تأكّد من لصق النص كاملًا.'));return;}output.append(el('h3',{text:subjectTitles[d.id]}),el('p',{text:d.name+' | الصف '+d.cls}));for(const x of d.out)output.append(el('p',{text:x.label+': '+x.value}));};
- box.append(input,button,output);host.append(box);
-}
-
 /* المسار السابق لمن بدأ قبل التحديث */
 function renderRead(card,skill,variant){
   var p=el('div',{cls:'passage'+(skill.lang==='en'?' en':''),lang:skill.lang});
@@ -1270,8 +1263,11 @@ function finalExtractColumn(rows,allowCodesOnly){
 }
 function finalTableRows(text){
  // A TSV copied from Excel can contain quoted multiline cells and quotes doubled by Excel. CSV also works.
- const tab=text.includes('\t'),sep=tab?'\t':',';
- if(!tab&&!text.split(/\r?\n/u).slice(0,15).some(l=>l.includes(',')&&l.split(',').some(c=>FINAL_FORM_COLUMNS.has(finalColumnLabel(c.replace(/^"|"$/g,''))))))return text.split(/\r?\n/u).map(s=>[s]);
+ const tab=text.includes('\t');
+ const csv=!tab&&text.split('\n').slice(0,15).some(l=>l.includes(',')&&l.split(',').some(c=>FINAL_FORM_COLUMNS.has(finalColumnLabel(c.replace(/^"|"$/g,'')))));
+ const quotedColumn=!tab&&!csv&&text.split('\n').slice(0,15).some(l=>l.startsWith('"')&&(finalCodeCandidate(l.slice(1))||l.slice(1)==='مدرسة الرازي للبنين - الحلقة 2'||FINAL_FORM_COLUMNS.has(finalColumnLabel(l.slice(1).replace(/"$/u,'')))));
+ if(!tab&&!csv&&!quotedColumn)return text.split('\n').map(s=>[s]);
+ const sep=csv?',':'\t';
  const rows=[];let row=[],cell='',quoted=false,after=false;
  for(let i=0;i<text.length;i++){
   const c=text[i];
@@ -1284,23 +1280,31 @@ function finalTableRows(text){
  }
  if(quoted)throw Error('table');if(cell||row.length||after)rows.push([...row,cell]);return rows;
 }
+function finalClipboardText(s){return String(s??'').replace(/[\u061c\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/gu,'').replace(/\r\n?|[\u2028\u2029]/gu,'\n');}
+function finalClipboardCell(s){return finalClipboardText(s).trim();}
 function finalJoinTextCodes(cells){
- const result=[];
- for(let i=0;i<cells.length;i++){
-  const code=cells[i];
-  if(/^RAZI-C2-ALL(?:\s|\||$)/u.test(code)&&!/[\r\n]/u.test(code)){
-   if(/^AR\s*\|/u.test(cells[i+1]??'')&&/^EN\s*\|/u.test(cells[i+2]??'')&&/^MATH\s*\|/u.test(cells[i+3]??'')){
-    result.push(cells.slice(i,i+4).join('\n'));i+=3;continue;
-   }
+ const result=[];const clean=cells.map(c=>{
+  const x=finalClipboardCell(c);if(/^`{3}$/u.test(x))return '';const m=x.match(/^(`{1,3})\s*([\s\S]*?)\s*\1$/u);return m?m[2]:x;
+ }).filter(Boolean);
+ for(let i=0;i<clean.length;i++){
+  const code=clean[i];
+  if(/^RAZI-C2-ALL(?:\s|\||$)/u.test(code)&&!code.includes('\n')&&/^AR\s*\|/u.test(clean[i+1]??'')&&/^EN\s*\|/u.test(clean[i+2]??'')&&/^MATH\s*\|/u.test(clean[i+3]??'')){
+   result.push(clean.slice(i,i+4).join('\n'));i+=3;continue;
+  }
+  if(code==='مدرسة الرازي للبنين - الحلقة 2'&&/^الطالب:\s/u.test(clean[i+2]??'')&&/^الصف:\s/u.test(clean[i+3]??'')&&/^RAZI-S1-/u.test(clean[i+4]??'')){
+   result.push(clean.slice(i,i+5).join('\n'));i+=4;continue;
   }
   result.push(code);
  }
  return result;
 }
 function finalCodeFromText(text){
- if(text.length>4000000)throw Error('size');const rows=finalTableRows(text.replace(/^\ufeff/u,''));
- if(rows.length>FINAL_XLS_MAX_ROWS)throw Error('size');const codes=finalExtractColumn(rows,true);
- if(!codes)throw Error('header');return finalJoinTextCodes(codes);
+ if(text.length>4000000)throw Error('size');
+ const rows=finalTableRows(finalClipboardText(text));if(rows.length>FINAL_XLS_MAX_ROWS*5)throw Error('size');
+ const codes=finalExtractColumn(rows,true);if(codes)return finalJoinTextCodes(codes);
+ // Plain single-column input can include invalid codes. Let the import receipt count them.
+ if(rows.every(r=>r.filter(c=>String(c).trim()).length<=1))return finalJoinTextCodes(rows.flat());
+ throw Error('header');
 }
 function finalXlsZip(buf){
  const dv=new DataView(buf),all=new Uint8Array(buf);if(all.length<22||all.length>FINAL_XLS_MAX_BYTES)throw Error('size');
@@ -1355,7 +1359,7 @@ async function finalCodesFromXlsx(buffer){
   });
   const codes=finalExtractColumn(rows,false);if(codes){if(result)throw Error('multiple');result=codes;}
  }
- if(!result)throw Error('header');return result;
+ if(!result)throw Error('header');return result.map(v=>v.replace(/_x([0-9a-fA-F]{4})_/gu,(_,n)=>String.fromCharCode(parseInt(n,16))));
 }
 function finalImportError(e){switch(e.message){
  case 'size':return 'الدفعة كبيرة. ارفع ملفًا لا يتجاوز ٨ ميغابايت، وقسّم الردود إلى دفعات لا تتجاوز ٢٥٠٠ رد.';
@@ -1397,15 +1401,15 @@ const bounded=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 const whole=(x,a=0,b=1e9)=>Number.isInteger(x)&&bounded(x,a,b);
 const sized=(s,a=0,b=360)=>typeof s==='string'&&s.length>=a&&s.length<=b;
 const dayValid=s=>typeof s==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-const finalState={subject:'all',cls:'all',focus:null,notice:'',studentViewing:new Map(),tab:'classes',rating:'all',query:''};
+const finalState={subject:'all',cls:'all',focus:null,notice:'',importReceipt:null,studentViewing:new Map(),tab:'classes',rating:'all',query:''};
 const FINAL_LOCAL_NOTE='الروبريك المحلي لمدرسة الرازي. التصنيف يوجّه الدعم ولا يغيّر نتيجة القياس أو يمثّل معيارًا وطنيًا أو دوليًا.';
 const FINAL_AGGREGATE_NOTE='التقدير العام لتوجيه الدعم، وليس مستوى مقاسًا للمادة. يظهر عند قياس كل المهارات الأساسية، ويأخذ أدنى تقدير بينها مع أسماء المهارات التي حدّدته. سرعة الحساب منفصلة.';
 function finalLocalRank(value,grade,edition){const b=FINAL_LOCAL_BANDS[grade];return edition!==13||!b||!whole(value,0,9)?null:value>=b[2]?3:value>=b[1]?2:value>b[0]?1:0;}
 function finalExpected(grade){return FINAL_LOCAL_BANDS[grade]?.[1]??null;}
 function finalWesternText(s){return String(s).replace(/[\u0660-\u0669\u06f0-\u06f9]/gu,n=>String(n.charCodeAt(0)&15));}
-function finalWesternize(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement?.closest('textarea,script,style'))continue;const s=finalWesternText(n.data);if(s!==n.data)n.data=s;}}
-function finalWatchWestern(){const root=document.querySelector('#app');if(!root)return;new MutationObserver(entries=>{for(const e of entries)if(e.type==='characterData'){const n=e.target;if(!n.parentElement?.closest('textarea,script,style')){const s=finalWesternText(n.data);if(s!==n.data)n.data=s;}}else for(const n of e.addedNodes){if(n.nodeType===Node.ELEMENT_NODE)finalWesternize(n);else if(n.nodeType===Node.TEXT_NODE&&!n.parentElement?.closest('textarea,script,style')){const s=finalWesternText(n.data);if(s!==n.data)n.data=s;}}}).observe(root,{subtree:true,childList:true,characterData:true});}
-
+function finalRenderedText(node){if(node.parentElement?.closest('textarea,script,style'))return;const source=node.data;const west=finalWesternText(source),s=finalEnglish()?finalEnglishText(west):west;if(s!==source)node.data=s;}
+function finalWesternize(root){finalEnglishAttrs(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);while(walker.nextNode()){const n=walker.currentNode;if(n.nodeType===Node.TEXT_NODE)finalRenderedText(n);else finalEnglishAttrs(n);}}
+function finalWatchWestern(){const root=document.body;if(!root||!document.querySelector('#app'))return;new MutationObserver(entries=>{for(const e of entries){if(e.type==='attributes')finalEnglishAttrs(e.target);else if(e.type==='characterData')finalRenderedText(e.target);else for(const n of e.addedNodes){if(n.nodeType===Node.ELEMENT_NODE)finalWesternize(n);else if(n.nodeType===Node.TEXT_NODE)finalRenderedText(n);}}}).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});}
 function finalName(s){return String(s??'').normalize('NFC').replace(/[|\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();}
 function finalTeacherOn(){try{return !session&&sessionStorage.getItem(FINAL_TEACHER)==='1';}catch{return false;}}
 function finalTeacherSet(on){try{on?sessionStorage.setItem(FINAL_TEACHER,'1'):sessionStorage.removeItem(FINAL_TEACHER);}catch{}}
@@ -1603,8 +1607,8 @@ function finalAllAction(card){
  if(!ready)card.append(el('p',{cls:'note',text:complete===3?'أكمل جولة سرعة الحساب أو تخطَّها لفتح النتائج العامة.':'تظهر النتائج العامة وكود واحد بعد انتهاء المواد الثلاث. المواد المنتهية: '+complete+' من 3.'}));
 }
 function finalSubjectAction(card,g){
- const btn=finalButton('نتيجة هذه المادة',()=>{if(!subjectReady(g))return;screen='subjectSummary';render();},'secondary mt final-subject-summary');btn.disabled=!subjectReady(g);card.append(btn);
- if(btn.disabled)card.append(el('p',{cls:'note',text:'يتاح ملخّص هذه المادة بعد إنهاء مهاراتها.'}));
+ const btn=finalButton('تسليم نتيجة المادة',()=>{if(!subjectReady(g))return;screen='subjectSummary';render();},'secondary mt final-subject-summary');btn.disabled=!subjectReady(g);card.append(btn);
+ if(btn.disabled)card.append(el('p',{cls:'note',text:'يتاح تسليم نتيجة هذه المادة بعد إنهاء مهاراتها.'}));
 }
 function finalDecorate(root){
  const card=root.querySelector('.main-card');if(!card)return;
@@ -1617,7 +1621,7 @@ function finalDecorate(root){
 }
 function finalDecode(line){
  const m=String(line).trim().match(/^razi-r-(ar|en|math)\s*\|\s*([^|\n]{1,150})\s*\|\s*([^|\n]{1,48})\s*\|\s*([A-Za-z0-9_-]{4,200})\.([A-Za-z0-9_-]{2})$/u);if(!m)return null;
- const [,g,name,cls,body,check]=m,h='razi-r-'+g+' | '+finalName(name)+' | '+finalName(cls),keys=liveAssessmentSkills(g).filter(k=>k.type!=='speed');if(!gradeOf(cls)||checksum(h+'|'+body)!==check)return null;
+ const [,g,name,cls,body,check]=m,h='razi-r-'+g+' | '+finalName(name)+' | '+finalName(cls),keys=liveAssessmentSkills(g).filter(k=>k.type!=='speed');if(!gradeOf(finalName(cls))||checksum(h+'|'+body)!==check)return null;
  try{
   const x=b64urlDecode(body).split('.');if(x.length!==6&&(x.length!==7||g!=='math'))return null;
   const [sid,date,marks,extra,speed,seconds,counts]=x;if(!/^\d{1,24}$/.test(sid)||!/^20\d{6}$/.test(date)||!new RegExp('^[0-9s_]{'+keys.length+'}$').test(marks)||!new RegExp('^[012_]{'+keys.length+'}$').test(extra))return null;
@@ -1653,13 +1657,19 @@ function finalStudentSummaryContent(groups){
  return [...sections,el('p',{cls:'note',text:'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'})];
 }
 function finalStudentSubjectSummary(root){
- const g=chosenSubject;if(!session||!g||!subjectReady(g)){screen=session?'home':'login';render();return;}
- const panel=el('main',{cls:'main-card subject-home final-subject-result'},el('h2',{text:'نتيجة '+FINAL_SUBJECTS[g]}),el('p',{cls:'note',text:'ملخّص لهذه المادة فقط. يُسلَّم كود واحد من النتائج العامة بعد انتهاء المواد الثلاث.'}));root.append(panel);
+ const g=chosenSubject;if(!session||!Object.hasOwn(FINAL_SUBJECTS,g)||!subjectReady(g)){screen=session?'home':'login';render();return;}
+ const panel=el('main',{cls:'main-card subject-home final-subject-result'},el('h2',{text:'تسليم نتيجة '+FINAL_SUBJECTS[g]}),el('p',{},el('bdi',{dir:'auto',text:session.name}),' | ',el('span',{text:'الصف'}),' ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
  const out=el('div',{cls:'assessment-student-summary'});
- if(progInvalidStored||!saveProg())panel.append(el('p',{cls:'note',text:'يتاح الملخّص بعد التحقق من حفظ التقدّم.'}));
+ if(progInvalidStored||!saveProg())panel.append(el('p',{text:'يظهر كود النتيجة بعد التحقق من حفظ التقدّم.'}));
  else{
+  const code=finalCompact(g),url=finalForm(g),field=el('textarea',{cls:'subject-result-code',readonly:'',rows:'3',wrap:'off',dir:'ltr','aria-label':'كود تسليم نتيجة المادة'}),copied=el('p',{cls:'note',role:'status'});
+  const parts=code.split(' | ');field.value=[parts[0],'\u2067'+parts[1]+'\u2069','\u2066'+parts[2]+'\u2069',parts[3]].join(' | ');
+  panel.append(el('p',{cls:'note',text:'هذا الكود لهذه المادة فقط. يمكنك بدلًا من ذلك إرسال كود موحّد بعد إنهاء المواد الثلاث.'}),field,finalButton('نسخ كود نتيجة المادة',async()=>{try{await navigator.clipboard.writeText(field.value);copied.textContent='نُسخ الكود.';}catch{field.focus();field.select();copied.textContent='الكود محدّد. انسخه من جهازك.';}}),copied);
+  if(url)panel.append(el('a',{cls:'btn secondary subject-form-link',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح نموذج تسليم المادة'}));
+  else panel.append(el('p',{cls:'note',text:'لا يوجد رابط نموذج لهذه المادة. سلّم الكود عبر القناة المدرسية التي يحدّدها المعلّم.'}));
   const pin=el('input',{id:'subject-summary-pin',type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',dir:'ltr'}),status=el('p',{cls:'note',role:'status'}),form=el('form',{cls:'assessment-subject-unlock'},el('label',{for:'subject-summary-pin',text:'رمز الاطلاع على النتيجة'}),pin,el('button',{type:'submit',cls:'btn',text:'عرض ملخّص المادة'}),status);
-  form.onsubmit=e=>{e.preventDefault();if(pin.value.trim()!==finalStudentPin()){status.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}status.textContent='';out.replaceChildren(...finalStudentSummaryContent([g]));};panel.append(form);
+  form.onsubmit=e=>{e.preventDefault();if(pin.value.trim()!==finalStudentPin()){status.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}status.textContent='';out.replaceChildren(...finalStudentSummaryContent([g]));};
+  panel.append(el('p',{cls:'note',text:'الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.'}),form);
  }
  panel.append(out,finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost'));
 }
@@ -1704,6 +1714,7 @@ function finalSnapshot(raw,g,roster){
  return count?{key:person.key,n:person.name,c:person.cls,i:person.sid,r:raw.r,d,g,s:values,m:meta}:null;
 }
 function finalSnapId(x){return JSON.stringify([x.key,x.g,x.r,x.d,x.s,x.m]);}
+function finalEvidenceId(x){return JSON.stringify([x.key,x.g,x.r,x.s,x.m]);}
 function finalBuildDataset(roster){
  const byPerson=new Map();let stale=0;
  function add(raw){if(!raw||typeof raw!=='object')return;const marked=raw.g||raw.subjectGroup;
@@ -1717,43 +1728,82 @@ function finalBuildDataset(roster){
   const list=[...person[g].values()],live=list.filter(x=>x.r===13),other=list.filter(x=>x.r!==13).length;
   if(!live.length){person[g]={status:'older',date:list.map(x=>x.d).sort().at(-1),olderCount:other};continue;}
   const newest=live.map(x=>x.d).sort().at(-1), recent=live.filter(x=>x.d===newest);
-  person[g]=recent.length!==1?{status:'conflict',date:newest,versions:recent.length,olderCount:other}:{status:'current',date:newest,snapshot:recent[0],olderCount:other};
+  const current=snapshot=>({status:'current',date:newest,snapshot,olderCount:other});
+  if(recent.length===1){person[g]=current(recent[0]);continue;}
+  const comparable=recent.map(s=>({s,grade:finalSubjectOverall({cls:s.c},current(s),g)})),allRated=comparable.every(x=>x.grade.type==='rated');
+  const high=allRated?Math.max(...comparable.map(x=>x.grade.rank)):-1;
+  const best=allRated?comparable.filter(x=>x.grade.rank===high):[];
+  // Compare whole same-day results using the existing subject rating only. Never mix scores or discard evidence.
+  person[g]=best.length===1?{...current(best[0].s),higherPicked:true,versions:recent.length}:{status:'conflict',date:newest,versions:recent.length,olderCount:other,reason:allRated?'tie':'incomparable'};
  }}
  return {byPerson,stale};
 }
 function finalImport(codes){
- if(!finalTeacherOn())return;
- if(!codes.length){finalState.notice='عمود الأكواد موجود لكن لا توجد فيه ردود غير فارغة.';return;}
- if(codes.length>2500){finalState.notice='قسّم دفعة الاستيراد إلى دفعات لا تتجاوز 2500 كود.';return;}
- const db=finalCurrentDb(),seen=new Set(db.map(finalSnapId)),roster=finalRoster();let n=0,dupes=0,bad=0,old=0;
+ if(!finalTeacherOn())return null;
+ if(!codes.length){finalState.notice='لا توجد أكواد غير فارغة للاستيراد.';return null;}
+ if(codes.length>2500){finalState.notice='قسّم دفعة الاستيراد إلى دفعات لا تتجاوز 2500 كود.';return null;}
+ const roster=finalRoster();let db;
+ try{db=JSON.parse(localStorage.getItem(FINAL_STORE)||'[]');if(!Array.isArray(db)||!db.every(plainObj))throw Error('storage');}
+ catch{finalState.notice='تعذّرت قراءة سجل النتائج المحفوظ. لم يُستبدَل السجل ولم تُضَف أي نتيجة.';return null;}
+ const priorStudents=finalBuildDataset(roster).byPerson, touched=new Set();
+ const seen=new Set(db.map(finalSnapId)),evidence=new Map(),previews=[];
+ for(const item of db){const k=finalEvidenceId(item),t=item.transport||'legacy';if(!evidence.has(k))evidence.set(k,new Set());evidence.get(k).add(t);}
+ let added=0,read=0,dupes=0,bad=0,unmatched=0,old=0,incomplete=0,progress=0;
+ const rosterNames=new Map();for(const p of roster.rows.values()){
+  const key=JSON.stringify([p.cls,p.normal]);rosterNames.set(key,(rosterNames.get(key)||0)+1);
+ }
  for(const c of codes){
-  if(c.startsWith('RAZI-S1-')){old++;continue;}
-  let records;
-  if(c.startsWith('RAZI-C2-ALL')){
-   const rows=finalAllDecode(c);records=rows?.map(raw=>finalSnapshot(raw,raw.subjectGroup,roster));
-   if(!records||records.length!==3||records.some(x=>!x)){bad++;continue;}
+  if(c.startsWith('RAZI-RESUME1.')){progress++;continue;}
+  if(c.startsWith('RAZI-S1-')||/\nRAZI-S1-/u.test(c)){
+   const d=decodeSubjectCode(c);
+   if(!d){if(c.startsWith('RAZI-S1-'))incomplete++;else bad++;continue;}
+   if(rosterNames.get(JSON.stringify([finalName(d.cls),finalName(d.name)]))!==1){unmatched++;continue;}
+   old++;read++;if(previews.length<20)previews.push(d);continue;
+  }
+  let records;const transport=c.startsWith('RAZI-C2-ALL')?'combined':c.startsWith('razi-r-')?'subject':'legacy';
+  if(transport==='combined'){
+   const rows=finalAllDecode(c);if(!rows){bad++;continue;}
+   records=rows.map(raw=>finalSnapshot(raw,raw.subjectGroup,roster));if(records.some(x=>!x)){unmatched++;continue;}
   }else{
-   const raw=c.startsWith('razi-r-')?finalDecode(c):/^RAZI[1234]-[A-Za-z0-9_-]{1,40000}$/u.test(c)?parseCode(c):null;if(!raw){bad++;continue;}
+   const raw=transport==='subject'?finalDecode(c):/^RAZI[1234]-[A-Za-z0-9_-]{1,40000}$/u.test(c)?parseCode(c):null;if(!raw){bad++;continue;}
+   const person=roster.rows.get(finalRosterKey(raw.c,raw.i));if(!person||person.normal!==finalName(raw.n)){unmatched++;continue;}
    records=(raw.subjectGroup?[raw.subjectGroup]:Object.keys(FINAL_SUBJECTS)).map(g=>finalSnapshot(raw,g,roster)).filter(Boolean);if(!records.length){bad++;continue;}
   }
-  for(const x of records){const id=finalSnapId(x);if(seen.has(id)){dupes++;continue;}db.push(x);seen.add(id);n++;}
+  read++;
+  for(const x of records){const id=finalSnapId(x),k=finalEvidenceId(x),prior=evidence.get(k)||new Set();if(seen.has(id)||transport==='combined'&&(prior.has('subject')||prior.has('legacy'))||transport==='subject'&&prior.has('combined')){dupes++;continue;}db.push({...x,transport});seen.add(id);prior.add(transport);evidence.set(k,prior);touched.add(x.key);added++;}
  }
- try{if(n)localStorage.setItem(FINAL_STORE,JSON.stringify(db));finalState.notice='أضيفت '+n+' نتيجة مادة، وتُجاهل '+dupes+' نسخة مكررة، ولم يُعتمد '+bad+' كود غير صالح أو غير مطابق للقائمة.'+(old?' لم تُدمج '+old+' من أكواد RAZI-S1 القديمة؛ تُقرأ في قسمها فقط.':'');}
- catch{finalState.notice='تعذّر حفظ الدفعة. لم تُضَف نتائج جديدة. راجع مساحة تخزين المتصفّح.';}
+ let saved=true;try{if(added)localStorage.setItem(FINAL_STORE,JSON.stringify(db));}catch{saved=false;}
+ const count=saved?[...touched].filter(x=>priorStudents.has(x)).length:0, skipped=bad+unmatched+incomplete+progress;
+ const notes=[];
+ if(!saved)notes.push('تعذّر حفظ النتائج. لم تُضَف هذه الدفعة. راجع مساحة تخزين المتصفّح ثم أعد المحاولة.');
+ if(dupes)notes.push('نتائج مواد مطابقة لم تُضَف مرة أخرى: '+dupes+'.');
+ if(bad)notes.push('أكواد نتائج ناقصة أو غير صالحة: '+bad+'. انسخ كود النتيجة كاملًا.');
+ if(unmatched)notes.push('أكواد لم تطابق قائمة المدرسة: '+unmatched+'.');
+ if(progress)notes.push('أكواد تقدّم خاصة بالطالب، وليست أكواد نتائج: '+progress+'.');
+ if(incomplete)notes.push('أكواد RAZI-S1 قديمة تحتاج إلى النص الكامل، من اسم المدرسة إلى آخر سطر: '+incomplete+'.');
+ if(old)notes.push('أكواد RAZI-S1 قديمة للعرض المحلي فقط ولا تدخل في التقارير: '+old+'.'+(old>previews.length?' تُعرض أول '+previews.length+' نتيجة منها في هذه الدفعة.':''));
+ finalState.importReceipt={fresh:saved?touched.size-count:0,updated:count,read,notes,previews};
+ return {retain:!saved||skipped>0};
 }
-function finalImportControls(panel,empty){
- const imp=el('details',{cls:'assessment-import'},el('summary',{text:'استيراد أكواد النتائج أو ملف Microsoft Forms'}));imp.open=empty||!!finalState.notice;
- const tip=el('p',{cls:'note assessment-import-tip',text:'عنوان سؤال النموذج: «'+FINAL_IMPORT_QUESTION+'». نقرأ هذا العمود فقط ونطابقه مع القائمة المدرسية. الكود الموحّد يستورد المواد الثلاث، وتبقى أكواد المواد السابقة مقبولة. المعالجة محلية، ولا يُرفع ملف الردود إلى الموقع.'});
- const ta=el('textarea',{id:'assessment-paste',rows:'4',dir:'auto',placeholder:'الصق الجدول أو عمود أكواد النتائج'}),fl=el('input',{id:'assessment-excel',type:'file',accept:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
- const run=el('button',{cls:'btn',type:'submit',text:'استيراد النص'}),upload=el('button',{cls:'btn secondary',type:'submit',text:'استيراد ملف Excel'});
- const form=el('form',{cls:'assessment-import-option'},el('label',{for:'assessment-paste',text:'1. الصق الردود دفعة واحدة'}),el('p',{cls:'note',text:'انسخ الجدول من Excel مع صف عناوين الأعمدة، أو الصق الكود الموحّد كاملًا بأسطره الأربعة.'}),ta,run);
- const xl=el('form',{cls:'assessment-import-option'},el('label',{for:'assessment-excel',text:'2. اختر ملف Excel من Microsoft Forms'}),el('p',{cls:'note',text:'نزّل ملف الردود بصيغة ‎.xlsx‎ من تبويب الردود، واختره هنا.'}),fl,upload);
- const message=el('p',{cls:'note assessment-import-status',role:'status',text:finalState.notice});imp.append(tip,el('div',{cls:'assessment-import-grid'},form,xl),message);panel.append(imp);
+function finalImportControls(panel){
+ const imp=el('details',{cls:'assessment-import'},el('summary',{text:'استيراد أكواد النتائج أو ملف Excel'}));imp.open=true;
+ const ta=el('textarea',{id:'assessment-paste',rows:'4',dir:'ltr',spellcheck:'false',autocapitalize:'off',autocomplete:'off',placeholder:'الصق هنا كود النتيجة أو عمود الأكواد أو جدول الردود'}),fl=el('input',{id:'assessment-excel',type:'file',accept:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const run=el('button',{cls:'btn',type:'submit',text:'استيراد الأكواد'}),upload=el('button',{cls:'btn secondary',type:'submit',text:'استيراد الملف'});
+ const form=el('form',{cls:'assessment-import-option assessment-paste-option'},el('label',{for:'assessment-paste',text:'أكواد النتائج'}),el('p',{cls:'note',text:'الصق الكود كاملًا (الأسطر الأربعة للكود الموحّد). عند لصق الجدول، أبقِ عمود «'+FINAL_IMPORT_QUESTION+'» وصف العناوين.'}),ta,run);
+ const xl=el('form',{cls:'assessment-import-option assessment-file-option'},el('label',{for:'assessment-excel',text:'ملف الردود (.xlsx)'}),fl,upload);
+ const message=el('p',{cls:'note assessment-import-status',role:'status',text:finalState.notice});
+ const rec=finalState.importReceipt, summary=rec?el('section',{cls:'assessment-import-receipt',tabindex:'-1','aria-label':'تقرير الاستيراد'},el('h3',{text:'تقرير الاستيراد'}),el('dl',{cls:'assessment-import-metrics'},...[['طلاب جدد',rec.fresh],['طلاب حُدّثت نتائجهم',rec.updated],['أكواد قُرئت',rec.read]].map(([label,n])=>el('div',{},el('dt',{text:label}),el('dd',{text:String(n)})))),...rec.notes.map(note=>el('p',{cls:'note',text:note}))):null;
+ if(rec?.previews.length){const views=el('details',{cls:'assessment-import-legacy'},el('summary',{text:'عرض النتائج القديمة (للقراءة فقط)'}));views.open=true;
+  for(const d of rec.previews)views.append(el('section',{},el('h4',{text:subjectTitles[d.id]+' | '+d.name+' | الصف '+d.cls}),el('ul',{},...d.out.map(x=>el('li',{text:x.label+': '+x.value})))));summary.append(views);
+ }
+ imp.append(form,xl,message);if(summary)imp.append(summary);panel.append(imp);
+ function clear(){finalState.notice='';finalState.importReceipt=null;summary?.remove();message.textContent='';}
  function notice(s){finalState.notice=s;message.textContent=s;}
- form.onsubmit=e=>{e.preventDefault();if(!finalTeacherOn()||!ta.value.trim()){notice('الصق الردود أو أكواد النتائج أولاً.');return;}try{const codes=finalCodeFromText(ta.value);finalImport(codes);render();}catch(err){notice(finalImportError(err));}};
- xl.onsubmit=async e=>{e.preventDefault();if(!finalTeacherOn())return;const f=fl.files?.[0];if(!f){notice('اختر ملف Excel قبل الاستيراد.');return;}if(!/\.xlsx$/iu.test(f.name)){notice('الملف المطلوب بصيغة ‎.xlsx‎.');return;}if(f.size>FINAL_XLS_MAX_BYTES){notice(finalImportError(Error('size')));return;}
+ function finish(codes,draft='',preserveDraft=false){const r=finalImport(codes);if(!r){notice(finalState.notice);return;}render();if((r.retain||preserveDraft)&&draft)document.querySelector('#assessment-paste').value=draft;document.querySelector('.assessment-import-receipt')?.focus({preventScroll:true});}
+ form.onsubmit=e=>{e.preventDefault();if(!finalTeacherOn())return;clear();if(!ta.value.trim()){notice('الصق كود النتيجة أولًا.');return;}try{finish(finalCodeFromText(ta.value),ta.value);}catch(err){notice(finalImportError(err));}};
+ xl.onsubmit=async e=>{e.preventDefault();if(!finalTeacherOn())return;clear();const f=fl.files?.[0];if(!f){notice('اختر ملف Excel قبل الاستيراد.');return;}if(!/\.xlsx$/iu.test(f.name)){notice('الملف المطلوب بصيغة ‎.xlsx‎.');return;}if(f.size>FINAL_XLS_MAX_BYTES){notice(finalImportError(Error('size')));return;}
   upload.disabled=true;run.disabled=true;fl.disabled=true;notice('تجري قراءة عمود الأكواد في هذا المتصفّح…');
-  try{const codes=await finalCodesFromXlsx(await f.arrayBuffer());if(!finalTeacherOn()||!xl.isConnected)return;finalImport(codes);render();}catch(err){if(xl.isConnected)notice(finalImportError(err));}
+  try{const codes=await finalCodesFromXlsx(await f.arrayBuffer());if(!finalTeacherOn()||!xl.isConnected)return;notice('');finish(finalJoinTextCodes(codes),ta.value,true);}catch(err){if(xl.isConnected)notice(finalImportError(err));}
   finally{upload.disabled=false;run.disabled=false;fl.disabled=false;}
  };
 }
@@ -1903,7 +1953,7 @@ function finalProfile(host,p,data,groups){
  const a=el('article',{cls:'assessment-profile'},el('h2',{text:'التقرير الفردي'}),el('p',{},el('strong',{text:p.name}),' | الصف ',el('bdi',{dir:'ltr',text:p.cls}),' | '+scope),el('p',{cls:'assessment-note',text:'التقرير يصف الأدلة الحالية لكل مهارة. تحقّق من الحالات المتعارضة أو غير المكتملة بعينة جديدة أو ملاحظة صفية قبل تثبيت قرار دعم. الفجوة فرق في ترتيب مستويات الروبريك، لا نسبة من التعلّم.'}));
  const proposals=[], review=[], strengths=[];
  for(const group of groups){const s=by[group],b=el('section',{cls:'assessment-subject-profile'},el('h3',{text:FINAL_SUBJECTS[group]}));b.append(el('div',{cls:'assessment-subject-overall'},finalOverallBadge(finalSubjectOverall(p,s,group)),el('span',{cls:'note',text:'تقدير عام لتوجيه الدعم؛ لا يمثّل مستوى المادة.'})));if(s?.date)b.append(el('p',{cls:'note'},'آخر تاريخ مسجّل للمادة: ',el('bdi',{dir:'ltr',text:s.date})));
-  if(s?.status==='conflict')b.append(el('p',{cls:'assessment-note',text:'وصلت نتائج مختلفة في التاريخ نفسه. أوقِف تفسير نتائج هذه المادة مؤقتًا وراجع العيّنات مع المعلّم.'}));
+  if(finalChoiceNote(s))b.append(el('p',{cls:'assessment-note',text:finalChoiceNote(s)}));
   if(s?.olderCount)b.append(el('p',{cls:'note',text:'نتائج سابقة غير مقارنة: '+s.olderCount+'؛ لا تُستخدم لإظهار تقدّم أو تراجع.'}));
   const keys=liveAssessmentSkills(group),cols=['المهارة','الدليل','التقدير المحلي','الموضع والفجوة','نقطة العمل والهدف'];const t=el('table',{cls:'report assessment-grid'},el('thead',{},el('tr',{},...cols.map(x=>finalTCell('th',x,{scope:'col'}))))),body=el('tbody');
   for(const k of keys){const x=finalMeasurement(s,k,p.cls),name=finalSkillLabel(k);
@@ -1936,22 +1986,25 @@ function finalSelect(name,label,options,value,change){const sel=el('select',{id:
 const FINAL_SHORT_SUBJECTS={ar:'العربية',en:'الإنجليزية',math:'الرياضيات'};
 const FINAL_SHORT_SKILLS={ar_read:'الفهم والاستيعاب',ar_dict:'الإملاء',ar_listen:'الاستماع',ar_vocab:'المفردات',en_read:'الفهم والاستيعاب',en_dict:'الإملاء',en_listen:'الاستماع',en_vocab:'المفردات',math_ops:'الأعداد والعمليات',math_word:'المسائل الكلامية',math_speed:'سرعة الحساب'};
 function finalSkillLabel(k){return FINAL_SKILL_NAMES[k.id];}
-const FINAL_EVIDENCE_LABELS={none:'لا نتيجة مسجّلة',older:'إصدار سابق',conflict:'دليل متعارض',incomplete:'دليل غير مكتمل'};
+const FINAL_EVIDENCE_LABELS={none:'لا نتيجة مسجّلة',older:'اختبار من نسخة سابقة',conflict:'تحتاج إلى مراجعة',incomplete:'مهارات غير مقاسة'};
+function finalChoiceNote(s){return s?.higherPicked?'عُرضت النتيجة الأعلى تقديرًا كاملةً من بين نتائج اليوم نفسه. بقيت النتائج الأخرى محفوظة.':s?.reason==='tie'?'تساوت أعلى النتائج في التقدير، ولم تُعتمَد نتيجة تلقائيًا.':s?.reason==='incomparable'?'لم تُعتمَد نتيجة تلقائيًا؛ بعض نتائج اليوم نفسه غير مكتملة ولا تصلح للمقارنة.':'';}
+function finalChoiceShort(s){return s?.higherPicked?'عُرضت النتيجة الأعلى تقديرًا':s?.reason==='tie'?'نتائج متساوية في التقدير':s?.reason==='incomparable'?'نتائج لا يمكن مقارنتها':'';}
 function finalSubjectOverall(p,s,g){
  const ks=liveAssessmentSkills(g).filter(k=>k.type!=='speed'),scores=ks.map(k=>({k,x:finalMeasurement(s,k,p.cls)})),valid=scores.filter(x=>x.x.type==='level');
- if(!s||s.status==='older'||s.status==='conflict')return {type:s?.status||'none',total:ks.length,measured:0};
+ if(!s||s.status==='older'||s.status==='conflict')return {type:s?.status||'none',total:ks.length,measured:0,choice:finalChoiceShort(s)};
  if(valid.length!==ks.length)return {type:'incomplete',total:ks.length,measured:valid.length,drivers:scores.filter(z=>z.x.type!=='level').map(z=>FINAL_SHORT_SKILLS[z.k.id])};
- const rank=Math.min(...valid.map(z=>z.x.rank));return {type:'rated',rank,total:ks.length,measured:valid.length,drivers:valid.filter(z=>z.x.rank===rank).map(z=>FINAL_SHORT_SKILLS[z.k.id])};
+ const rank=Math.min(...valid.map(z=>z.x.rank));return {type:'rated',rank,total:ks.length,measured:valid.length,choice:finalChoiceShort(s),drivers:valid.filter(z=>z.x.rank===rank).map(z=>FINAL_SHORT_SKILLS[z.k.id])};
 }
 function finalOverallBadge(r,details=true){
  const caption=r.type==='rated'?RAZI.classification[r.rank]:FINAL_EVIDENCE_LABELS[r.type];
  const b=el('span',{cls:'assessment-rating '+(r.type==='rated'?'assessment-rank-'+r.rank:'assessment-evidence-'+r.type),text:caption});
  if(!details)return b;
  const a=el('div',{cls:'assessment-rating-box'},b);
+ if(r.choice)a.append(el('small',{text:r.choice}));
  if(r.drivers?.length)a.append(el('small',{text:(r.type==='rated'?'يحدده: ':'لم تُقَس: ')+r.drivers.join('، ')}));
  if(r.type==='incomplete')a.append(el('small',{text:'مقاس: '+r.measured+' من '+r.total}));return a;
 }
-function finalRatingFits(r,filter){return filter==='all'||(r.type==='rated'&&filter==='rank-'+r.rank)||r.type===filter;}
+function finalRatingFits(r,filter){return filter==='all'||r.type==='rated'&&filter==='rank-'+r.rank;}
 function finalClasses(panel,people,data,groups){
  const rows=people.flatMap(p=>{const by=data.byPerson.get(p.key);if(!by||!groups.some(g=>by[g]))return [];return [{p,ratings:groups.map(g=>finalSubjectOverall(p,by[g],g))}];});
  const block=el('section',{cls:'assessment-classes',id:'assessment-classes-panel','aria-labelledby':'assessment-classes-title'},el('div',{cls:'assessment-classes-head'},el('h3',{id:'assessment-classes-title',text:'نتائج الصفوف والشُّعَب'}),el('span',{cls:'assessment-register-count',text:'طلاب بنتائج مسجّلة: '+rows.length})));
@@ -1982,7 +2035,7 @@ function finalPrintIndividual(p,dataset){
  const titles=['المهارة','التقدير المحلي / الدليل','الفجوة*','الوضع الحالي · نقطة العمل · الهدف'];
  const table=el('table',{cls:'assessment-a4-table'},el('colgroup',{},...[17,18,10,55].map(w=>el('col',{style:'width:'+w+'%'}))),el('thead',{},el('tr',{},...titles.map(x=>finalTCell('th',x,{scope:'col'}))))),body=el('tbody');
  const timed=finalMeasurement(by.math,liveAssessmentSkills('math').find(k=>k.type==='speed'),p.cls);
- for(const g of all){const s=by[g],r=finalSubjectOverall(p,s,g);body.append(el('tr',{cls:'assessment-a4-subject'},el('th',{colspan:'4'},el('div',{},el('strong',{text:FINAL_SUBJECTS[g]}),finalOverallBadge(r,false),el('small',{},'آخر تسجيل: ',el('bdi',{dir:'ltr',text:s?.date||'لا يوجد'}),' · '+r.measured+' من '+r.total+' مهارات مقاسة')))));
+ for(const g of all){const s=by[g],r=finalSubjectOverall(p,s,g);body.append(el('tr',{cls:'assessment-a4-subject'},el('th',{colspan:'4'},el('div',{},el('strong',{text:FINAL_SUBJECTS[g]}),finalOverallBadge(r,false),el('small',{},'آخر تسجيل: ',el('bdi',{dir:'ltr',text:s?.date||'لا يوجد'}),' · '+r.measured+' من '+r.total+' مهارات مقاسة'+(r.choice?' · '+r.choice:''))))));
   for(const k of liveAssessmentSkills(g).filter(k=>k.type!=='speed')){
    const x=finalMeasurement(s,k,p.cls),name=FINAL_SHORT_SKILLS[k.id],goal=finalSkillObjective(k,x);
    if(x.type!=='level'&&s)needs.push(FINAL_SHORT_SUBJECTS[g]+' · '+name);
@@ -2002,20 +2055,19 @@ function finalTeacherReport(root){
  if(finalState.focus&&!people.some(x=>x.key===finalState.focus))finalState.focus=null;
  const scope=finalState.cls==='all'?'المدرسة حسب القائمة الحالية':'الشعبة '+finalWesternText(finalState.cls);
  const panel=el('main',{cls:'main-card assessment-report'+(finalState.focus?' assessment-individual-mode':'' )},el('h2',{text:'لوحة المعلّم | التقييم والتقارير'}));root.append(panel);
- const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);Object.assign(finalState,{focus:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:''});screen='login';render();},'ghost'));panel.append(actions);
+ const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);Object.assign(finalState,{focus:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:'',notice:'',importReceipt:null});screen='login';render();},'ghost'));panel.append(actions);
  if(!finalState.focus){const tabs=el('nav',{cls:'assessment-tabs','aria-label':'أقسام لوحة المعلّم'});for(const [id,label] of [['classes','الصفوف'],['stats','الإحصائيات']]){const b=finalButton(label,()=>{finalState.tab=id;render();},'assessment-tab');b.setAttribute('aria-pressed',String(finalState.tab===id));tabs.append(b);}panel.append(tabs);}
- const lenses=el('div',{cls:'assessment-lenses'},finalState.focus?null:finalSelect('assessment-scope','النطاق',[['all','كل الصفوف والشعب'],...classKeys().map(x=>[x,'الشعبة '+finalWesternText(x)])],finalState.cls,x=>{finalState.cls=x;finalState.focus=null;}),finalSelect('assessment-subject','المادة',[['all','كل المواد'],['ar','العربية فقط'],['en','الإنجليزية فقط'],['math','الرياضيات فقط']],finalState.subject,x=>{finalState.subject=x;}),!finalState.focus&&finalState.tab==='classes'?finalSelect('assessment-rating','التقدير العام للدعم',[['all','كل التقديرات'],...RAZI.classification.map((x,i)=>['rank-'+i,x]),['incomplete','دليل غير مكتمل'],['conflict','دليل متعارض'],['older','إصدار سابق']],finalState.rating,x=>{finalState.rating=x;}):null);
+ const lenses=el('div',{cls:'assessment-lenses'+(!finalState.focus&&finalState.tab==='classes'?' assessment-class-lenses':'')},finalState.focus?null:finalSelect('assessment-scope','النطاق',[['all','كل الصفوف والشعب'],...classKeys().map(x=>[x,'الشعبة '+finalWesternText(x)])],finalState.cls,x=>{finalState.cls=x;finalState.focus=null;}),finalSelect('assessment-subject','المادة',[['all','كل المواد'],['ar','العربية فقط'],['en','الإنجليزية فقط'],['math','الرياضيات فقط']],finalState.subject,x=>{finalState.subject=x;}),!finalState.focus&&finalState.tab==='classes'?finalSelect('assessment-rating','التقديرات',[['all','كل التقديرات'],...RAZI.classification.map((x,i)=>['rank-'+i,x])],finalState.rating,x=>{finalState.rating=x;}):null);
  panel.append(lenses,el('p',{cls:'assessment-print-scope',text:scope+' | '+groups.map(g=>FINAL_SUBJECTS[g]).join('، ')}));
  if(finalState.focus){const p=roster.rows.get(finalState.focus);panel.append(finalButton('العودة إلى الصفوف',()=>{finalState.focus=null;finalState.tab='classes';render();},'ghost assessment-back-classes'));finalProfile(panel,p,data,groups);return;}
  panel.append(el('p',{cls:'note assessment-local-caption',text:FINAL_LOCAL_NOTE}));
  if(finalState.tab==='stats'){
   finalSummary(panel,people,data,groups,scope);if(finalState.cls==='all')finalSectionSummary(panel,people,data,groups);return;
  }
- finalImportControls(panel,!people.some(x=>data.byPerson.has(x.key)));
+ finalImportControls(panel);
  if(roster.ambiguous||data.stale)panel.append(el('p',{cls:'note',text:'استُبعدت سجلات غير واضحة من الحساب. التباس في القائمة: '+roster.ambiguous+'؛ سجلات محلية لا تطابق قائمة قابلة للاستخدام: '+data.stale+'.'}));
  if(groups.length>1)panel.append(el('p',{cls:'note assessment-filter-rule',text:'عند اختيار كل المواد، يظهر الطالب إذا طابق التقدير المختار في مادة واحدة على الأقل. ولتصفية مادة بعينها، اخترها أولًا.'}));
  finalClasses(panel,people,data,groups);
- const older=el('section',{cls:'assessment-legacy'});renderSubjectCodeReader(older);panel.append(older);
 }
 
 const RAZI_RESUME_PREFIX='RAZI-RESUME1',RAZI_RESUME_LIMIT=1600000;
@@ -2098,4 +2150,31 @@ function finalResumePanel(trigger){
  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});document.body.append(dialog);dialog.showModal();close.focus();
 }
 function finalAddResume(card){const b=finalButton('متابعة لاحقًا',()=>finalResumePanel(b),'secondary razi-resume-button');b.setAttribute('aria-haspopup','dialog');card.prepend(el('div',{cls:'razi-resume-rail'},b));}
+
+const EN_STUDENT_UI=new Map(Object.entries({
+ 'اللغة الإنجليزية':'English','الفهم والاستيعاب بالإنجليزية':'Reading Comprehension','الاستماع بالإنجليزية':'Listening','الإملاء بالإنجليزية':'Dictation','المفردات بالإنجليزية':'Vocabulary','العودة إلى المواد':'Back to subjects','العودة إلى المادة':'Back to the subject','الصف':'Class','اكتمل القياس':'Completed','لم يبدأ':'Not started','تمّ التخطي':'Skipped','مبدئي • مراجعة المعلّم':'Provisional · Teacher review',
+ 'تسليم نتيجة المادة':'Submit subject result','تسليم نتيجة اللغة الإنجليزية':'Submit English result','يتاح تسليم نتيجة هذه المادة بعد إنهاء مهاراتها.':'Finish the English skills to submit your result.','النتائج العامة':'Overall results','هذا الكود لهذه المادة فقط. يمكنك بدلًا من ذلك إرسال كود موحّد بعد إنهاء المواد الثلاث.':'This code is for English only. You can instead submit one combined code after finishing all three subjects.','كود تسليم نتيجة المادة':'Subject result code','نسخ كود نتيجة المادة':'Copy subject result code','نُسخ الكود.':'Code copied.','الكود محدّد. انسخه من جهازك.':'The code is selected. Copy it from your device.','فتح نموذج تسليم المادة':'Open the English submission form','لا يوجد رابط نموذج لهذه المادة. سلّم الكود عبر القناة المدرسية التي يحدّدها المعلّم.':'No form is set up for English. Use the school-approved channel your teacher gives you.','الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.':'This code contains encoded, unencrypted assessment data. Share it only through an approved school channel.','يظهر كود النتيجة بعد التحقق من حفظ التقدّم.':'Your result code is available once your progress has been saved.','رمز الاطلاع على النتيجة':'Result PIN','عرض ملخّص المادة':'View English summary','رمز الاطلاع غير صحيح.':'That PIN is incorrect.','الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.':'The gap is measured in assessment levels, not as a percentage of learning. Your teacher reviews the detailed report.',
+ 'موضع الطالب على خط المستويات':'Your position on the assessment scale','خط المستويات من واحد إلى تسعة':'Assessment levels 1 to 9','سؤال الصعود':'Placement question','سؤال الفاصل':'Tie-break question','السؤال الفاصل':'Tie-break question','سؤال تحديد المستوى':'Placement question','سؤال قياس المستوى':'Assessment question','سؤال تثبيت':'Confirmation question','انتهى القياس.':'Assessment complete.','انتهى القياس. سلّم كود النتيجة إلى المعلّم.':'Assessment complete. Submit your result code to your teacher.','إجابة متسرعة؛ لم تُحتسب خطأ.':'That answer was too quick and was not counted as incorrect.','انتقل إلى السؤال التالي.':'Go to the next question.','فحص تأكيدي: سؤالان جديدان.':'Confirmation check: two new questions.','السؤال التالي':'Next question','انتقل للمستوى التالي':'Go to the next level','إنهاء المهارة':'Finish this skill','خروج من الاختبار (يُحفظ تقدمك)':'Exit assessment (progress is saved)','لا أستطيع إجراء هذا الاختبار — تخطَّ':'I cannot take this assessment. Skip','متأكد؟ اضغط مرة أخرى لتخطي الاختبار نهائيًا':'Press again to confirm skipping this assessment.','إجابة صحيحة، أحسنت!':'Correct. Well done!','إجابة صحيحة.':'Correct.','إجابة غير صحيحة.':'Incorrect.','صح ✓':'Correct ✓','خطأ ✗':'Incorrect ✗','بنك هذا الاختبار غير متاح. لم تُسجّل نتيجة. أعد تحميل الصفحة أو راجع المعلّم.':'The question bank is unavailable. No result was recorded. Reload the page or ask your teacher.','لم يُحمَّل بنك الفهم والاستيعاب أو لم تتوفر فقرة جديدة. لم تُحتسب إجابة. أعد تحميل الصفحة أو راجع المعلم.':'The reading bank or a new passage is unavailable. No answer was counted. Reload the page or ask your teacher.','تعذّر فتح السؤال المحفوظ. لم تُحتسب إجابة ولم تتغيّر نتيجتك. ارجع إلى المادة وحاول فتح المهارة مجدّدًا. إذا بقيت الرسالة، راجع المعلّم دون مسح بيانات المتصفّح.':'The saved question could not be opened. No answer was counted. Return to English and reopen the skill. If the message stays, ask your teacher without clearing browser data.','تعذّر تحميل بنك الأسئلة. أعد تحميل الصفحة؛ لم تُحتسب أي إجابة.':'The question bank did not load. Reload the page. No answer was counted.','تعذّر تحميل السؤال. لم تُحتسب إجابة.':'The question could not load. No answer was counted.',
+ 'اضغط للاستماع ثم أجب عن السؤال':'Play the recording, then answer the question.','🔊 جارٍ التشغيل':'🔊 Playing','🔊 جارٍ التحميل':'🔊 Loading','🔊 استمع':'🔊 Listen','التسجيل قيد التشغيل':'Recording is playing','جارٍ تحميل التسجيل':'Loading the recording','تشغيل التسجيل':'Play recording','اضغط للتسريع':'Press to speed up','اضغط لإيقاف التسريع':'Press to return to normal speed','تعذّر تشغيل الصوت. أعد المحاولة أو اطلب مساعدة المعلم.':'The audio could not play. Try again or ask your teacher.','الصوت غير مدعوم في هذا المتصفح.':'This browser does not support audio playback.','استمع واكتب الحرف.':'Listen and type the letter.','استمع واكتب ما سمعت.':'Listen and type what you heard.','حرف واحد':'One letter','اكتب هنا':'Type here','إعادة الاستماع':'Replay recording','التالي':'Next','لبدء الصوت، اضغط «إعادة الاستماع».':'Select Replay recording to start the audio.','تعذّر تشغيل التسجيل. اضغط «إعادة الاستماع» للمحاولة مرة أخرى.':'The recording could not play. Select Replay recording to try again.','جارٍ تشغيل التسجيل…':'Playing the recording…','الإجابة السابقة صحيحة.':'Your previous answer was correct.',
+ 'بحاجة إلى دعم مكثّف':'Needs intensive support','بحاجة إلى دعم':'Needs support','يلبّي المتوقع':'Meets expectations','أداء متميّز':'Exceeds expectations','دليل متعارض':'Conflicting evidence','إصدار سابق غير مقارن':'Older edition, not comparable','تمّ التخطي · لم تُقَس':'Skipped · Not assessed','محاولة غير مكتملة':'Incomplete attempt','لا توجد نتيجة مقاسة':'No assessed result','لا يمكن حساب فجوة مستوى من هذا الدليل.':'A level gap cannot be calculated from this evidence.','لا فجوة في المستوى عن المتوقع':'No gap from the expected level',
+ 'متابعة لاحقًا':'Continue later','إغلاق':'Close','هذا الكود يحوي بيانات الطالب وإجاباته، وهو غير مشفّر. احفظه لنفسك؛ لا ترسله بدل كود النتائج. لا يُرفع شيء إلى الموقع.':'This code includes your details and answers and is not encrypted. Keep it private, and do not submit it as a result code. Nothing is uploaded.','حفظ التقدّم':'Save progress','يشمل الأسئلة التي أجبت عنها ومستواك الحالي. قد يتغيّر السؤال غير المجاب عنه عند المتابعة.':'Your answers and current level are saved. An unanswered question may change when you resume.','إنشاء كود التقدّم':'Create progress code','الاسترجاع':'Restore','استرجاع التقدّم':'Restore progress','كود التقدّم للطالب نفسه':'Progress code for the same student','كود التقدّم للنسخ':'Progress code to copy','ألصق كود التقدّم كاملًا':'Paste the complete progress code','نسخ الكود':'Copy code','تنزيل TXT':'Download TXT','الكود جاهز للنسخ أو التنزيل.':'The code is ready to copy or download.','نُسخ كود التقدّم.':'Progress code copied.','يجري التحقق من الكود وحفظه…':'Checking and saving your progress…','استُرجع التقدّم وحُفظ في هذا المتصفّح.':'Your progress was restored and saved in this browser.','الكود غير صالح أو ناقص. ألصق كود التقدّم كاملًا، لا كود النتائج.':'Invalid or incomplete code. Paste the entire progress code, not a result code.','الكود لطالب أو صف مختلف. لم يتغيّر التقدّم.':'This code belongs to another student or class. Nothing was changed.','الكود أقدم من تقدّمك هنا أو يتعارض معه. لم يُستبدل أي سجل.':'This code is older or conflicts with saved progress. Nothing was replaced.','لا يحتوي الكود على تقدّم أحدث من المحفوظ هنا.':'This code does not contain newer progress.','أكمل جولة سرعة الحساب أولًا. لا تُنقل الجولات المؤقّتة الجارية بين الأجهزة.':'Finish the timed arithmetic round first. A running round cannot be transferred.','التقدّم غير جاهز للاسترجاع الآن. احفظ المحاولة الحالية في هذا المتصفّح وأعد المحاولة.':'Progress cannot be restored now. Save your current attempt in this browser and try again.','افتح رابط الموقع الآمن لإنشاء كود التقدّم أو قراءته.':'Use the secure site link to create or read a progress code.','حجم الكود أكبر من الحد المسموح.':'The code exceeds the size limit.','تعذّر حفظ البيانات في هذا المتصفّح أو قراءتها. لم نعتمد الاسترجاع.':'The browser could not save or read the data. The restore was not confirmed.',
+ 'إعادة محاولة الحفظ':'Retry save','جارٍ حفظ التقدّم في مساحة التخزين البديلة. انتظر لحظة.':'Saving progress to backup browser storage. Please wait.','توجد نسختان مختلفتان من التقدّم في هذا المتصفّح. لم نستبدل أيًا منهما. اترك التبويب مفتوحًا وراجع المعلّم.':'Two different copies of progress exist in this browser. Neither was replaced. Keep this tab open and ask your teacher.','تعذّرت قراءة التقدّم المحفوظ. لم يُستبدل السجلّ؛ راجع المعلّم قبل بدء محاولة جديدة.':'Saved progress could not be read. Nothing was replaced. Ask your teacher before restarting.','حُمّل آخر تقدّم محفوظ. لم يُسجَّل التعديل من هذه الشاشة. أغلق أي تبويب آخر للاختبار، ثم تابع من هنا.':'The last saved progress was loaded. The change from this tab was not saved. Close any other test tab, then continue here.'
+}));
+const EN_STUDENT_PATTERNS=[
+ [/^مستوى السؤال الحالي: (\d+) من (\d+)$/u,(_,x,y)=>`Current question level: ${x} of ${y}`], [/^المستوى المثبّت: (\d+)$/u,(_,x)=>`Confirmed level: ${x}`], [/^جارٍ • المستوى (\d+)$/u,(_,x)=>`In progress · Level ${x}`], [/^سؤال تثبيت (\d+) من (\d+)$/u,(_,x,y)=>`Confirmation question ${x} of ${y}`], [/^↑ صعدت من المستوى (\d+) إلى المستوى (\d+)$/u,(_,x,y)=>`↑ Moved from level ${x} to ${y}`], [/^↓ نزلت من المستوى (\d+) إلى المستوى (\d+)$/u,(_,x,y)=>`↓ Moved from level ${x} to ${y}`],
+ [/^تظهر النتائج العامة وكود واحد بعد انتهاء المواد الثلاث\. المواد المنتهية: (\d+) من 3\.$/u,(_,x)=>`Overall results and a combined code are available after all three subjects. Completed: ${x} of 3.`], [/^النتيجة مبدئية: يلزم استكمال القياس في (.+)\. لا يوجد كود موحّد بعد\.$/u,(_,x)=>`Provisional result: finish ${x.replaceAll('، ',' and ')}. The combined code is not available yet.`], [/^الإجابة السابقة غير صحيحة\. الصواب: «([^»]+)»$/u,(_,x)=>`Your previous answer was incorrect. Correct answer: “${x}”.`],
+ [/^المقاس (\d+)$/u,(_,x)=>`Observed ${x}`], [/^المتوقع (\d+)$/u,(_,x)=>`Expected ${x}`], [/^الفجوة: (\d+) خطوات? على سلّم الروبريك$/u,(_,x)=>`Gap: ${x} level${x==='1'?'':'s'} on the rubric`], [/^فوق المستوى المتوقع \(الفارق: (\d+) خطوات?\)$/u,(_,x)=>`Above the expected level by ${x}`], [/^المقاس (\d+)، المتوقع (\d+)، (.+)$/u,(_,x,y,z)=>`Observed ${x}, expected ${y}. ${finalEnglishText(z)}`],
+ [/^نتيجة مبدئية:.+لا تتوفر بنود جديدة هنا.+$/u,()=> 'Provisional result. No new questions are available at this level. Ask your teacher to review the result.'], [/^أكمل جولة سرعة الحساب أو تخطَّها لفتح النتائج العامة\.$/u,()=> 'Complete or skip the arithmetic speed round to open overall results.'], [/^(.+) اترك الصفحة مفتوحة، ولا تمسح بيانات الموقع\. أعد المحاولة قبل المغادرة\.$/u,(_,x)=>`${x.includes('ممتلئة')?'Browser storage is full.':x.includes('لا يسمح')?'This browser is blocking progress storage.':'Browser storage is unavailable.'} Keep this tab open and do not clear site data. Try saving again before leaving.`]
+];
+function finalEnglish(){return !!session&&chosenSubject==='en'&&['home','test','subjectSummary'].includes(screen);}
+function finalEnglishText(raw){const s=raw.trim();if(!s||!/[\u0600-\u06ff]/u.test(s))return raw;let en=EN_STUDENT_UI.get(s);if(!en)for(const [p,r] of EN_STUDENT_PATTERNS){if(p.test(s)){en=s.replace(p,r);break;}}return en?raw.replace(s,en):raw;}
+function finalApplyLocale(){
+ const en=finalEnglish(),lang=en?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=en?'ltr':'rtl';
+ const bar=document.querySelector('.topbar');if(!bar)return;
+ const h=bar.querySelector('h1'),p=bar.querySelector('p');if(!h||!p)return;
+ if(!h.dataset.original){h.dataset.original=h.textContent;p.dataset.original=p.textContent;}
+ h.textContent=en?'Core Skills Assessment Platform':h.dataset.original;p.textContent=en?'From assessment to a clear support plan':p.dataset.original;
+ for(const [sel,english] of [['.platform-school-logo','Al-Razi School logo'],['.platform-charter-wordmark','National Education Charter']]){const img=bar.querySelector(sel);if(img){img.dataset.originalAlt??=img.alt;img.alt=en?english:img.dataset.originalAlt;}}
+}
+function finalEnglishAttrs(el){if(!finalEnglish()||el.nodeType!==Node.ELEMENT_NODE)return;for(const attr of ['aria-label','placeholder','title']){const a=el.getAttribute(attr);if(a!==null){const v=finalEnglishText(a);if(v!==a)el.setAttribute(attr,v);}}}
 
