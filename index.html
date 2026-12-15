@@ -775,7 +775,7 @@ function renderLogin(root){
     loadProg();screen='home';render();
   });
   card.appendChild(startBtn);
-  card.appendChild(el('p',{cls:'student-tip',text:'خذ وقتك. يمكنك العودة لاحقًا من هذا المتصفّح لتكمل.'}));
+  card.appendChild(el('p',{cls:'student-tip',text:'يمكنك العودة لاحقًا من هذا المتصفّح لتكمل.'}));
   card.appendChild(el('p',{cls:'note student-entry-audio',text:'جهّز سماعاتك للاستماع والإملاء.'}));
   finalLoginLinks(card);
   root.appendChild(card);
@@ -795,7 +795,7 @@ function renderHome(root){
  if(!chosenSubject){
   card.append(el('h3',{text:'اختر مادة لتبدأ'}),el('p',{cls:'note',text:'يمكنك إكمال المادة لاحقًا من نفس المتصفّح.'}));
   const buttons=el('div',{cls:'subject-button-grid'});
-  for(const g of GROUPS){const skills=liveAssessmentSkills(g.id),done=skills.filter(k=>['done','skipped'].includes(prog.skills[k.id].status)).length;const b=el('button',{cls:'subject-choice',type:'button','data-subject':g.id},el('span',{cls:'student-subject-icon','aria-hidden':'true',text:subjectIcons[g.id]}),el('span',{cls:'student-subject-copy'},el('strong',{text:subjectTitles[g.id]}),el('span',{text:done?'أنهيت أو تخطّيت '+done+' من '+skills.length:'اختر المهارة التي تريد البدء بها'})),el('span',{cls:'student-subject-next','aria-hidden':'true',text:'‹'}));b.onclick=()=>{chosenSubject=g.id;render();};buttons.append(b);}
+  for(const g of GROUPS){const skills=liveAssessmentSkills(g.id),done=skills.filter(k=>['done','skipped'].includes(prog.skills[k.id].status)).length;const b=el('button',{cls:'subject-choice',type:'button','data-subject':g.id},el('span',{cls:'student-subject-icon','aria-hidden':'true',text:subjectIcons[g.id]}),el('span',{cls:'student-subject-copy'},el('strong',{text:subjectTitles[g.id]}),done?el('span',{text:'أنهيت أو تخطّيت '+done+' من '+skills.length}):null),el('span',{cls:'student-subject-next','aria-hidden':'true',text:'‹'}));b.onclick=()=>{chosenSubject=g.id;render();};buttons.append(b);}
   card.append(buttons);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
  }
  const back=el('button',{cls:'btn ghost',text:'العودة إلى المواد'});back.onclick=()=>{chosenSubject=null;render();};
