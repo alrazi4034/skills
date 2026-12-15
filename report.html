@@ -337,7 +337,7 @@ body[data-ui=student] .position-card{border-color:#c9dedb;background:linear-grad
 body .topbar:has(.platform-charter-wordmark){padding-inline:clamp(64px,17vw,128px)}
 .platform-charter-wordmark{position:absolute;top:16px;left:clamp(10px,3vw,40px);display:block;width:clamp(52px,13vw,88px);height:auto;aspect-ratio:640/517;object-fit:contain;background:#ededed;border-radius:10px}
 @media(max-width:600px){body .topbar:has(.platform-charter-wordmark){padding-inline:64px}.platform-charter-wordmark{width:54px;left:8px;top:24px;border-radius:8px}}
-</style><link rel="stylesheet" href="assets/css/assessment-visuals.css?v=9">
+</style><link rel="stylesheet" href="assets/css/assessment-visuals.css?v=9.1">
 </head>
 <body data-page="report">
 <div class="topbar">
@@ -616,30 +616,36 @@ function pinReadBank(st){
 
 /* ===== الحالة والتخزين ===== */
 var session=null, prog=null, screen='gate';
-var progStorageKey=null,progStorageRaw=null,progWriteIssue='',progRecoveryPending=false,progInvalidStored=false;
+var progStorageKey=null,progStorageRaw=null,progStoredJson=null,progWriteIssue='',progRecoveryPending=false,progInvalidStored=false,progSourceUnknown=false,progUnsaved=false,progStorageCause='';
 function progKey(){return 'razi_prog_v13_'+session.sid;}
 function freshProg(){var p={skills:{},started:Date.now()};SKILLS.forEach(function(k){p.skills[k.id]={lvl:1,strikes:0,streak:0,achieved:0,stoppedAt:null,status:'active',used:{},assessmentRule:'first-error'};});p.skills.math_speed.speedMode='minute';p.skills.math_speed.speedPool='basic-v1';return p;}
 // Never replace progress with a stale snapshot from another open assessment view.
+function markProgIssue(e){
+ progWriteIssue='io';progStorageCause=e?.name==='QuotaExceededError'||e?.name==='NS_ERROR_DOM_QUOTA_REACHED'||e?.code===22||e?.code===1014?'quota':e?.name==='SecurityError'||e?.name==='NotAllowedError'?'denied':'';finalShowProgressNotice();
+}
 function saveProg(){
  const key=progKey();
  if(progInvalidStored){progWriteIssue='unreadable';finalShowProgressNotice();return false;}
+ if(progSourceUnknown){finalShowProgressNotice();return false;}
  try{
+  const data=JSON.stringify(prog);progUnsaved=data!==progStoredJson;
   if(progStorageKey!==key||localStorage.getItem(key)!==progStorageRaw){
    progWriteIssue='changed';finalShowProgressNotice();
    if(!progRecoveryPending){progRecoveryPending=true;queueMicrotask(()=>{progRecoveryPending=false;if(session&&progKey()===key)finalReloadStudentProgress('changed',true);});}
    return false;
   }
-  const data=JSON.stringify(prog);if(data!==progStorageRaw)localStorage.setItem(key,data);progStorageRaw=data;
+  if(progUnsaved){const raw=finalProgressWrite(key,data,progStorageRaw);if(localStorage.getItem(key)!==raw)throw Error('progress-verify');progStorageRaw=raw;progStoredJson=data;}
+  progUnsaved=false;progStorageCause='';
   if(progWriteIssue==='io'){progWriteIssue='';finalShowProgressNotice();}
   return true;
- }catch(e){progWriteIssue='io';finalShowProgressNotice();return false;}
+ }catch(e){markProgIssue(e);return false;}
 }
 function loadProg(resumeSpeed=false){
- const key=progKey();progStorageKey=key;progStorageRaw=null;progInvalidStored=false;progWriteIssue='';
- try{progStorageRaw=localStorage.getItem(key);}catch(e){prog=freshProg();progWriteIssue='io';return false;}
+ const key=progKey();progStorageKey=key;progStorageRaw=progStoredJson=null;progInvalidStored=progSourceUnknown=progUnsaved=false;progWriteIssue=progStorageCause='';
+ try{progStorageRaw=localStorage.getItem(key);}catch(e){prog=freshProg();progSourceUnknown=true;markProgIssue(e);return false;}
  if(progStorageRaw===null){prog=freshProg();return false;}
  try{
-  const existing=JSON.parse(progStorageRaw);if(!existing||!existing.skills||typeof existing.skills!=='object'||Array.isArray(existing.skills))throw Error('invalid progress');
+  progStoredJson=finalExpandProgress(progStorageRaw);const existing=JSON.parse(progStoredJson);if(!existing||!existing.skills||typeof existing.skills!=='object'||Array.isArray(existing.skills))throw Error('invalid progress');
   prog=existing;
   // Older records may not know every skill. Add missing entries in memory, preserving existing evidence.
   const defaults=freshProg().skills;for(const k of SKILLS){if(!Object.hasOwn(prog.skills,k.id))prog.skills[k.id]=defaults[k.id];else if(!prog.skills[k.id]||typeof prog.skills[k.id]!=='object'||Array.isArray(prog.skills[k.id]))throw Error('invalid skill');}
@@ -832,7 +838,7 @@ function renderHome(root){
   card.append(el('h3',{text:'اختر مادة لتبدأ'}),el('p',{cls:'note',text:'يمكنك إكمال المادة لاحقًا من نفس المتصفّح.'}));
   const buttons=el('div',{cls:'subject-button-grid'});
   for(const g of GROUPS){const skills=liveAssessmentSkills(g.id),done=skills.filter(k=>['done','skipped'].includes(prog.skills[k.id].status)).length;const b=el('button',{cls:'subject-choice',type:'button','data-subject':g.id},el('span',{cls:'student-subject-icon','aria-hidden':'true',text:subjectIcons[g.id]}),el('span',{cls:'student-subject-copy'},el('strong',{text:subjectTitles[g.id]}),done?el('span',{text:'أنهيت أو تخطّيت '+done+' من '+skills.length}):null),el('span',{cls:'student-subject-next','aria-hidden':'true',text:'‹'}));b.onclick=()=>{chosenSubject=g.id;render();};buttons.append(b);}
-  card.append(buttons);finalAllAction(card);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
+  card.append(buttons);finalAllAction(card);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{if(progUnsaved&&!finalRetryProgress())return;chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
  }
  const back=el('button',{cls:'btn ghost',text:'العودة إلى المواد'});back.onclick=()=>{chosenSubject=null;render();};
  card.append(back,el('h3',{text:subjectTitles[chosenSubject]}));
@@ -859,12 +865,14 @@ function go(page, view, extra){
 var testCtx=null;
 
 function startSkill(skillId){
-  if(progInvalidStored||progWriteIssue==='io'){finalShowProgressNotice();return;}
+  if(progInvalidStored){finalShowProgressNotice();return;}
+  if(progWriteIssue==='io'&&!finalRetryProgress())return;
   var st=skillState(skillId);
   var k=skillById(skillId);
   if(!k||k.type==='aloud')return;
   if(st.status!=='active'&&!(k.type==='speed'&&st.status==='done'))return;
- if(k.type!=='speed'&&st.assessmentRule===undefined&&!st.pending&&!st.log?.length&&!st.achieved&&st.lvl===1&&!st.regular&&!st.strikes&&!st.streak&&!st.confirm&&!Object.keys(st.seen||{}).length){st.assessmentRule='first-error';saveProg();}
+ if(k.type!=='speed'&&st.assessmentRule===undefined&&!st.pending&&!st.log?.length&&!st.achieved&&st.lvl===1&&!st.regular&&!st.strikes&&!st.streak&&!st.confirm&&!Object.keys(st.seen||{}).length){st.assessmentRule='first-error';}
+  if(!saveProg())return;
   testCtx={skill:k,st:st};
   go('test','test',skillId);
 }
@@ -1601,6 +1609,6 @@ window.addEventListener('DOMContentLoaded',()=>finalBoot());
 <script src="%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.js"></script>
 <script src="assets/js/assessment-excel.js?v=9"></script>
 <script src="assets/js/assessment-rubric.js"></script>
-<script src="assets/js/assessment-final.js?v=9"></script>
+<script src="assets/js/assessment-final.js?v=9.1"></script>
 </body>
 </html>
