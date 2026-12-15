@@ -434,3 +434,50 @@ html[lang="en"] .final-subject-result .subject-result-code{min-height:82px;font-
 
 :where(html[data-razi-layout="app"]) #student-overall-summary{scroll-margin-block-start:.7rem}
 :where(html[data-razi-layout="app"]) #student-overall-summary>h3:focus{outline:2px solid #4c826e;outline-offset:3px;border-radius:.18rem;scroll-margin-block-start:.85rem}
+:where(html[data-razi-layout="app"]) .student-results-table thead{background:#1e5e54;color:#fff}
+:where(html[data-razi-layout="app"]) .student-results-table thead th:first-child{width:38%}
+:where(html[data-razi-layout="app"]) .student-results-table thead th:nth-child(2){width:21%}
+:where(html[data-razi-layout="app"]) .student-results-table thead th:nth-child(3){width:41%}
+:where(html[data-razi-layout="app"]) .student-results-table .student-evidence-cell{color:#2a5146;font-weight:720}
+:where(html[data-razi-layout="app"]) .student-results-table .student-result-main-row{background:#f6faf7}
+:where(html[data-razi-layout="app"]) .student-report-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem .6rem;margin:.7rem 0 .35rem}
+:where(html[data-razi-layout="app"]) .student-report-heading h4{margin:0}
+:where(html[data-razi-layout="app"]) .student-report-heading .note{margin:0;font-size:.78rem}
+:where(html[data-razi-layout="app"]) .support-preview-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+:where(html[data-razi-layout="app"]) .support-plan-preview[lang=en]{text-align:left}
+:where(html[data-razi-layout="app"]) .support-print-sheet{padding:clamp(.65rem,2vw,1.1rem);border:1px solid #d2e4dc;border-radius:.8rem;background:#fff;color:#173b32;text-align:start;max-width:53rem;margin-inline:auto}
+:where(html[data-razi-layout="app"]) .support-print-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(.25rem,2vw,.8rem);align-items:center;border-bottom:2px solid #237865;padding-bottom:.65rem;text-align:center}
+:where(html[data-razi-layout="app"]) .support-print-head img{width:clamp(37px,9vw,69px);height:clamp(37px,9vw,64px);object-fit:contain}
+:where(html[data-razi-layout="app"]) .support-print-head h1{margin:0;font-size:clamp(1.1rem,3vw,1.72rem);line-height:1.24;color:#163e34}
+:where(html[data-razi-layout="app"]) .support-print-head p{font-size:clamp(.72rem,1.8vw,.96rem);margin:0 0 .2rem;color:#345751;font-weight:720}
+:where(html[data-razi-layout="app"]) .support-print-meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.4rem;margin:.68rem 0;padding:.48rem .6rem;background:#eaf4ee;border-radius:.44rem;font-size:.86rem}
+:where(html[data-razi-layout="app"]) .support-print-meta dt{color:#335b50;font-size:.76rem}
+:where(html[data-razi-layout="app"]) .support-print-meta dd{margin:0;font-weight:780;overflow-wrap:anywhere}
+:where(html[data-razi-layout="app"]) .support-print-intro,:where(html[data-razi-layout="app"]) .support-print-foot{font-size:.82rem;color:#345751;margin:.48rem 0}
+:where(html[data-razi-layout="app"]) .support-print-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem}
+:where(html[data-razi-layout="app"]) .support-print-table :is(td,th){border:1px solid #caddd4;padding:.42rem .55rem;vertical-align:top;text-align:start;overflow-wrap:anywhere}
+:where(html[data-razi-layout="app"]) .support-print-table thead th{background:#1e5e54;color:white}
+:where(html[data-razi-layout="app"]) .support-print-table thead th:first-child{width:22%}
+:where(html[data-razi-layout="app"]) .support-print-table thead th:nth-child(2){width:23%}
+:where(html[data-razi-layout="app"]) .support-print-table tbody tr:nth-child(even){background:#f3f8f5}
+:where(html[data-razi-layout="app"]) .support-print-table p{margin:.2rem 0 0;line-height:1.42}
+@media(max-width:480px){
+ :where(html[data-razi-layout="app"]) .support-print-meta{grid-template-columns:1fr 1fr}
+ :where(html[data-razi-layout="app"]) .support-print-meta div:first-child{grid-column:1/-1}
+ :where(html[data-razi-layout="app"]) .support-print-table :is(td,th){padding:.4rem .3rem;font-size:.78rem}
+ :where(html[data-razi-layout="app"]) .student-results-table :is(td,th){padding-inline:.35rem}
+}
+@media print{
+ html:has(.support-plan-preview),html:has(.support-plan-preview) body{background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(.support-plan-preview)>:not(#app),body:has(.support-plan-preview) #app>:not(.support-plan-preview),.support-preview-actions{display:none!important}
+ #app:has(.support-plan-preview),#app .support-plan-preview,.support-plan-preview .support-print-sheet{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;overflow:visible!important;min-height:0!important}
+ .support-print-head{padding-bottom:3mm;gap:4mm}
+ .support-print-head img{width:17mm;height:16mm}
+ .support-print-head h1{font-size:19pt}
+ .support-print-head p{font-size:10pt}
+ .support-print-meta{grid-template-columns:2fr 1fr 1fr!important;margin:3mm 0;padding:2mm 3mm;font-size:10.5pt}
+ .support-print-meta div:first-child{grid-column:auto!important}
+ .support-print-meta dt,.support-print-intro,.support-print-foot{font-size:9.5pt}
+ .support-print-table :is(td,th){font-size:10pt;padding:2.3mm;line-height:1.35}
+ .support-print-table tr,.support-print-head,.support-print-meta{break-inside:avoid}
+}

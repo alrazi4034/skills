@@ -1401,7 +1401,7 @@ const bounded=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 const whole=(x,a=0,b=1e9)=>Number.isInteger(x)&&bounded(x,a,b);
 const sized=(s,a=0,b=360)=>typeof s==='string'&&s.length>=a&&s.length<=b;
 const dayValid=s=>typeof s==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-const finalState={subject:'all',cls:'all',focus:null,notice:'',importReceipt:null,tab:'classes',rating:'all',query:''};
+const finalState={subject:'all',cls:'all',focus:null,supportGroup:null,notice:'',importReceipt:null,tab:'classes',rating:'all',query:''};
 const FINAL_LOCAL_NOTE='الروبريك المحلي لمدرسة الرازي. التصنيف يوجّه الدعم ولا يغيّر نتيجة القياس أو يمثّل معيارًا وطنيًا أو دوليًا.';
 const FINAL_AGGREGATE_NOTE='التقدير العام لتوجيه الدعم، وليس مستوى مقاسًا للمادة. يظهر عند قياس كل المهارات الأساسية، ويأخذ أدنى تقدير بينها مع أسماء المهارات التي حدّدته. سرعة الحساب منفصلة.';
 function finalLocalRank(value,grade,edition){const b=FINAL_LOCAL_BANDS[grade];return edition!==13||!b||!whole(value,0,9)?null:value>=b[2]?3:value>=b[1]?2:value>b[0]?1:0;}
@@ -1660,22 +1660,24 @@ function finalStudentScale(x,expected,en){
 function finalStudentSummaryContent(groups){
  const r=resultPayload(),sections=[],expected=finalExpected(gradeOf(session.cls));
  for(const g of groups){
-  const en=g==='en',name=en?'English':FINAL_SUBJECTS[g],title='student-summary-'+g,body=el('tbody');
+  const en=g==='en',name=en?'English':FINAL_SUBJECTS[g],title='student-summary-'+g,body=el('tbody'),overall=finalSubjectOverall({cls:session.cls},{status:'current',snapshot:r},g);
   const keys=liveAssessmentSkills(g);
   for(const k of keys){
    const id='student-summary-skill-'+k.id,x=finalMeasurement({status:'current',snapshot:r},k,session.cls),text=en?finalEnglishText(finalMeasurementText(x)):finalMeasurementText(x),skill=en?finalEnglishText(FINAL_SKILL_NAMES[k.id]):FINAL_SKILL_NAMES[k.id];
    const rank=el('span',{cls:'student-result-badge'+(x.type==='level'?' assessment-rank-'+x.rank:''),text});
-   body.append(el('tr',{cls:'student-result-main-row'+(x.type==='level'||k.type==='speed'?' has-scale':'')},el('th',{scope:'row',id,text:skill}),el('td',{},rank)));
+   const evidence=x.type==='level'?(x.value===0?(en?'Not reached':'لم يثبت الأول'):String(x.value)):(x.type==='timed'?x.best+' / '+x.seconds+(en?' s':' ث'):'—');
+   body.append(el('tr',{cls:'student-result-main-row'+(x.type==='level'||k.type==='speed'?' has-scale':'')},el('th',{scope:'row',id,text:skill}),el('td',{cls:'student-evidence-cell',text:evidence}),el('td',{},rank)));
    const scale=finalStudentScale(x,expected,en);
-   if(scale)body.append(el('tr',{cls:'student-result-scale-row'},el('td',{colspan:'2',headers:id},scale)));
+   if(scale)body.append(el('tr',{cls:'student-result-scale-row'},el('td',{colspan:'3',headers:id},scale)));
    if(k.type==='speed'){
-    const rows=minuteRounds(r.m?.[k.id]),detail=el('td',{colspan:'2',headers:id},el('p',{cls:'note',text:finalTimedWords(x)}));
+    const rows=minuteRounds(r.m?.[k.id]),detail=el('td',{colspan:'3',headers:id},el('p',{cls:'note',text:finalTimedWords(x)}));
     if(rows.length&&['timed','provisional'].includes(x.type))detail.append(finalTimedAttempts(rows));
     body.append(el('tr',{cls:'student-result-scale-row student-result-speed'},detail));
    }
   }
-  const table=el('table',{cls:'student-results-table','aria-labelledby':title},el('thead',{},el('tr',{},el('th',{scope:'col',text:en?'Skill':'المهارة'}),el('th',{scope:'col',text:en?'Result':'النتيجة'}))),body);
-  sections.push(el('section',{cls:'final-student-subject',lang:en?'en':'ar',dir:en?'ltr':'rtl'},el('h4',{id:title,text:name}),table));
+  const table=el('table',{cls:'student-results-table','aria-labelledby':title},el('thead',{},el('tr',{},el('th',{scope:'col',text:en?'Skill':'المهارة'}),el('th',{scope:'col',text:en?'Level':'المستوى'}),el('th',{scope:'col',text:en?'Rating':'التقدير'}))),body);
+  const coverage=en?overall.measured+' of '+overall.total+' core skills assessed':'المهارات الأساسية المقاسة: '+overall.measured+' من '+overall.total;
+  sections.push(el('section',{cls:'final-student-subject',lang:en?'en':'ar',dir:en?'ltr':'rtl'},el('div',{cls:'student-report-heading'},el('h4',{id:title,text:name}),el('span',{cls:'note',text:coverage})),table));
  }
  const en=groups.length===1&&groups[0]==='en';
  return [...sections,el('p',{cls:'note',text:en?'Level differences are steps on this assessment scale, not percentages. Your teacher can review the detailed result.':'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'})];
@@ -1990,26 +1992,12 @@ function finalMinutePilot(subject,grade){
  const rank=c>=rule.excellentCorrect&&scaled>=rule.excellentPct*n?3:c>=rule.meetsCorrect&&scaled>=rule.meetsPct*n?2:c<rule.intensiveBelowCorrect&&scaled<rule.intensiveBelowPct*n?0:1;
  return {type:'rated',rank,row};
 }
-function finalMinutePilotLabel(p){return p.type==='rated'?RAZI.classification[p.rank]:p.type==='interrupted'?'غير مقيّمة: محاولة منقطعة':p.type==='legacy'?'غير مقيّمة: لا يتوفر إجمالي الإجابات':p.type==='sparse'?'غير مقيّمة: عينة محدودة':'غير مقيّمة: لا توجد محاولة قابلة للمقارنة';}
+function finalMinutePilotLabel(p){return p.type==='rated'?RAZI.classification[p.rank]:p.type==='interrupted'?'غير مقيّمة: قياس منقطع':p.type==='legacy'?'غير مقيّمة: لا يتوفر إجمالي الإجابات':p.type==='sparse'?'غير مقيّمة: عينة محدودة':'غير مقيّمة: لا يوجد قياس قابل للمقارنة';}
 function finalMinutePilotBadge(p){
  const cls=p.type==='rated'?'assessment-rank-'+p.rank:'assessment-evidence-older';
  const box=el('div',{cls:'assessment-rating-box assessment-minute-pilot'},el('span',{cls:'assessment-rating '+cls,text:finalMinutePilotLabel(p)}));
- if(p.row)box.append(el('small',{text:'المحاولة 1: '+finalTimedEvidence(p.row)}));
+ if(p.row)box.append(el('small',{text:finalTimedEvidence(p.row)}));
  return box;
-}
-function finalTimedNote(entry,updated){
- const key=finalSnapId(entry),rows=minuteRounds(entry.m?.math_speed),wrap=el('div',{cls:'assessment-timed-note'}),readable=el('p',{cls:'assessment-note',role:'status'}),message=el('p',{cls:'note',role:'status'});
- const round=el('select',{'aria-label':'المحاولة التي شاهدها المعلّم'}),event=el('select',{'aria-label':'ما لاحظه المعلّم مباشرة'});
- round.append(el('option',{value:'',text:'اختر المحاولة التي شاهدتها'}));for(const [i,row] of rows.entries())round.append(el('option',{value:String(i+1),text:'المحاولة '+(i+1)+' · '+finalTimedCount(row.correct,row.seconds)}));
- event.append(el('option',{value:'',text:'اختر ما لاحظته'}));for(const [v,text] of Object.entries(FINAL_TIMED_OBSERVATIONS))event.append(el('option',{value:v,text}));
- const del=finalButton('حذف الملاحظة من التقرير',()=>{if(!finalTeacherOn())return;try{const docs=finalTimedNotes();delete docs[key];localStorage.setItem(FINAL_SPEED_NOTES,JSON.stringify(docs));paint();updated?.();message.textContent='حُذفت الملاحظة من هذا التقرير.';}catch{message.textContent='تعذّر حذف الملاحظة.';}},'ghost');
- const save=finalButton('حفظ ملاحظة هذه المحاولة',()=>{if(!finalTeacherOn()||!whole(+round.value,1,rows.length)||!Object.hasOwn(FINAL_TIMED_OBSERVATIONS,event.value))return;
-  try{const docs=finalTimedNotes();docs[key]={v:2,round:+round.value,event:event.value};localStorage.setItem(FINAL_SPEED_NOTES,JSON.stringify(docs));paint();updated?.();message.textContent='حُفظت ملاحظة المعلّم في هذا المتصفّح.';}catch{message.textContent='تعذّر حفظ الملاحظة في المتصفّح.';}},'secondary');
- function state(){save.disabled=!round.value||!event.value;message.textContent='';}
- function paint(){const obs=finalTimedObservation(entry),prior=finalTimedNotes()[key];round.value=obs?String(obs.round):'';event.value=obs?.event||'';del.hidden=!obs;
-  readable.textContent=obs?'ملاحظة المعلّم المسجّلة: '+obs.text:typeof prior==='string'&&prior!=='none'?'ملاحظة سابقة عامة لم تُعرض؛ لا تُعتمد دون مشاهدة وتوثيق محاولة محدّدة.':'لا توجد ملاحظة مباشرة مسجّلة لهذه العيّنة.';state();}
- round.onchange=event.onchange=state;paint();
- wrap.append(readable,el('p',{cls:'note',text:'سجّل ما شاهدته مباشرة فقط. العدد وحده لا يدلّ على تعثّر أو إتقان. الأكواد السابقة قد لا تتضمّن إجمالي الإجابات المُرسلة.'}),el('div',{cls:'assessment-timed-editor'},el('label',{},'المحاولة ',round),el('label',{},'الملاحظة ',event),save,del,message));return wrap;
 }
 function finalTimedAttempts(rows){
  const valid=Array.isArray(rows)?rows.filter(x=>whole(x.correct,0,6000)&&[60,90].includes(x.seconds)):[],box=el('ul',{cls:'assessment-timed-private'});
@@ -2070,7 +2058,7 @@ function finalProfile(host,p,data,groups){
  const g=gradeOf(p.cls),by=data.byPerson.get(p.key)||{},scope=groups.map(x=>FINAL_SUBJECTS[x]).join('، ');
  const a=el('article',{cls:'assessment-profile'},el('h2',{text:'التقرير الفردي'}),el('p',{},el('strong',{text:p.name}),' | الصف ',el('bdi',{dir:'ltr',text:p.cls}),' | '+scope),el('p',{cls:'assessment-note',text:'التقرير يصف الأدلة الحالية لكل مهارة. تحقّق من الحالات المتعارضة أو غير المكتملة بعينة جديدة أو ملاحظة صفية قبل تثبيت قرار دعم. الفجوة فرق في ترتيب مستويات الروبريك، لا نسبة من التعلّم.'}));
  const proposals=[], review=[], strengths=[];
- for(const group of groups){const s=by[group],b=el('section',{cls:'assessment-subject-profile'},el('h3',{text:FINAL_SUBJECTS[group]}));b.append(el('div',{cls:'assessment-subject-overall'},finalOverallBadge(finalSubjectOverall(p,s,group)),el('span',{cls:'note',text:'تقدير عام لتوجيه الدعم؛ لا يمثّل مستوى المادة.'})));if(s?.date)b.append(el('p',{cls:'note'},'آخر تاريخ مسجّل للمادة: ',el('bdi',{dir:'ltr',text:s.date})));
+ for(const group of groups){const s=by[group],b=el('section',{cls:'assessment-subject-profile'},el('h3',{text:FINAL_SUBJECTS[group]}));const planButton=finalButton(group==='en'?'English support plan | A4':'خطة دعم '+FINAL_SUBJECTS[group]+' | A4',()=>{finalState.supportGroup=group;render();},'secondary support-open-plan');if(group==='en'){planButton.lang='en';planButton.dir='ltr';}b.append(planButton);b.append(el('div',{cls:'assessment-subject-overall'},finalOverallBadge(finalSubjectOverall(p,s,group)),el('span',{cls:'note',text:'تقدير عام لتوجيه الدعم؛ لا يمثّل مستوى المادة.'})));if(s?.date)b.append(el('p',{cls:'note'},'آخر تاريخ مسجّل للمادة: ',el('bdi',{dir:'ltr',text:s.date})));
   if(finalChoiceNote(s))b.append(el('p',{cls:'assessment-note',text:finalChoiceNote(s)}));
   if(s?.olderCount)b.append(el('p',{cls:'note',text:'نتائج سابقة غير مقارنة: '+s.olderCount+'؛ لا تُستخدم لإظهار تقدّم أو تراجع.'}));
   const keys=liveAssessmentSkills(group),cols=['المهارة','الدليل','التقدير المحلي','الموضع والفجوة','نقطة العمل والهدف'];const t=el('table',{cls:'report assessment-grid'},el('thead',{},el('tr',{},...cols.map(x=>finalTCell('th',x,{scope:'col'}))))),body=el('tbody');
@@ -2079,11 +2067,8 @@ function finalProfile(host,p,data,groups){
    const visual=el('td',{'data-label':cols[3],cls:'assessment-skill-visual'},finalScale(x,finalExpected(g),k)),ratingCell=el('td',{'data-label':cols[2]});
    if(k.type==='speed'){
     ratingCell.append(finalMinutePilotBadge(finalMinutePilot(s,g)));
-    const rows=minuteRounds(s?.snapshot?.m[k.id]);visual.append(el('p',{cls:'note',text:finalTimedWords(x)}));
-    if(rows.length&&['timed','provisional'].includes(x.type))visual.append(finalTimedAttempts(rows));
-    if(x.type==='timed')visual.append(finalTimedNote(s.snapshot,()=>{ratingCell.replaceChildren(finalMinutePilotBadge(finalMinutePilot(s,g)));host.querySelector('.assessment-a4')?.replaceWith(finalPrintIndividual(p,data));}));
    }else ratingCell.textContent=finalMeasurementText(x);
-   body.append(el('tr',{},finalTCell('th',name,{scope:'row'}),finalTCell('td',value,{'data-label':cols[1]}),ratingCell,visual,el('td',{'data-label':cols[4],cls:'assessment-objective-cell'},finalSkillAction(k,x))));
+   body.append(el('tr',{},finalTCell('th',name,{scope:'row'}),finalTCell('td',value,{'data-label':cols[1]}),ratingCell,visual,el('td',{'data-label':cols[4],cls:'assessment-objective-cell'},k.type==='speed'?el('span',{cls:'note',text:'مؤشر زمني مستقل؛ لا هدف مستوى.'}):finalSkillAction(k,x))));
    if(x.type==='level'&&x.rank<2){const a=finalSkillObjective(k,x);if(a)proposals.push({name,group,level:a.level,x,row:[a.point,a.action,a.goal]});}
    else if(x.type==='level')strengths.push(name);
    else if(x.type!=='timed')review.push({name,x});
@@ -2161,12 +2146,98 @@ function finalPrintIndividual(p,dataset){
   }
  }table.append(body);root.append(table);
  const timedRows=by.math?.status==='current'&&['timed','provisional'].includes(timed.type)?minuteRounds(by.math.snapshot?.m.math_speed):[];
- const obs=timed.type==='timed'?finalTimedObservation(by.math.snapshot):null;
  const pilot=finalMinutePilot(by.math,gradeOf(p.cls)),shown=pilot.row||timedRows[0];
  const speedLine=el('div',{},el('strong',{text:'سرعة الحساب: '+finalMinutePilotLabel(pilot)}),...(shown?[' | '+finalTimedEvidence(shown)+(shown.seconds===90?' (وقت ممتد)':'')]:[]));
- root.append(el('section',{cls:'assessment-a4-speed'},speedLine,...(obs?[el('div',{text:'ملاحظة المعلّم: '+obs.text})]:[])));
+ root.append(el('section',{cls:'assessment-a4-speed'},speedLine));
  if(needs.length)root.append(el('p',{cls:'assessment-print-review',text:'مهارات تحتاج مراجعة الدليل: '+needs.length+'. استكملها قبل اتخاذ قرار.'}));
  root.append(el('footer',{cls:'assessment-a4-foot'},el('p',{text:'* فرق خطوات على السلّم: المتوقع للصف '+expected+'، والنقطة هي المقاس والمعيّن هو المتوقع. علامة + تعني فوق المتوقع. التقدير العام مبني على أدنى تقدير بين المهارات الأساسية عند اكتمالها، وليس مستوى مقاسًا للمادة.'}),el('p',{text:'هذا تقدير محلي يوجّه الدعم، لا معيار دولي ولا حكم نهائي. التقرير للاستخدام المدرسي.'})));return root;
+}
+/* English rendering of the existing next-level support targets, not a separate scoring rule. */
+const FINAL_EN_PLAN={
+ en_read:[
+  ['Explicit information','Highlight question words and key names in a short text.','Find the detail and match it to a phrase in a new text.'],
+  ['Word or pronoun reference','Link pronouns to the nouns they refer to; compare nearby choices.','Identify the referent and point to the sentence that supports it.'],
+  ['Sequence and procedural detail','Use time markers to order events and separate days, duration and steps.','Order the instructions and identify a time detail in a new text.'],
+  ['Stated cause and effect','Use because and so to pair causes with effects in nearby sentences.','Link a decision to its cause and point to the relevant words.'],
+  ['Inference and predictions','Use clues in the text rather than relying on personal experience.','Predict what changes when a condition changes, citing the text.'],
+  ['Summarising and main idea','Compare a heading for the whole passage with one for a single detail.','Summarise the main ideas without adding unsupported information.'],
+  ['Role of structure and examples','Compare the role of examples, background and contrasts across paragraphs.','Explain whether a detail supplies an example or background and why.'],
+  ['Comparing viewpoints and options','List each proposal’s goal, constraint, advantage and trade-off.','Compare proposals and explain an advantage tied to a stated condition.'],
+  ['Evaluating evidence and conclusions','Discuss what a survey or test can and cannot establish.','Identify a supported conclusion and suggest a test that could strengthen it.']
+ ],
+ en_dict:[
+  ['Basic letters','Practise matching letter names to written forms using clear audio.','Write the English letter heard.'],
+  ['Similar letter names','Contrast pairs with similar names; reveal the written letter after the response.','Write the correct letter from a similar-sounding pair.'],
+  ['Three-letter words','Segment beginning, middle and final sounds, then build the written word.','Spell a new three-letter word without answer choices.'],
+  ['Letter groups and syllables','Isolate the target sound or letter group, then rebuild a word in context.','Spell a new word that uses the target sound-spelling pattern.'],
+  ['Common irregular words','Compare regular and unexpected spellings, then hide the example before recall.','Spell a common irregular word in a new sentence.'],
+  ['Common compound words','Combine two meaningful parts and practise writing the compound in context.','Write a familiar compound in a new context. Apply the school’s accepted spacing policy.'],
+  ['Regular past tense with -ed','Change regular verbs to the past in context and compare how -ed sounds.','Write a new regular past-tense verb with -ed.'],
+  ['Spelling changes with -ing','Practise adding -ing directly, dropping final e or doubling the final letter when needed.','Write a new -ing form using the relevant spelling change.'],
+  ['Choosing spellings for homophones','Compare meanings of homophones in clear sentences before writing.','Choose the correct spelling and name the meaning clue.']
+ ],
+ en_listen:[
+  ['One spoken detail','Practise finding a name, object or place in a short recording.','Identify one explicit detail in a new clip without a transcript.'],
+  ['Two spoken details','Use two simple symbols for details such as the speaker and the place.','Recall both details and how the recording connects them.'],
+  ['Spoken sequence','Use before-and-after cards to arrange spoken instructions or events.','Put the steps in the order heard in a new clip.'],
+  ['Spoken restriction','Identify words such as only, except or before and apply the restriction.','Choose an action that follows the restriction heard.'],
+  ['Practical response','Turn a spoken direction into a concrete action.','Suggest a response and link it to a spoken direction.'],
+  ['Speaker’s purpose','Compare a request, warning and explanation by their wording, not just tone.','Identify the purpose and give a clue from the recording.'],
+  ['Inferring priority','Compare what must happen now with what can wait.','Choose the first action and cite the words that establish priority.'],
+  ['Comparing two accounts','Listen to two accounts separately and compare one feature.','Name one agreement and one difference between the accounts.'],
+  ['Identifying an omitted condition','Compare original spoken instructions with a summary that leaves out a condition.','Identify the missing condition and explain its effect.']
+ ],
+ en_vocab:[
+  ['Direct opposites','Contrast a familiar pair, such as open and closed, in two scenes.','Choose the opposite of a new word in a clear context.'],
+  ['Synonym substitution','Replace a word within a sentence and check that the meaning stays the same.','Choose a replacement that preserves the meaning.'],
+  ['Meaning categories','Sort words into groups such as tools and places and discuss why they fit.','Sort new words and explain the grouping.'],
+  ['Meaning in context','Compare possible meanings and identify the clue that resolves them.','Choose the meaning and point to a clue in the sentence.'],
+  ['Natural word combinations','Practise expressions such as make a decision rather than translating word for word.','Complete a natural expression in a new sentence.'],
+  ['Shades of meaning','Order related words, such as worried and terrified, by intensity.','Choose a word with the appropriate intensity and explain why.'],
+  ['Unfamiliar figurative language','Compare the literal reading with what a new image suggests in context.','Explain a new figurative expression using a clue from the text.'],
+  ['Language for the situation','Compare formal and informal wording that conveys the same meaning.','Choose a suitable expression for the situation and explain the choice.'],
+  ['Expression meaning from context','Compare possible meanings of a new expression and identify the supporting clue.','Interpret a new expression from clear clues without needing to know it in advance.']
+ ]
+};
+const FINAL_EN_PLAN_RECHECK={
+ en_read:['A new English text','Choose an answer and point to a clue in the text.'],
+ en_dict:['A new dictation with clear audio','Write what was heard; apply the accepted-answer policy.'],
+ en_listen:['An independent English audio clip','Answer questions on a clear recording without a transcript.'],
+ en_vocab:['New English words in context','Choose a meaning from context without relying on familiarity with an expression.']
+};
+function finalSupportPreview(p,data,group){
+ const en=group==='en',pick=(ar,eng)=>en?eng:ar,subject=pick(FINAL_SUBJECTS[group],'English'),snapshot=data.byPerson.get(p.key)?.[group],grade=gradeOf(p.cls);
+ const panel=el('article',{cls:'support-print-sheet',dir:en?'ltr':'rtl',lang:en?'en':'ar'}),heading=pick('خطة الدعم المقترحة | '+subject,subject+' Support Plan');
+ const sourceSchool=document.querySelector('.topbar .platform-school-logo'),sourceCharter=document.querySelector('.topbar .platform-charter-wordmark');
+ function logo(source,alt){return el('img',{src:source?.getAttribute('src')||'',alt,loading:'eager',decoding:'sync'});}
+ const header=el('header',{cls:'support-print-head'},logo(sourceSchool,pick('شعار مدرسة الرازي','Al-Razi School logo')),el('div',{},el('p',{text:pick('مدرسة الرازي للبنين | الحلقة الثانية','Al-Razi Boys School | Cycle 2')}),el('h1',{text:heading})),logo(sourceCharter,pick('الميثاق الوطني للتعليم','National Education Charter')));
+ const meta=el('dl',{cls:'support-print-meta'},el('div',{},el('dt',{text:pick('اسم الطالب','Student')}),el('dd',{},el('bdi',{dir:'auto',text:p.name}))),el('div',{},el('dt',{text:pick('الصف والشعبة','Grade and class')}),el('dd',{},el('bdi',{dir:'ltr',text:p.cls}))),el('div',{},el('dt',{text:pick('تاريخ القياس','Assessment date')}),el('dd',{},el('bdi',{dir:'ltr',text:snapshot?.date||pick('لا يوجد','Not recorded')}))));
+ panel.append(header,meta,el('p',{cls:'support-print-intro',text:pick('خطة للمعلّم. الهدف المقترح هو المستوى التالي للمهارة المقاسة دون المتوقع. تُؤكَّد الأهداف بعينة جديدة مستقلة، ولا يُعطى مستوى لدليل ناقص أو قديم أو متعارض.','Teacher use. The suggested target is the next level for a measured skill below expectation. Confirm it with an independent sample. No level is assigned to missing, older or conflicting evidence.')}));
+ const body=el('tbody'),rows=liveAssessmentSkills(group).filter(k=>k.type!=='speed').map(k=>({k,x:finalMeasurement(snapshot,k,p.cls)}));
+ for(const {k,x} of rows){
+  const objective=finalSkillObjective(k,x),measured=x.type==='level',need=measured&&x.rank<2;
+  const status=measured?(x.value?pick('المستوى '+x.value,'Level '+x.value):pick('لم يثبت المستوى الأول','Level 1 not reached')):pick(finalMeasurementText(x),finalEnglishText(finalMeasurementText(x)));
+  const kind=need?pick('هدف مقترح: المستوى '+objective?.level,'Proposed target: Level '+objective?.level):measured?pick('لا هدف دعم إلزامي','No required support target'):pick('استكمال القياس دون تحديد مستوى','Gather evidence without assigning a level');
+  const action=need&&objective?(en?FINAL_EN_PLAN[k.id][objective.level-1]:[objective.point,objective.action,objective.short]):null;
+  const recheck=en?FINAL_EN_PLAN_RECHECK[k.id]:[FINAL_SAMPLE_POINTS[k.id],FINAL_SAMPLE_OBJECTIVES[k.id]];
+  const next=el('td',{},el('strong',{text:kind}));
+  if(action)next.append(el('p',{text:action[0]+' · '+action[1]}),el('p',{},el('b',{text:pick('التحقق: ','Check: ')}),action[2]));
+  else if(!measured)next.append(el('p',{text:recheck[0]+pick('. ','. ')+recheck[1]}),el('p',{text:x.type==='older'?pick('استخدم عينة من الإصدار الحالي.','Use a sample from the current edition.'):x.type==='conflict'?pick('أعد القياس بعينة مستقلة قبل أي تقدير.','Reassess with an independent sample before grading.'):
+   pick('استخدم عينة قصيرة تناسب مستوى البداية.','Use a short sample at an appropriate starting level.')}));
+  const name=finalSkillLabel(k);
+  body.append(el('tr',{},el('th',{scope:'row',text:pick(name,finalEnglishText(name))}),el('td',{},el('strong',{text:status}),measured?el('p',{text:pick(finalMeasurementText(x),finalEnglishText(finalMeasurementText(x)))}):null),next));
+ }
+ const table=el('table',{cls:'support-print-table','aria-label':heading},el('thead',{},el('tr',{},...[["المهارة","Skill"],["الدليل الحالي","Current evidence"],["خطوة العمل والتحقق","Action and evidence to check"]].map(([ar,eng])=>el('th',{scope:'col',text:pick(ar,eng)})))),body);
+ panel.append(table);
+ if(group==='math')panel.append(el('p',{cls:'support-print-foot',text:'سرعة الحساب مؤشر مستقل، ولا يُشتق منه هدف مستوى في هذه الخطة.'}));
+ panel.append(el('p',{cls:'support-print-foot',text:pick('للاستخدام المدرسي. راجع ملاءمة الخطة قبل اعتمادها.','For school use. Review the proposed plan before adopting it.')}));
+ const msg=el('p',{cls:'note',role:'status'}),print=finalButton(pick('طباعة خطة الدعم | A4','Print support plan | A4'),async()=>{
+  if(!finalTeacherOn())return;print.disabled=true;try{
+   const logos=[...panel.querySelectorAll('img')];await Promise.all(logos.map(img=>img.decode()));
+   if(panel.isConnected&&finalTeacherOn())window.print();
+  }catch{msg.textContent=pick('تعذّر تحميل أحد الشعارين. أعد فتح الخطة قبل الطباعة.','A logo could not load. Reopen the plan before printing.');}finally{print.disabled=false;}
+ });
+ return el('main',{cls:'main-card assessment-report support-plan-preview',dir:en?'ltr':'rtl',lang:en?'en':'ar'},el('div',{cls:'support-preview-actions'},finalButton(pick('العودة إلى تقرير الطالب','Back to student report'),()=>{finalState.supportGroup=null;render();},'secondary'),print,msg),panel);
 }
 function finalTeacherReport(root){
  if(!finalTeacherOn()){screen='teacherGate';render();return;}
@@ -2177,10 +2248,11 @@ function finalTeacherReport(root){
   return;
  }
  const roster=finalRoster(),data=finalBuildDataset(roster),groups=finalGroups(),people=finalScopeStudents(roster);
- if(finalState.focus&&!people.some(x=>x.key===finalState.focus))finalState.focus=null;
+ if(finalState.focus&&!people.some(x=>x.key===finalState.focus)){finalState.focus=null;finalState.supportGroup=null;}
+ if(finalState.focus&&groups.includes(finalState.supportGroup)){root.append(finalSupportPreview(roster.rows.get(finalState.focus),data,finalState.supportGroup));return;}
  const scope=finalState.cls==='all'?'المدرسة حسب القائمة الحالية':'الشعبة '+finalWesternText(finalState.cls);
  const panel=el('main',{cls:'main-card assessment-report'+(finalState.focus?' assessment-individual-mode':'' )},el('h2',{text:'لوحة المعلّم | التقييم والتقارير'}));root.append(panel);
- const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);finalTeacherView=null;finalTeacherReadError=false;Object.assign(finalState,{focus:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:'',notice:'',importReceipt:null});screen='login';render();},'ghost'));panel.append(actions);
+ const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);finalTeacherView=null;finalTeacherReadError=false;Object.assign(finalState,{focus:null,supportGroup:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:'',notice:'',importReceipt:null});screen='login';render();},'ghost'));panel.append(actions);
  if(finalTeacherReadError)panel.append(el('p',{cls:'note assessment-note',role:'alert',text:'تعذّر تحديث سجل النتائج الآن؛ المعروض هو آخر سجل أمكن قراءته.'}),finalButton('إعادة محاولة قراءة النتائج',()=>finalSyncTeacher(),'secondary'));
  if(!finalState.focus){const tabs=el('nav',{cls:'assessment-tabs','aria-label':'أقسام لوحة المعلّم'});for(const [id,label] of [['classes','الصفوف'],['stats','الإحصائيات']]){const b=finalButton(label,()=>{finalState.tab=id;render();},'assessment-tab');b.setAttribute('aria-pressed',String(finalState.tab===id));tabs.append(b);}panel.append(tabs);}
  const lenses=el('div',{cls:'assessment-lenses'+(!finalState.focus&&finalState.tab==='classes'?' assessment-class-lenses':'')},finalState.focus?null:finalSelect('assessment-scope','النطاق',[['all','كل الصفوف والشعب'],...classKeys().map(x=>[x,'الشعبة '+finalWesternText(x)])],finalState.cls,x=>{finalState.cls=x;finalState.focus=null;}),finalSelect('assessment-subject','المادة',[['all','كل المواد'],['ar','العربية فقط'],['en','الإنجليزية فقط'],['math','الرياضيات فقط']],finalState.subject,x=>{finalState.subject=x;}),!finalState.focus&&finalState.tab==='classes'?finalSelect('assessment-rating','التقديرات',[['all','كل التقديرات'],...RAZI.classification.map((x,i)=>['rank-'+i,x])],finalState.rating,x=>{finalState.rating=x;}):null);
