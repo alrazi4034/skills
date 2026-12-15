@@ -45,17 +45,56 @@ function finalRememberStudentView(){
  if(document.body.dataset.page!=='test'||!session||!['home','test','subjectResult','subjectSummary'].includes(screen))return;
  try{sessionStorage.setItem('razi_v13_route',JSON.stringify({page:'test',view:screen,session,subject:chosenSubject,extra:screen==='test'?(testCtx?.skill?.id||null):null}));}catch{}
 }
+// Larger progress snapshots can outgrow a browser's localStorage limit. Try a lossless
+// alternate representation of this SAME record, never deleting unrelated data or evidence.
+const FINAL_PROGRESS_PREFIX='RZP1:',FINAL_PROGRESS_CODE_LIMIT=65536,FINAL_PROGRESS_MAX_BYTES=16000000;
+function finalCompressProgress(json){
+ const bytes=new TextEncoder().encode(json);if(!bytes.length||bytes.length>FINAL_PROGRESS_MAX_BYTES)return null;
+ const pairs=new Map(),codes=[];let next=256,w=bytes[0];
+ for(let i=1;i<bytes.length;i++){const b=bytes[i],k=w*256+b,v=pairs.get(k);if(v!==undefined){w=v;continue;}codes.push(w);if(next<FINAL_PROGRESS_CODE_LIMIT)pairs.set(k,next++);w=b;}
+ codes.push(w);if(FINAL_PROGRESS_PREFIX.length+Math.ceil(codes.length*8/3)>=json.length)return null;
+ let binary='';for(let i=0;i<codes.length;i+=4096){const part=[];for(const c of codes.slice(i,i+4096))part.push(c>>>8,c&255);binary+=String.fromCharCode(...part);}
+ return FINAL_PROGRESS_PREFIX+btoa(binary);
+}
+function finalExpandProgress(raw){
+ if(!raw.startsWith(FINAL_PROGRESS_PREFIX))return raw;
+ const binary=atob(raw.slice(FINAL_PROGRESS_PREFIX.length));if(!binary.length||binary.length%2||binary.length>FINAL_PROGRESS_MAX_BYTES*2)throw Error('progress-codec');
+ const prefix=new Uint16Array(FINAL_PROGRESS_CODE_LIMIT),suffix=new Uint8Array(FINAL_PROGRESS_CODE_LIMIT),stack=new Uint8Array(FINAL_PROGRESS_CODE_LIMIT+1);
+ let result=new Uint8Array(Math.min(FINAL_PROGRESS_MAX_BYTES,Math.max(1024,binary.length*2))),size=0,next=256,prev=-1,first=0;
+ function byte(b){if(size===FINAL_PROGRESS_MAX_BYTES)throw Error('progress-size');if(size===result.length){const buf=new Uint8Array(Math.min(FINAL_PROGRESS_MAX_BYTES,result.length*2));buf.set(result);result=buf;}result[size++]=b;}
+ for(let i=0;i<binary.length;i+=2){let code=(binary.charCodeAt(i)<<8)|binary.charCodeAt(i+1),w=code,j=0;
+  if(w===next&&prev>=0&&next<FINAL_PROGRESS_CODE_LIMIT){stack[j++]=first;w=prev;}else if(w>=next)throw Error('progress-codec');
+  while(w>=256){if(j>=stack.length-1)throw Error('progress-codec');stack[j++]=suffix[w];w=prefix[w];}first=w;stack[j++]=w;while(j)byte(stack[--j]);
+  if(prev>=0&&next<FINAL_PROGRESS_CODE_LIMIT){prefix[next]=prev;suffix[next++]=first;}prev=code;
+ }
+ return new TextDecoder('utf-8',{fatal:true}).decode(result.subarray(0,size));
+}
+function finalProgressWrite(key,json,prior){
+ // Keep compatibility with existing JSON saves unless quota really requires compression.
+ try{localStorage.setItem(key,json);return json;}catch(e){if(e?.name!=='QuotaExceededError'&&e?.name!=='NS_ERROR_DOM_QUOTA_REACHED'&&e?.code!==22&&e?.code!==1014)throw e;}
+ const compact=finalCompressProgress(json);if(!compact||localStorage.getItem(key)!==prior)throw Object.assign(Error('quota'),{name:'QuotaExceededError'});
+ if(finalExpandProgress(compact)!==json)throw Error('progress-codec');
+ localStorage.setItem(key,compact);return compact;
+}
+function finalRetryProgress(){
+ if(progSourceUnknown){
+  // Do not write the empty placeholder produced by a failed initial read.
+  loadProg(screen==='test'&&testCtx?.skill?.id==='math_speed');if(!progSourceUnknown&&!progInvalidStored&&!progWriteIssue){screen='home';testCtx=null;render();}else finalShowProgressNotice();return false;
+ }
+ return saveProg();
+}
 function finalShowProgressNotice(){
  const root=document.querySelector('#app');if(!root)return;
  root.querySelector('#progress-save-notice')?.remove();if(!session||!progWriteIssue||!['home','test','subjectResult','subjectSummary'].includes(screen))return;
- const copy={changed:'حُمّل آخر تقدّم محفوظ. لم يُسجَّل التعديل من هذه الشاشة. أغلق أي تبويب آخر للاختبار، ثم تابع من هنا.',io:'تعذّر حفظ التقدّم في هذا المتصفّح. اترك الصفحة مفتوحة وأعد المحاولة قبل المغادرة.',unreadable:'تعذّرت قراءة التقدّم المحفوظ. لم يُستبدل السجلّ؛ راجع المعلّم قبل بدء محاولة جديدة.'};
+ const cause=progStorageCause==='quota'?'مساحة حفظ المتصفّح ممتلئة.':progStorageCause==='denied'?'المتصفّح لا يسمح بتخزين تقدّم الاختبار الآن.':'تعذّر الوصول إلى مساحة حفظ التقدّم في المتصفّح.';
+ const copy={changed:'حُمّل آخر تقدّم محفوظ. لم يُسجَّل التعديل من هذه الشاشة. أغلق أي تبويب آخر للاختبار، ثم تابع من هنا.',io:cause+' اترك الصفحة مفتوحة، ولا تمسح بيانات الموقع. أعد المحاولة قبل المغادرة.',unreadable:'تعذّرت قراءة التقدّم المحفوظ. لم يُستبدل السجلّ؛ راجع المعلّم قبل بدء محاولة جديدة.'};
  const node=el('div',{id:'progress-save-notice',cls:'feedback info',role:'alert'},el('p',{text:copy[progWriteIssue]}));
- if(progWriteIssue==='io')node.append(finalButton('إعادة محاولة الحفظ',()=>{if(saveProg())render();},'secondary'));
- (root.firstElementChild||root).prepend(node);
+ if(progWriteIssue==='io')node.append(finalButton('إعادة محاولة الحفظ',()=>{if(finalRetryProgress())render();},'secondary'));
+ const card=root.querySelector('.main-card');(card||root).prepend(node);
 }
 function finalReloadStudentProgress(notice='',force=false){
  if(!session||!['home','test','subjectResult','subjectSummary'].includes(screen)||progWriteIssue==='io'&&!force)return;
- let latest;try{latest=localStorage.getItem(progKey());}catch{progWriteIssue='io';finalShowProgressNotice();return;}
+ let latest;try{latest=localStorage.getItem(progKey());}catch(err){markProgIssue(err);return;}
  if(!force&&latest===progStorageRaw)return;
  const k=screen==='test'?testCtx?.skill:null;
  loadProg(k?.id==='math_speed');if(notice&&!progWriteIssue)progWriteIssue=notice;
@@ -67,6 +106,7 @@ function finalBoot(){
  finalWatchWestern();
  const page=document.body.dataset.page;screen='login';
  if(page==='report'){screen=finalTeacherOn()?'teacher':'teacherGate';render();return;}
+ window.addEventListener('beforeunload',e=>{if(!session||!progUnsaved)return;e.preventDefault();e.returnValue='';});
  window.addEventListener('pageshow',e=>{if(e.persisted)finalReloadStudentProgress();});
  window.addEventListener('storage',e=>{if(session&&e.key===progKey()&&screen!=='test')finalReloadStudentProgress();});
  if(page==='test')try{const route=JSON.parse(sessionStorage.getItem('razi_v13_route')||'null');if(route?.page==='test'&&route.session&&(route.subject===null||Object.hasOwn(FINAL_SUBJECTS,route.subject))){
