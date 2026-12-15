@@ -21,3 +21,8 @@
 .assessment-subject-unlock .note{flex-basis:100%;margin:0;}
 .final-student-result textarea.subject-result-code{font-size:clamp(10px,3.1vw,14px);}
 @media(max-width:520px){.razi-decor-heading{background-size:22% auto,auto;padding-inline-end:clamp(60px,23%,98px)}}
+/* Disabled controls stay clearly distinct from actions the student can use. */
+body button:disabled,body button[aria-disabled="true"],body .subject-skill.locked{
+ background:#edf0f0!important;color:#53615f!important;border-color:#d6dddd!important;opacity:1!important;cursor:default;box-shadow:none!important;
+}
+body .subject-skill.locked :is(strong,span){color:inherit;}
