@@ -42,25 +42,25 @@ function finalGate(root){
  card.append(f,finalButton('العودة لاختيار الصف والاسم',()=>{finalTeacherSet(false);screen='login';render();},'ghost'));root.append(card);
 }
 function finalRememberStudentView(){
- if(document.body.dataset.page!=='test'||!session||!['home','test','subjectResult'].includes(screen))return;
+ if(document.body.dataset.page!=='test'||!session||!['home','test','subjectResult','subjectSummary'].includes(screen))return;
  try{sessionStorage.setItem('razi_v13_route',JSON.stringify({page:'test',view:screen,session,subject:chosenSubject,extra:screen==='test'?(testCtx?.skill?.id||null):null}));}catch{}
 }
 function finalShowProgressNotice(){
  const root=document.querySelector('#app');if(!root)return;
- root.querySelector('#progress-save-notice')?.remove();if(!session||!progWriteIssue||!['home','test','subjectResult'].includes(screen))return;
+ root.querySelector('#progress-save-notice')?.remove();if(!session||!progWriteIssue||!['home','test','subjectResult','subjectSummary'].includes(screen))return;
  const copy={changed:'حُمّل آخر تقدّم محفوظ. لم يُسجَّل التعديل من هذه الشاشة. أغلق أي تبويب آخر للاختبار، ثم تابع من هنا.',io:'تعذّر حفظ التقدّم في هذا المتصفّح. اترك الصفحة مفتوحة وأعد المحاولة قبل المغادرة.',unreadable:'تعذّرت قراءة التقدّم المحفوظ. لم يُستبدل السجلّ؛ راجع المعلّم قبل بدء محاولة جديدة.'};
  const node=el('div',{id:'progress-save-notice',cls:'feedback info',role:'alert'},el('p',{text:copy[progWriteIssue]}));
  if(progWriteIssue==='io')node.append(finalButton('إعادة محاولة الحفظ',()=>{if(saveProg())render();},'secondary'));
  (root.firstElementChild||root).prepend(node);
 }
 function finalReloadStudentProgress(notice='',force=false){
- if(!session||!['home','test','subjectResult'].includes(screen)||progWriteIssue==='io'&&!force)return;
+ if(!session||!['home','test','subjectResult','subjectSummary'].includes(screen)||progWriteIssue==='io'&&!force)return;
  let latest;try{latest=localStorage.getItem(progKey());}catch{progWriteIssue='io';finalShowProgressNotice();return;}
  if(!force&&latest===progStorageRaw)return;
  const k=screen==='test'?testCtx?.skill:null;
  loadProg(k?.id==='math_speed');if(notice&&!progWriteIssue)progWriteIssue=notice;
  if(k){const st=skillState(k.id);if(st?.status==='active'||k.type==='speed'&&st?.status==='done'&&st.speedRound)testCtx={skill:k,st};else screen='home';}
- if(screen==='subjectResult'&&(!chosenSubject||!subjectReady(chosenSubject)))screen='home';
+ if(screen==='subjectResult'&&!finalAllReady()||screen==='subjectSummary'&&(!chosenSubject||!subjectReady(chosenSubject)))screen='home';
  render();
 }
 function finalBoot(){
@@ -75,7 +75,8 @@ function finalBoot(){
    session={name:found.name,cls:found.cls,sid:found.sid};chosenSubject=route.subject;loadProg(route.view==='test'&&route.extra==='math_speed');screen='home';
    const sk=skillById(route.extra),st=sk&&skillState(sk.id);
    if(route.view==='test'&&sk&&sk.group===chosenSubject&&sk.type!=='aloud'&&(st?.status==='active'||sk.type==='speed'&&st?.status==='done')){testCtx={skill:sk,st};screen='test';}
-   else if(route.view==='subjectResult'&&chosenSubject&&subjectReady(chosenSubject))screen='subjectResult';
+   else if(route.view==='subjectResult'&&finalAllReady())screen='subjectResult';
+   else if(route.view==='subjectSummary'&&chosenSubject&&subjectReady(chosenSubject))screen='subjectSummary';
   }
  }}catch{}
  render();
@@ -93,13 +94,63 @@ function finalForm(g){
   return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['forms.office.com','forms.microsoft.com','forms.cloud.microsoft'].includes(u.hostname)&&u.pathname!=='/'?u.href:null;
  }catch{return null;}
 }
-function finalCompact(g){
- const r=resultPayload(),ks=liveAssessmentSkills(g).filter(k=>k.type!=='speed'),marks=ks.map(k=>Number.isInteger(r.s[k.id])?String(r.s[k.id]):r.s[k.id]==='s'?'s':'_').join('');
+function finalSubjectFields(r,g){
+ const ks=liveAssessmentSkills(g).filter(k=>k.type!=='speed'),marks=ks.map(k=>Number.isInteger(r.s[k.id])?String(r.s[k.id]):r.s[k.id]==='s'?'s':'_').join('');
  const errors=ks.map(k=>r.s[k.id]===9&&whole(r.m[k.id]?.e,0,100)?String(Math.min(2,r.m[k.id].e)):'_').join('');
  const rounds=g==='math'?minuteRounds(r.m.math_speed):[],speed=g!=='math'?'x':r.s.math_speed==='s'?'s':rounds.map(x=>x.correct.toString(36)).join('_')||'x';
  const fields=[String(r.i),r.d.replaceAll('-',''),marks,errors,speed,rounds[0]?.seconds||0];
  if(g==='math'&&r.s.math_speed!=='s'&&rounds.some(x=>x.countVersion===1))fields.push(rounds.map(x=>x.countVersion===1?'a'+x.submitted.toString(36)+(x.interrupted?'y':'n'):'-').join('_'));
+ return fields;
+}
+function finalPackResult(g,r,fields){
  const h='razi-r-'+g+' | '+finalName(r.n)+' | '+finalName(r.c),body=b64urlEncode(fields.join('.'));return h+' | '+body+'.'+checksum(h+'|'+body);
+}
+function finalCompact(g){const r=resultPayload();return finalPackResult(g,r,finalSubjectFields(r,g));}
+const FINAL_RESULT_GROUPS=Object.freeze(['ar','en','math']);
+function finalAllReady(){return !!session&&!!prog&&FINAL_RESULT_GROUPS.every(g=>subjectReady(g))&&(prog.skills.math_speed.status==='skipped'||minuteRounds({mode:'minute',rounds:prog.skills.math_speed.rounds}).length>0);}
+function finalAllCode(){
+ if(!finalAllReady()||progInvalidStored||progWriteIssue==='io'||!saveProg())return null;
+ const r=resultPayload(),parts=FINAL_RESULT_GROUPS.map(g=>finalSubjectFields(r,g).slice(2).join('~')),signature=parts.join('.');
+ let d=prog.allResultStamp?.signature===signature&&dayValid(prog.allResultStamp?.date)?prog.allResultStamp.date:null;
+ if(!d){d=r.d;prog.allResultStamp={signature,date:d};if(!saveProg())return null;}
+ return finalAllEnvelope(r,String(r.i),d.replaceAll('-',''),parts);
+}
+function finalAllEnvelope(r,sid,date,parts){
+ const n=finalName(r.n),c=finalName(r.c),head='RAZI-C2-ALL | '+n+' | '+c;
+ // Keep an Arabic name from reversing the visual order of a section such as 7-2.
+ const display='RAZI-C2-ALL | \u2067'+n+'\u2069 | \u2066'+c+'\u2069';
+ const labels=['AR','EN','MATH'],rows=parts.map((part,i)=>labels[i]+' | '+b64urlEncode((i===0?sid+'.'+date+'.':'')+part));
+ const block=[head,...rows].join('\n');return [display,...rows].join('\n')+'.'+checksum(block);
+}
+function finalAllDecode(code){
+ const rows=String(code).trim().split(/\r?\n/u).map(v=>v.trim());if(rows.length!==4)return null;
+ const h=rows[0].match(/^RAZI-C2-ALL\s*\|\s*([^|\n]{1,150})\s*\|\s*([^|\n]{1,48})$/u),a=rows[1].match(/^AR\s*\|\s*([A-Za-z0-9_-]{4,180})$/u),e=rows[2].match(/^EN\s*\|\s*([A-Za-z0-9_-]{4,120})$/u),m=rows[3].match(/^MATH\s*\|\s*([A-Za-z0-9_-]{4,200})\.([A-Za-z0-9_-]{2})$/u);if(!h||!a||!e||!m)return null;
+ const n=finalName(h[1]),c=finalName(h[2]),block=['RAZI-C2-ALL | '+n+' | '+c,'AR | '+a[1],'EN | '+e[1],'MATH | '+m[1]].join('\n');if(checksum(block)!==m[2])return null;
+ try{
+  const ar=b64urlDecode(a[1]).split('.');if(ar.length!==3)return null;
+  const [sid,date,arPart]=ar,parts=[arPart,b64urlDecode(e[1]),b64urlDecode(m[1])];
+  const results=FINAL_RESULT_GROUPS.map((g,i)=>finalDecode(finalPackResult(g,{n,c},[sid,date,...parts[i].split('~')])));
+  if(results.some(x=>!x)||results.some((x,i)=>liveAssessmentSkills(FINAL_RESULT_GROUPS[i]).some(k=>k.type==='speed'?x.s[k.id]!=='s'&&!x.m[k.id]?.rounds?.length:x.s[k.id]===null)))return null;
+  return results;
+ }catch{return null;}
+}
+function finalAllAction(card){
+ const complete=FINAL_RESULT_GROUPS.filter(g=>subjectReady(g)).length,ready=finalAllReady();
+ const btn=finalButton('النتائج العامة',()=>{if(!finalAllReady())return;screen='subjectResult';render();},'big mt final-all-code');btn.disabled=!ready;
+ card.append(btn);
+ if(!ready)card.append(el('p',{cls:'note',text:complete===3?'أكمل جولة سرعة الحساب أو تخطَّها لفتح النتائج العامة.':'تظهر النتائج العامة وكود واحد بعد انتهاء المواد الثلاث. المواد المنتهية: '+complete+' من 3.'}));
+}
+function finalSubjectAction(card,g){
+ const btn=finalButton('نتيجة هذه المادة',()=>{if(!subjectReady(g))return;screen='subjectSummary';render();},'secondary mt final-subject-summary');btn.disabled=!subjectReady(g);card.append(btn);
+ if(btn.disabled)card.append(el('p',{cls:'note',text:'يتاح ملخّص هذه المادة بعد إنهاء مهاراتها.'}));
+}
+function finalDecorate(root){
+ const card=root.querySelector('.main-card');if(!card)return;
+ if(screen==='login'&&card.matches('.student-entry-card')&&card.querySelector('.student-welcome')){
+  const pair=el('div',{cls:'razi-welcome-pair'}),art=el('aside',{cls:'razi-welcome-art','aria-hidden':'true'},el('img',{src:'assets/img/assessment-welcome.svg',alt:'',width:'460',height:'375'}),el('p',{text:'القراءة · الاستماع · الحساب'}));
+  card.before(pair);pair.append(card,art);return;
+ }
+ const title=card.querySelector(':scope > h2, :scope > .test-head > h2');if(title){title.classList.add('razi-decor-heading');}
 }
 function finalDecode(line){
  const m=String(line).trim().match(/^razi-r-(ar|en|math)\s*\|\s*([^|\n]{1,150})\s*\|\s*([^|\n]{1,48})\s*\|\s*([A-Za-z0-9_-]{4,200})\.([A-Za-z0-9_-]{2})$/u);if(!m)return null;
@@ -127,28 +178,48 @@ function finalDecode(line){
   return {v:1,r:13,n:finalName(name),c:finalName(cls),i:sid,d,s,m:meta,subjectGroup:g};
  }catch{return null;}
 }
-function finalStudentResult(root){
- if(!session||!Object.hasOwn(FINAL_SUBJECTS,chosenSubject)||!subjectReady(chosenSubject)){screen=session?'home':'login';render();return;}
- if(progInvalidStored||progWriteIssue==='io'){root.append(el('section',{cls:'main-card'},el('p',{text:'يظهر كود النتيجة بعد التحقق من حفظ التقدّم.'}),finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost')));return;}
- const g=chosenSubject,code=finalCompact(g),url=finalForm(g),panel=el('main',{cls:'main-card subject-home final-student-result'},el('h2',{text:'تسليم نتيجة '+FINAL_SUBJECTS[g]}),el('p',{},session.name+' | الصف ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
- const status=el('p',{cls:'note',role:'status'}),field=el('textarea',{cls:'subject-result-code',readonly:'',rows:'3',dir:'ltr','aria-label':'كود تسليم نتيجة المادة'});field.value=code;
- const memoKey=JSON.stringify([session.sid,session.cls,g,code,url]),state=finalState.studentViewing.get(memoKey)||{};finalState.studentViewing.set(memoKey,state);
- const sequence=el('ol',{cls:'student-result-steps','aria-label':'خطوات تسليم النتيجة'},...['انسخ الكود','ألصقه في النموذج وأرسله','عُد هنا واعرض ملخّصك'].map((t,i)=>el('li',{},el('span',{'aria-hidden':'true',text:['1','2','3'][i]}),el('strong',{text:t}))));
- panel.append(sequence,field,finalButton('نسخ كود نتيجة المادة',async()=>{try{await navigator.clipboard.writeText(code);status.textContent='نُسخ الكود.';}catch{field.focus();field.select();status.textContent='الكود محدّد. انسخه من جهازك.';}}),status);
- if(!url)panel.append(el('p',{cls:'note',text:'لم يضبط المعلّم رابط التسليم المعتمد لهذه المادة بعد. احتفظ بالكود واطلب الرابط من المعلّم؛ الاطلاع الذاتي غير متاح حتى يضبط الرابط.'}));
+function finalStudentSummaryContent(groups){
+ const r=resultPayload(),sections=[],grade=gradeOf(session.cls);
+ for(const g of groups){const cards=el('div',{cls:'assessment-student-skills'});
+  for(const k of liveAssessmentSkills(g)){
+   const x=finalMeasurement({status:'current',snapshot:r},k,session.cls),value=finalMeasurementText(x),card=el('section',{cls:'assessment-profile-skill'},el('h5',{text:FINAL_SKILL_NAMES[k.id]}),el('p',{cls:'note',text:value}));
+   card.append(finalScale(x,grade?finalExpected(grade):null,k));if(k.type==='speed'){const rows=minuteRounds(r.m?.[k.id]);card.append(el('p',{cls:'note',text:finalTimedWords(x)}));if(rows.length&&['timed','provisional'].includes(x.type))card.append(finalTimedAttempts(rows));}cards.append(card);
+  }
+  sections.push(el('section',{cls:'final-student-subject'},el('h4',{text:FINAL_SUBJECTS[g]}),cards));
+ }
+ return [...sections,el('p',{cls:'note',text:'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'})];
+}
+function finalStudentSubjectSummary(root){
+ const g=chosenSubject;if(!session||!g||!subjectReady(g)){screen=session?'home':'login';render();return;}
+ const panel=el('main',{cls:'main-card subject-home final-subject-result'},el('h2',{text:'نتيجة '+FINAL_SUBJECTS[g]}),el('p',{cls:'note',text:'ملخّص لهذه المادة فقط. يُسلَّم كود واحد من النتائج العامة بعد انتهاء المواد الثلاث.'}));root.append(panel);
+ const out=el('div',{cls:'assessment-student-summary'});
+ if(progInvalidStored||!saveProg())panel.append(el('p',{cls:'note',text:'يتاح الملخّص بعد التحقق من حفظ التقدّم.'}));
  else{
-  const link=el('a',{cls:'btn secondary',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح رابط تسليم النتيجة'}),confirm=el('input',{type:'checkbox',id:'after-submitting'}),pin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',id:'student-result-pin',dir:'ltr'}),message=el('p',{cls:'note',role:'status'}),go=el('button',{type:'submit',cls:'btn',text:'عرض نتيجة هذه المادة'}),out=el('div',{cls:'assessment-student-summary'});
+  const pin=el('input',{id:'subject-summary-pin',type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',dir:'ltr'}),status=el('p',{cls:'note',role:'status'}),form=el('form',{cls:'assessment-subject-unlock'},el('label',{for:'subject-summary-pin',text:'رمز الاطلاع على النتيجة'}),pin,el('button',{type:'submit',cls:'btn',text:'عرض ملخّص المادة'}),status);
+  form.onsubmit=e=>{e.preventDefault();if(pin.value.trim()!==finalStudentPin()){status.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}status.textContent='';out.replaceChildren(...finalStudentSummaryContent([g]));};panel.append(form);
+ }
+ panel.append(out,finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost'));
+}
+function finalStudentResult(root){
+ if(!finalAllReady()){screen=session?'home':'login';render();return;}
+ const code=finalAllCode();
+ if(!code){root.append(el('section',{cls:'main-card'},el('p',{text:'يظهر كود النتيجة بعد التحقق من حفظ التقدّم.'}),finalButton('العودة إلى المواد',()=>{chosenSubject=null;screen='home';render();},'ghost')));return;}
+ const url=finalForm('all'),panel=el('main',{cls:'main-card subject-home final-student-result'},el('h2',{text:'تسليم نتائج المواد الثلاث'}),el('p',{},session.name+' | الصف ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
+ const status=el('p',{cls:'note',role:'status'}),field=el('textarea',{cls:'subject-result-code',readonly:'',rows:'4',wrap:'off',dir:'ltr','aria-label':'كود تسليم نتائج المواد الثلاث'});field.value=code;
+ const memoKey=JSON.stringify([session.sid,session.cls,code,url]),state=finalState.studentViewing.get(memoKey)||{};finalState.studentViewing.set(memoKey,state);
+ const sequence=el('ol',{cls:'student-result-steps','aria-label':'خطوات تسليم النتيجة'},...(url?['انسخ الكود','ألصقه في النموذج وأرسله مرة واحدة','عُد هنا واعرض ملخّصك']:['انسخ الكود كاملًا','أرسله مرة واحدة عبر القناة المدرسية المعتمدة']).map((t,i)=>el('li',{},el('span',{'aria-hidden':'true',text:['1','2','3'][i]}),el('strong',{text:t}))));
+ panel.append(sequence,el('p',{cls:'note',text:'رمز مدرسة الرازي، ثم الاسم والصف، وتحته سطر لكل مادة. انسخ الأسطر الأربعة معًا.'}),field,finalButton('نسخ كود النتيجة الموحّد',async()=>{try{await navigator.clipboard.writeText(code);status.textContent='نُسخ الكود.';}catch{field.focus();field.select();status.textContent='الكود محدّد. انسخه من جهازك.';}}),status);
+ if(!url)panel.append(el('p',{cls:'note',text:'لم يُضبط رابط التسليم الموحّد بعد. احتفظ بالكود وأرسله مرة واحدة عبر القناة المدرسية التي يحدّدها المعلّم. يتاح الاطلاع هنا بعد ضبط النموذج.'}));
+ else{
+  const link=el('a',{cls:'btn secondary',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح رابط تسليم النتيجة'}),confirm=el('input',{type:'checkbox',id:'after-submitting'}),pin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',id:'student-result-pin',dir:'ltr'}),message=el('p',{cls:'note',role:'status'}),go=el('button',{type:'submit',cls:'btn',text:'عرض ملخّص المواد الثلاث'}),out=el('div',{cls:'assessment-student-summary'});
   const after=el('label',{for:'after-submitting',cls:'assessment-check'},confirm,' أرسلت الكود عبر رابط التسليم وعدت إلى هذه الصفحة.'),label=el('label',{for:'student-result-pin',text:'رمز الاطلاع على النتيجة'}),form=el('form',{cls:'assessment-student-unlock'},label,pin,go,message);form.hidden=true;
-  const open=finalButton('فتح الاطلاع على نتيجة المادة',()=>{if(!state.opened||!confirm.checked)return;form.hidden=false;pin.focus();},'secondary');
+  const open=finalButton('فتح الاطلاع على النتائج',()=>{if(!state.opened||!confirm.checked)return;form.hidden=false;pin.focus();},'secondary');
   const update=()=>{confirm.disabled=!state.opened;open.disabled=!state.opened||!confirm.checked;pin.disabled=open.disabled;go.disabled=open.disabled;if(open.disabled)form.hidden=true;};
   link.addEventListener('click',()=>{state.opened=true;update();});confirm.onchange=()=>{if(!confirm.checked)out.replaceChildren();update();};
-  form.onsubmit=e=>{e.preventDefault();if(!state.opened||!confirm.checked)return;if(pin.value.trim()!==finalStudentPin()){message.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}message.textContent='';const r=resultPayload(),cards=el('div',{cls:'assessment-student-skills'}),grade=gradeOf(session.cls);for(const k of liveAssessmentSkills(g)){
-   const x=finalMeasurement({status:'current',snapshot:r},k,session.cls),value=finalMeasurementText(x),card=el('section',{cls:'assessment-profile-skill'},el('h4',{text:FINAL_SKILL_NAMES[k.id]}),el('p',{cls:'note',text:value}));
-   card.append(finalScale(x,grade?finalExpected(grade):null,k));if(k.type==='speed'){const rows=minuteRounds(r.m?.[k.id]);card.append(el('p',{cls:'note',text:finalTimedWords(x)}));if(rows.length&&['timed','provisional'].includes(x.type))card.append(finalTimedAttempts(rows));}cards.append(card);
-  }out.replaceChildren(el('h3',{text:'ملخّص نتيجتك لهذه المادة'}),cards,el('p',{cls:'note',text:'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'}));};update();
+  form.onsubmit=e=>{e.preventDefault();if(!state.opened||!confirm.checked)return;if(pin.value.trim()!==finalStudentPin()){message.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}message.textContent='';out.replaceChildren(el('h3',{text:'ملخّص نتائج المواد الثلاث'}),...finalStudentSummaryContent(FINAL_RESULT_GROUPS));};update();
   panel.append(link,el('p',{cls:'note',text:'التأكيد يدوي؛ لا تستطيع المنصة التحقق من أن النموذج الخارجي استلم ردّك.'}),after,open,form,out);
  }
- panel.append(el('p',{cls:'note',text:'الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.'}),finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost'));
+ panel.append(el('p',{cls:'note',text:'الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.'}),finalButton('العودة إلى المواد',()=>{chosenSubject=null;screen='home';render();},'ghost'));
 }
 function finalCurrentDb(){try{const x=JSON.parse(localStorage.getItem(FINAL_STORE)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
 function finalSnapshot(raw,g,roster){
@@ -194,19 +265,25 @@ function finalImport(codes){
  const db=finalCurrentDb(),seen=new Set(db.map(finalSnapId)),roster=finalRoster();let n=0,dupes=0,bad=0,old=0;
  for(const c of codes){
   if(c.startsWith('RAZI-S1-')){old++;continue;}
-  const raw=c.startsWith('razi-r-')?finalDecode(c):/^RAZI[1234]-[A-Za-z0-9_-]{1,40000}$/u.test(c)?parseCode(c):null;if(!raw){bad++;continue;}
-  const records=(raw.subjectGroup?[raw.subjectGroup]:Object.keys(FINAL_SUBJECTS)).map(g=>finalSnapshot(raw,g,roster)).filter(Boolean);if(!records.length){bad++;continue;}
+  let records;
+  if(c.startsWith('RAZI-C2-ALL')){
+   const rows=finalAllDecode(c);records=rows?.map(raw=>finalSnapshot(raw,raw.subjectGroup,roster));
+   if(!records||records.length!==3||records.some(x=>!x)){bad++;continue;}
+  }else{
+   const raw=c.startsWith('razi-r-')?finalDecode(c):/^RAZI[1234]-[A-Za-z0-9_-]{1,40000}$/u.test(c)?parseCode(c):null;if(!raw){bad++;continue;}
+   records=(raw.subjectGroup?[raw.subjectGroup]:Object.keys(FINAL_SUBJECTS)).map(g=>finalSnapshot(raw,g,roster)).filter(Boolean);if(!records.length){bad++;continue;}
+  }
   for(const x of records){const id=finalSnapId(x);if(seen.has(id)){dupes++;continue;}db.push(x);seen.add(id);n++;}
  }
  try{if(n)localStorage.setItem(FINAL_STORE,JSON.stringify(db));finalState.notice='أضيفت '+n+' نتيجة مادة، وتُجاهل '+dupes+' نسخة مكررة، ولم يُعتمد '+bad+' كود غير صالح أو غير مطابق للقائمة.'+(old?' لم تُدمج '+old+' من أكواد RAZI-S1 القديمة؛ تُقرأ في قسمها فقط.':'');}
  catch{finalState.notice='تعذّر حفظ الدفعة. لم تُضَف نتائج جديدة. راجع مساحة تخزين المتصفّح.';}
 }
 function finalImportControls(panel,empty){
- const imp=el('details',{cls:'assessment-import'},el('summary',{text:'استيراد أكواد النتائج من Microsoft Forms'}));imp.open=empty||!!finalState.notice;
- const tip=el('p',{cls:'note assessment-import-tip',text:'عنوان سؤال النموذج: «'+FINAL_IMPORT_QUESTION+'». نقرأ إجابات هذا السؤال فقط، ونطابقها مع القائمة المدرسية. المعالجة محلية، ولا يُرفع ملف الردود إلى الموقع.'});
+ const imp=el('details',{cls:'assessment-import'},el('summary',{text:'استيراد أكواد النتائج أو ملف Microsoft Forms'}));imp.open=empty||!!finalState.notice;
+ const tip=el('p',{cls:'note assessment-import-tip',text:'عنوان سؤال النموذج: «'+FINAL_IMPORT_QUESTION+'». نقرأ هذا العمود فقط ونطابقه مع القائمة المدرسية. الكود الموحّد يستورد المواد الثلاث، وتبقى أكواد المواد السابقة مقبولة. المعالجة محلية، ولا يُرفع ملف الردود إلى الموقع.'});
  const ta=el('textarea',{id:'assessment-paste',rows:'4',dir:'auto',placeholder:'الصق الجدول أو عمود أكواد النتائج'}),fl=el('input',{id:'assessment-excel',type:'file',accept:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  const run=el('button',{cls:'btn',type:'submit',text:'استيراد النص'}),upload=el('button',{cls:'btn secondary',type:'submit',text:'استيراد ملف Excel'});
- const form=el('form',{cls:'assessment-import-option'},el('label',{for:'assessment-paste',text:'1. الصق الردود دفعة واحدة'}),el('p',{cls:'note',text:'انسخ الجدول من Excel مع صف عناوين الأعمدة، أو انسخ عمود الأكواد وحده.'}),ta,run);
+ const form=el('form',{cls:'assessment-import-option'},el('label',{for:'assessment-paste',text:'1. الصق الردود دفعة واحدة'}),el('p',{cls:'note',text:'انسخ الجدول من Excel مع صف عناوين الأعمدة، أو الصق الكود الموحّد كاملًا بأسطره الأربعة.'}),ta,run);
  const xl=el('form',{cls:'assessment-import-option'},el('label',{for:'assessment-excel',text:'2. اختر ملف Excel من Microsoft Forms'}),el('p',{cls:'note',text:'نزّل ملف الردود بصيغة ‎.xlsx‎ من تبويب الردود، واختره هنا.'}),fl,upload);
  const message=el('p',{cls:'note assessment-import-status',role:'status',text:finalState.notice});imp.append(tip,el('div',{cls:'assessment-import-grid'},form,xl),message);panel.append(imp);
  function notice(s){finalState.notice=s;message.textContent=s;}

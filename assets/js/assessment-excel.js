@@ -4,7 +4,7 @@ const FINAL_XLS_MAX_BYTES=8000000, FINAL_XLS_XML_BYTES=16000000, FINAL_XLS_MAX_R
 const FINAL_IMPORT_QUESTION='انسخ كود النتيجة هنا';
 const FINAL_FORM_COLUMNS=new Set(['انسخ كود النتيجة هنا','انسخ كود النتيخه هنا','كود النتيجة','رمز النتيجة','result code','paste result code here','paste the result code here','copy the result code here']);
 function finalColumnLabel(s){return String(s).normalize('NFKC').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640\u200e\u200f\ufeff]/gu,'').trim().toLowerCase().replace(/\s+/gu,' ').replace(/[.!؟:]+$/u,'').trim();}
-function finalCodeCandidate(s){return /^(?:razi-r-(?:ar|en|math)(?:\s|\||$)|RAZI(?:-S1|[1234])-)/u.test(s);}
+function finalCodeCandidate(s){return /^(?:razi-r-(?:ar|en|math)(?:\s|\||$)|RAZI-C2-ALL(?:\s|\||$)|RAZI(?:-S1|[1234])-)/u.test(s);}
 function finalExtractColumn(rows,allowCodesOnly){
  const possible=[];for(let i=0;i<Math.min(rows.length,15);i++){
   const a=rows[i];if(!a)continue;const positions=[];
@@ -33,10 +33,23 @@ function finalTableRows(text){
  }
  if(quoted)throw Error('table');if(cell||row.length||after)rows.push([...row,cell]);return rows;
 }
+function finalJoinTextCodes(cells){
+ const result=[];
+ for(let i=0;i<cells.length;i++){
+  const code=cells[i];
+  if(/^RAZI-C2-ALL(?:\s|\||$)/u.test(code)&&!/[\r\n]/u.test(code)){
+   if(/^AR\s*\|/u.test(cells[i+1]??'')&&/^EN\s*\|/u.test(cells[i+2]??'')&&/^MATH\s*\|/u.test(cells[i+3]??'')){
+    result.push(cells.slice(i,i+4).join('\n'));i+=3;continue;
+   }
+  }
+  result.push(code);
+ }
+ return result;
+}
 function finalCodeFromText(text){
  if(text.length>4000000)throw Error('size');const rows=finalTableRows(text.replace(/^\ufeff/u,''));
  if(rows.length>FINAL_XLS_MAX_ROWS)throw Error('size');const codes=finalExtractColumn(rows,true);
- if(!codes)throw Error('header');return codes;
+ if(!codes)throw Error('header');return finalJoinTextCodes(codes);
 }
 function finalXlsZip(buf){
  const dv=new DataView(buf),all=new Uint8Array(buf);if(all.length<22||all.length>FINAL_XLS_MAX_BYTES)throw Error('size');
