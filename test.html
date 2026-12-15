@@ -337,7 +337,8 @@ body[data-ui=student] .position-card{border-color:#c9dedb;background:linear-grad
 body .topbar:has(.platform-charter-wordmark){padding-inline:clamp(64px,17vw,128px)}
 .platform-charter-wordmark{position:absolute;top:16px;left:clamp(10px,3vw,40px);display:block;width:clamp(52px,13vw,88px);height:auto;aspect-ratio:640/517;object-fit:contain;background:#ededed;border-radius:10px}
 @media(max-width:600px){body .topbar:has(.platform-charter-wordmark){padding-inline:64px}.platform-charter-wordmark{width:54px;left:8px;top:24px;border-radius:8px}}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/assessment-visuals.css?v=9">
+</head>
 <body data-page="test">
 <div class="topbar">
   <img class="platform-charter-wordmark" src="assets/img/national-education-charter.jpg" alt="الميثاق الوطني للتعليم" width="640" height="517">
@@ -751,7 +752,7 @@ function parseCode(code){
 function render(){
   stopTestAudio();stopTestAudio=function(){};
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
-  document.body.dataset.ui=['login','home','test','results','subjectResult'].includes(screen)?'student':'teacher';
+  document.body.dataset.ui=['login','home','test','results','subjectResult','subjectSummary'].includes(screen)?'student':'teacher';
   var root=$('#app');root.innerHTML='';
   if(screen==='gate'||screen==='teacherGate')finalGate(root);
   else if(screen==='login')renderLogin(root);
@@ -759,9 +760,11 @@ function render(){
   else if(screen==='test')renderTest(root);
   else if(screen==='results')finalStudentResult(root);
   else if(screen==='subjectResult')finalStudentResult(root);
+  else if(screen==='subjectSummary')finalStudentSubjectSummary(root);
   else if(screen==='teacher'||screen==='report'){if(finalTeacherOn())finalTeacherReport(root);else{screen='teacherGate';finalGate(root);}}
   finalRememberStudentView();
   finalShowProgressNotice();
+  finalDecorate(root);
   finalWesternize(root);
   window.scrollTo(0,0);
 }
@@ -829,7 +832,7 @@ function renderHome(root){
   card.append(el('h3',{text:'اختر مادة لتبدأ'}),el('p',{cls:'note',text:'يمكنك إكمال المادة لاحقًا من نفس المتصفّح.'}));
   const buttons=el('div',{cls:'subject-button-grid'});
   for(const g of GROUPS){const skills=liveAssessmentSkills(g.id),done=skills.filter(k=>['done','skipped'].includes(prog.skills[k.id].status)).length;const b=el('button',{cls:'subject-choice',type:'button','data-subject':g.id},el('span',{cls:'student-subject-icon','aria-hidden':'true',text:subjectIcons[g.id]}),el('span',{cls:'student-subject-copy'},el('strong',{text:subjectTitles[g.id]}),done?el('span',{text:'أنهيت أو تخطّيت '+done+' من '+skills.length}):null),el('span',{cls:'student-subject-next','aria-hidden':'true',text:'‹'}));b.onclick=()=>{chosenSubject=g.id;render();};buttons.append(b);}
-  card.append(buttons);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
+  card.append(buttons);finalAllAction(card);const change=el('button',{cls:'btn ghost mt',text:'تغيير الطالب'});change.onclick=()=>{chosenSubject=null;session=null;screen='login';render();};card.append(change);return;
  }
  const back=el('button',{cls:'btn ghost',text:'العودة إلى المواد'});back.onclick=()=>{chosenSubject=null;render();};
  card.append(back,el('h3',{text:subjectTitles[chosenSubject]}));
@@ -1333,9 +1336,9 @@ function subjectResultDraft(id){
 }
 function renderSubjectActions(card,id){
  const skills=liveAssessmentSkills(id), provisional=skills.filter(k=>prog.skills[k.id].recovery?.provisional&&prog.skills[k.id].status==='active');
- if(provisional.length){card.append(feedbackBox(null,'النتيجة مبدئية: يلزم استكمال القياس في '+provisional.map(k=>k.name).join('، ')+'. لا يوجد كود نتيجة نهائي بعد.'));}
- if(!subjectReady(id)){card.append(el('p',{cls:'note',text:'يتاح كود نتيجة المادة عند إنهاء القياس. يُراجع المعلّم المهارات التي لم تُقَس.'}));return;}
- const open=el('button',{cls:'btn big mt',text:'نسخ كود نتيجة المادة'});open.onclick=()=>{screen='subjectResult';render();};card.append(open);
+ if(provisional.length){card.append(feedbackBox(null,'النتيجة مبدئية: يلزم استكمال القياس في '+provisional.map(k=>k.name).join('، ')+'. لا يوجد كود موحّد بعد.'));}
+ finalSubjectAction(card,id);
+ finalAllAction(card);
 }
 function makeSubjectCode(id){
  const {prefix,result}=subjectResultDraft(id);
@@ -1382,35 +1385,33 @@ function arabicAudioNotice(card,skill){
   if(skill.lang==='ar')card.appendChild(feedbackBox(null,'إذا لم يتضح التسجيل، أعد الاستماع أو اطلب مساعدة المعلم.'));
 }
 function audioPlayer(id){
-  var box=el('div',{cls:'audio-controls'}), status=el('p',{cls:'note',role:'status'});
-  var player=null,timer=null,rate=1,playing=false;
-  var b=el('button',{type:'button',cls:'btn'});
+  var box=el('div',{cls:'audio-controls'}), status=el('p',{cls:'note',role:'status'}), hint=el('p',{id:'assessment-audio-hint',cls:'audio-speed-hint',role:'status'});
+  var ctx=testCtx,player=null,timer=null,rate=1,state='idle';
+  var b=el('button',{type:'button',cls:'btn audio-play-single','aria-describedby':'assessment-audio-hint'});
   function paint(){
-    if(playing){
-      b.textContent=rate===1?'🔊 يعمل ×1 · اضغط للتسريع':'🔊 يعمل ×1.5 · اضغط للعودة إلى ×1';
-      b.setAttribute('aria-label',rate===1?'التسجيل قيد التشغيل بالسرعة العادية. اضغط للتسريع إلى ×1.5':'التسجيل قيد التشغيل بالتسريع ×1.5. اضغط للعودة إلى السرعة العادية');
-    }else{
-      b.textContent='🔊 استمع';b.setAttribute('aria-label','تشغيل التسجيل');
-    }
+    b.dataset.playback=state;
+    b.textContent=state==='playing'?'🔊 جارٍ التشغيل':state==='loading'?'🔊 جارٍ التحميل':'🔊 استمع';
+    b.setAttribute('aria-label',state==='playing'?'التسجيل قيد التشغيل':state==='loading'?'جارٍ تحميل التسجيل':'تشغيل التسجيل');
+    hint.textContent=state==='playing'?(rate===1?'اضغط للتسريع':'اضغط لإيقاف التسريع'):'';
   }
-  function stop(){clearTimeout(timer);if(player){player.onended=player.onerror=player.onplaying=null;player.pause();player.removeAttribute('src');player.load();player=null;}playing=false;paint();}
-  function finish(ok){stop();if(!ok)status.textContent='تعذّر تشغيل الصوت. أعد المحاولة أو اطلب مساعدة المعلم.';}
-  function heard(){testCtx.usedRate=Math.max(testCtx.usedRate||1,rate);}
+  function stop(){clearTimeout(timer);if(player){const clip=player;player=null;clip.onended=clip.onerror=clip.onplaying=clip.onpause=null;clip.pause();clip.removeAttribute('src');clip.load();}state='idle';paint();}
+  function finish(ok,clip){if(clip&&clip!==player)return;stop();if(!ok)status.textContent='تعذّر تشغيل الصوت. أعد المحاولة أو اطلب مساعدة المعلم.';}
+  function heard(){ctx.usedRate=Math.max(ctx.usedRate||1,rate);}
   b.addEventListener('click',function(){
-    if(playing){if(player){rate=rate===1?1.5:1;player.playbackRate=rate;heard();paint();}return;}
-    status.textContent='';rate=1;
+    if(state==='loading')return;
+    if(state==='playing'&&player&&!player.paused&&!player.ended){rate=rate===1?1.5:1;player.playbackRate=rate;heard();paint();return;}
+    if(player)stop();status.textContent='';rate=1;
     if(!id||typeof Audio!=='function'){finish(false);return;}
     try{
-      player=new Audio('audio/'+id);player.preload='auto';player.playbackRate=1;player.preservesPitch=true;playing=true;paint();
-      player.onplaying=function(){clearTimeout(timer);heard();};player.onended=function(){finish(true);};player.onerror=function(){finish(false);};
-      timer=setTimeout(function(){finish(false);},8000);
-      var started=player.play();if(started&&started.catch)started.catch(function(){finish(false);});
+      const clip=player=new Audio('audio/'+id);clip.preload='auto';clip.playbackRate=1;clip.preservesPitch=true;state='loading';paint();
+      clip.onplaying=function(){if(clip!==player)return;clearTimeout(timer);state='playing';heard();paint();};
+      clip.onended=function(){finish(true,clip);};clip.onerror=function(){finish(false,clip);};clip.onpause=function(){if(state==='playing')finish(true,clip);};
+      timer=setTimeout(function(){finish(false,clip);},8000);
+      var started=clip.play();if(started&&started.catch)started.catch(function(){finish(false,clip);});
     }catch(e){finish(false);}
   });
-  paint();
-  if(typeof Audio!=='function'){status.textContent='الصوت غير مدعوم في هذا المتصفح.';}
-  stopTestAudio=function(){stop();};
-  box.append(b,status);return box;
+  paint();if(typeof Audio!=='function')status.textContent='الصوت غير مدعوم في هذا المتصفح.';
+  stopTestAudio=stop;box.append(b,hint,status);return box;
 }
 
 /* الاستماع: نص مسموع + سؤال */
@@ -1598,8 +1599,8 @@ var selectedReport=null;
 window.addEventListener('DOMContentLoaded',()=>finalBoot());
 </script>
 <script src="%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.js"></script>
-<script src="assets/js/assessment-excel.js"></script>
+<script src="assets/js/assessment-excel.js?v=9"></script>
 <script src="assets/js/assessment-rubric.js"></script>
-<script src="assets/js/assessment-final.js"></script>
+<script src="assets/js/assessment-final.js?v=9"></script>
 </body>
 </html>
