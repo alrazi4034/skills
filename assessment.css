@@ -403,3 +403,34 @@ html[lang="en"] .final-subject-result .subject-result-code{min-height:82px;font-
 :where(html[data-razi-layout="app"]) .speed-summary .speed-last-result{font-weight:800;margin:.15rem 0}
 :where(html[data-razi-layout="app"]) .speed-summary p{margin:.15rem 0}
 @media(max-width:670px){:where(html[data-razi-layout="app"]) .assessment-lenses.assessment-class-lenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}:where(html[data-razi-layout="app"]) .assessment-class-lenses label:last-child{grid-column:1/-1}:where(html[data-razi-layout="app"]) .assessment-class-lenses select{min-width:0;font-size:.84rem;padding-inline:.38rem}}
+/* Student results only. The assessment and teacher scales keep their existing direction. */
+:where(html[data-razi-layout="app"]) .final-student-subject{margin-block:.9rem}
+:where(html[data-razi-layout="app"]) .final-student-subject[lang=en]{text-align:left}
+:where(html[data-razi-layout="app"]) .student-results-table{width:100%;table-layout:fixed;border-spacing:0;border:1px solid #c5ded4;border-radius:.68rem;overflow:hidden;background:#fff;color:#173c32;font-size:clamp(.82rem,2.8vw,.97rem)}
+:where(html[data-razi-layout="app"]) .student-results-table :is(th,td){text-align:start;padding:.48rem .6rem;vertical-align:middle;overflow-wrap:anywhere}
+:where(html[data-razi-layout="app"]) .student-results-table thead{background:#e5f0eb}
+:where(html[data-razi-layout="app"]) .student-results-table thead th:first-child{width:51%}
+:where(html[data-razi-layout="app"]) .student-results-table tbody th{font-weight:750}
+:where(html[data-razi-layout="app"]) .student-results-table .student-result-main-row:not(:first-child)>*{border-top:1px solid #d8e8de}
+:where(html[data-razi-layout="app"]) .student-result-badge{display:inline-block;padding:.19rem .46rem;border-radius:.48rem;font-weight:730;background:#eef5f0}
+:where(html[data-razi-layout="app"]) .student-result-badge.assessment-rank-0{background:#f7e9e6;color:#742f25}
+:where(html[data-razi-layout="app"]) .student-result-badge.assessment-rank-1{background:#faf0da;color:#64470f}
+:where(html[data-razi-layout="app"]) .student-result-badge.assessment-rank-2{background:#e1f0e8;color:#12533f}
+:where(html[data-razi-layout="app"]) .student-result-badge.assessment-rank-3{background:#e3edf8;color:#224c73}
+:where(html[data-razi-layout="app"]) .student-results-table .student-result-scale-row td{padding-block:.12rem .62rem}
+:where(html[data-razi-layout="app"]) .student-level-line{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.18rem;direction:rtl}
+:where(html[data-razi-layout="app"]) .student-level-step{display:grid;place-items:center;min-height:1.72rem;background:#f0f5f2;border:1px solid #dbe7e0;border-radius:.22rem;color:#31554a;font-size:.78rem;font-weight:760}
+:where(html[data-razi-layout="app"]) .student-level-step.is-observed{background:#116a59;color:white;border-color:#116a59}
+:where(html[data-razi-layout="app"]) .student-level-step.is-expected{border:2px solid #38628c;color:#224969;background:#eef5fc}
+:where(html[data-razi-layout="app"]) .student-level-step.is-expected.is-observed{border-color:#213f68;color:white;background:#116a59;box-shadow:inset 0 0 0 1px #fff}
+:where(html[data-razi-layout="app"]) .student-level-legend{display:flex;flex-wrap:wrap;gap:.1rem .8rem;margin-block:.3rem .08rem;font-size:.76rem;font-weight:650}
+:where(html[data-razi-layout="app"]) .student-level-legend span::before{content:"";display:inline-block;width:.52rem;height:.52rem;margin-inline-end:.28rem;border-radius:.13rem;background:#116a59}
+:where(html[data-razi-layout="app"]) .student-level-legend .student-legend-expected::before{background:#eef5fc;border:1px solid #38628c}
+:where(html[data-razi-layout="app"]) .student-table-scale .student-level-gap{font-size:.73rem;color:#415d53;margin:.12rem 0 0}
+:where(html[data-razi-layout="app"]) .student-overall-handoff,:where(html[data-razi-layout="app"]) .student-overall-view{margin-block:.9rem;padding:.65rem .8rem;border:1px solid #cde0d5;border-radius:.8rem;background:#f9fcfa}
+:where(html[data-razi-layout="app"]) .student-overall-view #student-result-pin{max-width:8.5rem}
+:where(html[data-razi-layout="app"]) .student-overall-view #student-overall-summary:not(:empty){margin-top:.85rem}
+@media(max-width:360px){:where(html[data-razi-layout="app"]) .student-overall-view{padding-inline:.45rem}:where(html[data-razi-layout="app"]) .student-results-table :is(th,td){padding-inline:.45rem}}
+
+:where(html[data-razi-layout="app"]) #student-overall-summary{scroll-margin-block-start:.7rem}
+:where(html[data-razi-layout="app"]) #student-overall-summary>h3:focus{outline:2px solid #4c826e;outline-offset:3px;border-radius:.18rem;scroll-margin-block-start:.85rem}

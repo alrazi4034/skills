@@ -1401,7 +1401,7 @@ const bounded=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 const whole=(x,a=0,b=1e9)=>Number.isInteger(x)&&bounded(x,a,b);
 const sized=(s,a=0,b=360)=>typeof s==='string'&&s.length>=a&&s.length<=b;
 const dayValid=s=>typeof s==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-const finalState={subject:'all',cls:'all',focus:null,notice:'',importReceipt:null,studentViewing:new Map(),tab:'classes',rating:'all',query:''};
+const finalState={subject:'all',cls:'all',focus:null,notice:'',importReceipt:null,tab:'classes',rating:'all',query:''};
 const FINAL_LOCAL_NOTE='الروبريك المحلي لمدرسة الرازي. التصنيف يوجّه الدعم ولا يغيّر نتيجة القياس أو يمثّل معيارًا وطنيًا أو دوليًا.';
 const FINAL_AGGREGATE_NOTE='التقدير العام لتوجيه الدعم، وليس مستوى مقاسًا للمادة. يظهر عند قياس كل المهارات الأساسية، ويأخذ أدنى تقدير بينها مع أسماء المهارات التي حدّدته. سرعة الحساب منفصلة.';
 function finalLocalRank(value,grade,edition){const b=FINAL_LOCAL_BANDS[grade];return edition!==13||!b||!whole(value,0,9)?null:value>=b[2]?3:value>=b[1]?2:value>b[0]?1:0;}
@@ -1531,7 +1531,7 @@ async function finalReloadStudentProgress(notice='',force=false){
 async function finalBoot(){
  finalWatchWestern();
  const page=document.body.dataset.page;screen='login';
- if(page==='report'){screen=finalTeacherOn()?'teacher':'teacherGate';render();return;}
+ if(page==='report'){finalAttachTeacherSync();screen=finalTeacherOn()?'teacher':'teacherGate';render();return;}
  window.addEventListener('beforeunload',e=>{if(!session||!progUnsaved)return;e.preventDefault();e.returnValue='';});
  window.addEventListener('pageshow',e=>{if(e.persisted)finalReloadStudentProgress();});
  window.addEventListener('storage',e=>{if(session&&e.key===progKey()&&screen!=='test')finalReloadStudentProgress();});
@@ -1645,16 +1645,40 @@ function finalDecode(line){
   return {v:1,r:13,n:finalName(name),c:finalName(cls),i:sid,d,s,m:meta,subjectGroup:g};
  }catch{return null;}
 }
+function finalStudentScale(x,expected,en){
+ if(x.type!=='level')return null;
+ const measured=x.value,validExpected=whole(expected,1,MAX_LEVEL),gap=finalGap(x,expected);
+ const observed=measured===0?(en?'Level 1 not reached':'لم يثبت المستوى الأول'):(en?'Measured level ':'المستوى المقاس ')+measured;
+ const target=validExpected?(en?'Expected level ':'المستوى المتوقع ')+expected:'';
+ const label=en?'Levels 1 to 9, starting from the right':'المستويات من 1 إلى 9، ويبدأ الترقيم من اليمين';
+ const root=el('div',{cls:'student-table-scale'}),line=el('div',{cls:'student-level-line',dir:'rtl',role:'img','aria-label':[label,observed,target].filter(Boolean).join(en?'. ':'؛ ')});
+ for(let i=1;i<=MAX_LEVEL;i++){const flags=(measured===i?' is-observed':'')+(validExpected&&expected===i?' is-expected':'');line.append(el('span',{cls:'student-level-step'+flags,'aria-hidden':'true',text:String(i)}));}
+ const legend=el('div',{cls:'student-level-legend'},el('span',{cls:'student-legend-observed',text:observed}),validExpected?el('span',{cls:'student-legend-expected',text:target}):null);
+ root.append(line,legend);
+ if(gap){const n=Math.abs(gap.diff);const text=en?(gap.diff>0?n+' level'+(n===1?'':'s')+' below expected':gap.diff<0?n+' level'+(n===1?'':'s')+' above expected':'At the expected level'):(gap.diff>0?'المقاس أقلّ من المتوقّع، الفارق: '+n:gap.diff<0?'المقاس أعلى من المتوقّع، الفارق: '+n:'المقاس يساوي المستوى المتوقّع');root.append(el('p',{cls:'student-level-gap',text}));}return root;
+}
 function finalStudentSummaryContent(groups){
- const r=resultPayload(),sections=[],grade=gradeOf(session.cls);
- for(const g of groups){const cards=el('div',{cls:'assessment-student-skills'});
-  for(const k of liveAssessmentSkills(g)){
-   const x=finalMeasurement({status:'current',snapshot:r},k,session.cls),value=finalMeasurementText(x),card=el('section',{cls:'assessment-profile-skill'},el('h5',{text:FINAL_SKILL_NAMES[k.id]}),el('p',{cls:'note',text:value}));
-   card.append(finalScale(x,grade?finalExpected(grade):null,k));if(k.type==='speed'){const rows=minuteRounds(r.m?.[k.id]);card.append(el('p',{cls:'note',text:finalTimedWords(x)}));if(rows.length&&['timed','provisional'].includes(x.type))card.append(finalTimedAttempts(rows));}cards.append(card);
+ const r=resultPayload(),sections=[],expected=finalExpected(gradeOf(session.cls));
+ for(const g of groups){
+  const en=g==='en',name=en?'English':FINAL_SUBJECTS[g],title='student-summary-'+g,body=el('tbody');
+  const keys=liveAssessmentSkills(g);
+  for(const k of keys){
+   const id='student-summary-skill-'+k.id,x=finalMeasurement({status:'current',snapshot:r},k,session.cls),text=en?finalEnglishText(finalMeasurementText(x)):finalMeasurementText(x),skill=en?finalEnglishText(FINAL_SKILL_NAMES[k.id]):FINAL_SKILL_NAMES[k.id];
+   const rank=el('span',{cls:'student-result-badge'+(x.type==='level'?' assessment-rank-'+x.rank:''),text});
+   body.append(el('tr',{cls:'student-result-main-row'+(x.type==='level'||k.type==='speed'?' has-scale':'')},el('th',{scope:'row',id,text:skill}),el('td',{},rank)));
+   const scale=finalStudentScale(x,expected,en);
+   if(scale)body.append(el('tr',{cls:'student-result-scale-row'},el('td',{colspan:'2',headers:id},scale)));
+   if(k.type==='speed'){
+    const rows=minuteRounds(r.m?.[k.id]),detail=el('td',{colspan:'2',headers:id},el('p',{cls:'note',text:finalTimedWords(x)}));
+    if(rows.length&&['timed','provisional'].includes(x.type))detail.append(finalTimedAttempts(rows));
+    body.append(el('tr',{cls:'student-result-scale-row student-result-speed'},detail));
+   }
   }
-  sections.push(el('section',{cls:'final-student-subject'},el('h4',{text:FINAL_SUBJECTS[g]}),cards));
+  const table=el('table',{cls:'student-results-table','aria-labelledby':title},el('thead',{},el('tr',{},el('th',{scope:'col',text:en?'Skill':'المهارة'}),el('th',{scope:'col',text:en?'Result':'النتيجة'}))),body);
+  sections.push(el('section',{cls:'final-student-subject',lang:en?'en':'ar',dir:en?'ltr':'rtl'},el('h4',{id:title,text:name}),table));
  }
- return [...sections,el('p',{cls:'note',text:'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'})];
+ const en=groups.length===1&&groups[0]==='en';
+ return [...sections,el('p',{cls:'note',text:en?'Level differences are steps on this assessment scale, not percentages. Your teacher can review the detailed result.':'الفارق بخطوات على مستويات هذا الاختبار، وليس نسبةً من التعلم. يراجع المعلّم تفسير الدليل والتقرير التفصيلي.'})];
 }
 function finalStudentSubjectSummary(root){
  const g=chosenSubject;if(!session||!Object.hasOwn(FINAL_SUBJECTS,g)||!subjectReady(g)){screen=session?'home':'login';render();return;}
@@ -1668,7 +1692,7 @@ function finalStudentSubjectSummary(root){
   if(url)panel.append(el('a',{cls:'btn secondary subject-form-link',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح نموذج تسليم المادة'}));
   else panel.append(el('p',{cls:'note',text:'لا يوجد رابط نموذج لهذه المادة. سلّم الكود عبر القناة المدرسية التي يحدّدها المعلّم.'}));
   const pin=el('input',{id:'subject-summary-pin',type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',dir:'ltr'}),status=el('p',{cls:'note',role:'status'}),form=el('form',{cls:'assessment-subject-unlock'},el('label',{for:'subject-summary-pin',text:'رمز الاطلاع على النتيجة'}),pin,el('button',{type:'submit',cls:'btn',text:'عرض ملخّص المادة'}),status);
-  form.onsubmit=e=>{e.preventDefault();if(pin.value.trim()!==finalStudentPin()){status.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}status.textContent='';out.replaceChildren(...finalStudentSummaryContent([g]));};
+  form.onsubmit=e=>{e.preventDefault();if(pin.value.trim()!==finalStudentPin()){status.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}pin.value='';status.textContent='';out.replaceChildren(...finalStudentSummaryContent([g]));};
   panel.append(el('p',{cls:'note',text:'الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.'}),form);
  }
  panel.append(out,finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost'));
@@ -1677,24 +1701,113 @@ function finalStudentResult(root){
  if(!finalAllReady()){screen=session?'home':'login';render();return;}
  const code=finalAllCode();
  if(!code){root.append(el('section',{cls:'main-card'},el('p',{text:'يظهر كود النتيجة بعد التحقق من حفظ التقدّم.'}),finalButton('العودة إلى المواد',()=>{chosenSubject=null;screen='home';render();},'ghost')));return;}
- const url=finalForm('all'),panel=el('main',{cls:'main-card subject-home final-student-result'},el('h2',{text:'تسليم نتائج المواد الثلاث'}),el('p',{},session.name+' | الصف ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
+ const url=finalForm('all'),panel=el('main',{cls:'main-card subject-home final-student-result'},el('h2',{text:'النتائج العامة'}),el('p',{},el('bdi',{dir:'auto',text:session.name}),' | الصف ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
  const status=el('p',{cls:'note',role:'status'}),field=el('textarea',{cls:'subject-result-code',readonly:'',rows:'4',wrap:'off',dir:'ltr','aria-label':'كود تسليم نتائج المواد الثلاث'});field.value=code;
- const memoKey=JSON.stringify([session.sid,session.cls,code,url]),state=finalState.studentViewing.get(memoKey)||{};finalState.studentViewing.set(memoKey,state);
- const sequence=el('ol',{cls:'student-result-steps','aria-label':'خطوات تسليم النتيجة'},...(url?['انسخ الكود','ألصقه في النموذج وأرسله مرة واحدة','عُد هنا واعرض ملخّصك']:['انسخ الكود كاملًا','أرسله مرة واحدة عبر القناة المدرسية المعتمدة']).map((t,i)=>el('li',{},el('span',{'aria-hidden':'true',text:['1','2','3'][i]}),el('strong',{text:t}))));
- panel.append(sequence,el('p',{cls:'note',text:'رمز مدرسة الرازي، ثم الاسم والصف، وتحته سطر لكل مادة. انسخ الأسطر الأربعة معًا.'}),field,finalButton('نسخ كود النتيجة الموحّد',async()=>{try{await navigator.clipboard.writeText(code);status.textContent='نُسخ الكود.';}catch{field.focus();field.select();status.textContent='الكود محدّد. انسخه من جهازك.';}}),status);
- if(!url)panel.append(el('p',{cls:'note',text:'لم يُضبط رابط التسليم الموحّد بعد. احتفظ بالكود وأرسله مرة واحدة عبر القناة المدرسية التي يحدّدها المعلّم. يتاح الاطلاع هنا بعد ضبط النموذج.'}));
- else{
-  const link=el('a',{cls:'btn secondary',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح رابط تسليم النتيجة'}),confirm=el('input',{type:'checkbox',id:'after-submitting'}),pin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',id:'student-result-pin',dir:'ltr'}),message=el('p',{cls:'note',role:'status'}),go=el('button',{type:'submit',cls:'btn',text:'عرض ملخّص المواد الثلاث'}),out=el('div',{cls:'assessment-student-summary'});
-  const after=el('label',{for:'after-submitting',cls:'assessment-check'},confirm,' أرسلت الكود عبر رابط التسليم وعدت إلى هذه الصفحة.'),label=el('label',{for:'student-result-pin',text:'رمز الاطلاع على النتيجة'}),form=el('form',{cls:'assessment-student-unlock'},label,pin,go,message);form.hidden=true;
-  const open=finalButton('فتح الاطلاع على النتائج',()=>{if(!state.opened||!confirm.checked)return;form.hidden=false;pin.focus();},'secondary');
-  const update=()=>{confirm.disabled=!state.opened;open.disabled=!state.opened||!confirm.checked;pin.disabled=open.disabled;go.disabled=open.disabled;if(open.disabled)form.hidden=true;};
-  link.addEventListener('click',()=>{state.opened=true;update();});confirm.onchange=()=>{if(!confirm.checked)out.replaceChildren();update();};
-  form.onsubmit=e=>{e.preventDefault();if(!state.opened||!confirm.checked)return;if(pin.value.trim()!==finalStudentPin()){message.textContent='رمز الاطلاع غير صحيح.';pin.value='';out.replaceChildren();return;}message.textContent='';out.replaceChildren(el('h3',{text:'ملخّص نتائج المواد الثلاث'}),...finalStudentSummaryContent(FINAL_RESULT_GROUPS));};update();
-  panel.append(link,el('p',{cls:'note',text:'التأكيد يدوي؛ لا تستطيع المنصة التحقق من أن النموذج الخارجي استلم ردّك.'}),after,open,form,out);
- }
- panel.append(el('p',{cls:'note',text:'الكود يحتوي على بيانات تقييم مرمّزة، لا مشفّرة. شاركه فقط عبر القناة المدرسية المعتمدة.'}),finalButton('العودة إلى المواد',()=>{chosenSubject=null;screen='home';render();},'ghost'));
+ const handoff=el('section',{cls:'student-overall-handoff'},el('h3',{text:'تسليم نتائج المواد الثلاث'}),el('p',{cls:'note',text:'انسخ كود النتيجة الموحّد كاملًا (أربعة أسطر) للتسليم مرة واحدة. هذا ليس رمز الاطلاع.'}),field,
+  finalButton('نسخ كود النتيجة الموحّد',async()=>{try{await navigator.clipboard.writeText(code);status.textContent='نُسخ الكود.';}catch{field.focus();field.select();status.textContent='الكود محدّد. انسخه من جهازك.';}}),status);
+ if(url)handoff.append(el('a',{cls:'btn secondary',href:url,target:'_blank',rel:'noopener noreferrer',text:'فتح رابط تسليم النتيجة'}));
+ else handoff.append(el('p',{cls:'note',text:'لا يوجد رابط نموذج للتسليم الموحّد. شارك كود النتيجة فقط عبر القناة المدرسية المعتمدة.'}));
+ const pin=el('input',{type:'password',inputmode:'numeric',maxlength:'4',autocomplete:'off',id:'student-result-pin',dir:'ltr'}),message=el('p',{cls:'note',role:'status'}),out=el('div',{cls:'assessment-student-summary',id:'student-overall-summary'});
+ const form=el('form',{cls:'assessment-student-unlock'},el('label',{for:'student-result-pin',text:'رمز الاطلاع على النتائج'}),pin,el('button',{type:'submit',cls:'btn','aria-controls':'student-overall-summary',text:'عرض ملخّص المواد الثلاث'}),message);
+ const viewingSession=session;
+ form.onsubmit=e=>{
+  e.preventDefault();out.replaceChildren();if(session!==viewingSession||!finalAllReady()||progInvalidStored||progWriteIssue||progUnsaved){message.textContent='يُتاح الملخّص بعد إكمال المواد الثلاث وحفظ التقدّم.';return;}
+  if(finalWesternText(pin.value.trim())!==finalStudentPin()){message.textContent='رمز الاطلاع غير صحيح.';pin.value='';pin.focus();return;}
+  pin.value='';message.textContent='';const heading=el('h3',{tabindex:'-1',text:'ملخّص نتائج المواد الثلاث'});out.append(heading,...finalStudentSummaryContent(FINAL_RESULT_GROUPS));heading.focus();
+ };
+ const view=el('section',{cls:'student-overall-view'},el('h3',{text:'الاطلاع على النتائج'}),el('p',{cls:'note',text:'أدخل رمز الاطلاع الذي أعطاك المعلّم. لا يلزم فتح نموذج التسليم لعرض الملخّص.'}),form,out);
+ panel.append(view,handoff,finalButton('العودة إلى المواد',()=>{chosenSubject=null;screen='home';render();},'ghost'));
 }
-function finalCurrentDb(){try{const x=JSON.parse(localStorage.getItem(FINAL_STORE)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
+// Keep pre-10.4 teacher data in place; new results are an additive, transactional browser-local ledger.
+const FINAL_TEACHER_DB='razi_teacher_results_v1',FINAL_TEACHER_LEDGER='results',FINAL_TEACHER_LEDGER_KEY='local-register';
+let finalTeacherView=null,finalTeacherReadError=false,finalTeacherReadTask=null,finalTeacherBusy=false,finalTeacherRefreshAfter=false,finalTeacherChannel=null;
+function finalTeacherBase(){
+ const base=localStorage.getItem(FINAL_STORE),legacy=localStorage.getItem('razi_teacher');
+ const rows=base===null?[]:JSON.parse(base),older=legacy===null?{}:JSON.parse(legacy);
+ if(!Array.isArray(rows)||!rows.every(plainObj)||!plainObj(older))throw Error('teacher-legacy-read');
+ return {base,legacy,rows,older:Object.values(older)};
+}
+function finalTeacherOpen(){return new Promise((resolve,reject)=>{
+ let done=false,request;const timer=setTimeout(()=>finish(Error('teacher-open-timeout')),3200);
+ function finish(err,db){if(done){db?.close();return;}done=true;clearTimeout(timer);if(err)reject(err);else resolve(db);}
+ try{request=indexedDB.open(FINAL_TEACHER_DB,1);}catch(e){finish(e);return;}
+ request.onupgradeneeded=()=>request.result.createObjectStore(FINAL_TEACHER_LEDGER);
+ request.onblocked=()=>finish(Error('teacher-open-blocked'));
+ request.onerror=()=>finish(request.error||Error('teacher-open'));
+ request.onsuccess=()=>finish(null,request.result);
+});}
+async function finalTeacherTransaction(plan=null){
+ const db=await finalTeacherOpen();
+ try{return await new Promise((resolve,reject)=>{
+  let tx;
+  try{tx=plan?db.transaction(FINAL_TEACHER_LEDGER,'readwrite',{durability:'strict'}):db.transaction(FINAL_TEACHER_LEDGER,'readonly');}
+  catch(e){if(!plan||e?.name!=='TypeError')throw e;tx=db.transaction(FINAL_TEACHER_LEDGER,'readwrite');}
+  const store=tx.objectStore(FINAL_TEACHER_LEDGER),read=store.get(FINAL_TEACHER_LEDGER_KEY);
+  let outcome,fail=null;
+  read.onsuccess=()=>{
+   try{
+    if(!finalTeacherOn())throw Error('teacher-session');
+    const prior=read.result===undefined?{rev:0,rows:[]}:read.result;
+    if(!plainObj(prior)||!Number.isSafeInteger(prior.rev)||prior.rev<0||!Array.isArray(prior.rows)||!prior.rows.every(plainObj))throw Error('teacher-ledger-read');
+    const base=finalTeacherBase(),existing=base.rows.concat(prior.rows),batch=plan?.(existing,base.older);
+    const newer=batch?.added.length?{rev:prior.rev+1,rows:prior.rows.concat(batch.added)}:prior;
+    outcome={view:{...base,rows:base.rows.concat(newer.rows),rev:newer.rev},batch};
+    if(newer!==prior){try{store.put(newer,FINAL_TEACHER_LEDGER_KEY);}catch(e){fail={stage:'write',cause:e,batch};tx.abort();}}
+   }catch(e){fail||={stage:'read',cause:e};tx.abort();}
+  };
+  tx.oncomplete=()=>resolve(outcome);
+  tx.onabort=()=>reject(fail||{stage:outcome?.batch?.added.length?'write':'read',cause:tx.error,batch:outcome?.batch});
+ });}finally{db.close();}
+}
+function finalCurrentDb(){return finalTeacherView?.rows||[];}
+function finalTeacherPaint(){
+ if(!finalTeacherOn()||!['teacher','report'].includes(screen))return;
+ const old=document.querySelector('#assessment-paste'),draft=old?.value,selected=old&&document.activeElement===old,start=old?.selectionStart,end=old?.selectionEnd;
+ render();const box=document.querySelector('#assessment-paste');
+ if(box&&draft){box.value=draft;if(selected){box.focus({preventScroll:true});box.setSelectionRange(start,end);}}
+}
+function finalSyncTeacher(){
+ if(!finalTeacherOn()||!['teacher','report'].includes(screen))return;
+ if(finalTeacherBusy||finalTeacherReadTask){finalTeacherRefreshAfter=true;return;}
+ finalTeacherReadTask=(async()=>{
+  const prev=finalTeacherView,hadError=finalTeacherReadError;
+  try{
+   const {view}=await finalTeacherTransaction();if(!finalTeacherOn())return;if(finalTeacherBusy){finalTeacherRefreshAfter=true;return;}
+   finalTeacherView=view;finalTeacherReadError=false;
+   if(!prev||prev.rev!==view.rev||prev.base!==view.base||prev.legacy!==view.legacy||hadError)finalTeacherPaint();
+  }catch{if(finalTeacherBusy){finalTeacherRefreshAfter=true;}else if(finalTeacherOn()){finalTeacherReadError=true;if(!hadError)finalTeacherPaint();}}
+  finally{finalTeacherReadTask=null;if(finalTeacherRefreshAfter&&!finalTeacherBusy){finalTeacherRefreshAfter=false;finalSyncTeacher();}}
+ })();
+}
+function finalAttachTeacherSync(){
+ if(typeof BroadcastChannel==='function')try{finalTeacherChannel=new BroadcastChannel(FINAL_TEACHER_DB);finalTeacherChannel.onmessage=()=>finalSyncTeacher();}catch{}
+ window.addEventListener('focus',()=>finalSyncTeacher());
+ window.addEventListener('pageshow',e=>{if(e.persisted)finalSyncTeacher();});
+ window.addEventListener('storage',e=>{if([null,FINAL_STORE,'razi_teacher'].includes(e.key))finalSyncTeacher();});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')finalSyncTeacher();});
+}
+async function finalImport(codes){
+ if(!finalTeacherOn())return null;
+ if(!codes.length){finalState.notice='لا توجد أكواد غير فارغة للاستيراد.';return null;}
+ if(codes.length>2500){finalState.notice='قسّم دفعة الاستيراد إلى دفعات لا تتجاوز 2500 كود.';return null;}
+ try{
+  const {view,batch}=await finalTeacherTransaction((db,older)=>finalPlanImport(codes,db,older));
+  if(!finalTeacherOn())return null;
+  finalTeacherView=view;finalTeacherReadError=false;finalState.importReceipt=batch.receipt;
+  if(batch.added.length)try{finalTeacherChannel?.postMessage('changed');}catch{}
+  return {retain:batch.retain};
+ }catch(e){
+  if(!finalTeacherOn())return null;
+  const receipt=e?.stage==='write'?e.batch?.receipt:null;
+  if(receipt){
+   finalState.importReceipt={...receipt,fresh:0,updated:0,notes:['تعذّر حفظ هذه الدفعة. لم تتغيّر النتائج السابقة. أبقِ الكود وأعد المحاولة بعد التأكد أن المتصفّح يسمح بالتخزين.',...receipt.notes]};
+   return {retain:true};
+  }
+  finalTeacherReadError=true;
+  finalState.notice='تعذّرت قراءة سجل النتائج المحفوظ. لم يُستبدَل السجل ولم تُضَف أي نتيجة.';
+  return null;
+ }
+}
 function finalSnapshot(raw,g,roster){
  if(!plainObj(raw)||!plainObj(raw.s)||!Object.hasOwn(FINAL_SUBJECTS,g)||!dayValid(raw.d)||!Number.isInteger(raw.r)||raw.r<1||raw.r>13)return null;
  const person=roster.rows.get(finalRosterKey(raw.c,raw.i));if(!person||person.normal!==finalName(raw.n))return null;
@@ -1715,15 +1828,15 @@ function finalSnapshot(raw,g,roster){
 }
 function finalSnapId(x){return JSON.stringify([x.key,x.g,x.r,x.d,x.s,x.m]);}
 function finalEvidenceId(x){return JSON.stringify([x.key,x.g,x.r,x.s,x.m]);}
-function finalBuildDataset(roster){
+function finalBuildDataset(roster,rows=finalCurrentDb(),older=finalTeacherView?.older||[]){
  const byPerson=new Map();let stale=0;
  function add(raw){if(!raw||typeof raw!=='object')return;const marked=raw.g||raw.subjectGroup;
   const groups=marked?[marked]:Object.keys(FINAL_SUBJECTS);let n=0;for(const g of groups){const x=finalSnapshot(raw,g,roster);if(!x)continue;n++;
    let by=byPerson.get(x.key);if(!by){by={};byPerson.set(x.key,by);}let list=by[g];if(!list){list=new Map();by[g]=list;}list.set(finalSnapId(x),x);
   }if(!n)stale++;
  }
- for(const x of finalCurrentDb())add(x);
- for(const x of Object.values(teacherStore()))add(x);
+ for(const x of rows)add(x);
+ for(const x of older)add(x);
  for(const [key,person] of byPerson){for(const g of Object.keys(person)){
   const list=[...person[g].values()],live=list.filter(x=>x.r===13),other=list.filter(x=>x.r!==13).length;
   if(!live.length){person[g]={status:'older',date:list.map(x=>x.d).sort().at(-1),olderCount:other};continue;}
@@ -1738,17 +1851,12 @@ function finalBuildDataset(roster){
  }}
  return {byPerson,stale};
 }
-function finalImport(codes){
- if(!finalTeacherOn())return null;
- if(!codes.length){finalState.notice='لا توجد أكواد غير فارغة للاستيراد.';return null;}
- if(codes.length>2500){finalState.notice='قسّم دفعة الاستيراد إلى دفعات لا تتجاوز 2500 كود.';return null;}
- const roster=finalRoster();let db;
- try{db=JSON.parse(localStorage.getItem(FINAL_STORE)||'[]');if(!Array.isArray(db)||!db.every(plainObj))throw Error('storage');}
- catch{finalState.notice='تعذّرت قراءة سجل النتائج المحفوظ. لم يُستبدَل السجل ولم تُضَف أي نتيجة.';return null;}
- const priorStudents=finalBuildDataset(roster).byPerson, touched=new Set();
- const seen=new Set(db.map(finalSnapId)),evidence=new Map(),previews=[];
- for(const item of db){const k=finalEvidenceId(item),t=item.transport||'legacy';if(!evidence.has(k))evidence.set(k,new Set());evidence.get(k).add(t);}
- let added=0,read=0,dupes=0,bad=0,unmatched=0,old=0,incomplete=0,progress=0;
+function finalPlanImport(codes,db,older){
+ const roster=finalRoster(),priorStudents=finalBuildDataset(roster,db,older).byPerson,touched=new Set(),changes=[],seen=new Set(),evidence=new Map(),previews=[];
+ function remember(item,t){const k=finalEvidenceId(item);seen.add(finalSnapId(item));if(!evidence.has(k))evidence.set(k,new Set());evidence.get(k).add(t);}
+ for(const item of db)remember(item,item.transport||'legacy');
+ for(const item of older){for(const g of Object.keys(FINAL_SUBJECTS)){const x=finalSnapshot(item,g,roster);if(x)remember(x,'legacy');}}
+ let read=0,dupes=0,bad=0,unmatched=0,old=0,incomplete=0,progress=0;
  const rosterNames=new Map();for(const p of roster.rows.values()){
   const key=JSON.stringify([p.cls,p.normal]);rosterNames.set(key,(rosterNames.get(key)||0)+1);
  }
@@ -1770,20 +1878,17 @@ function finalImport(codes){
    records=(raw.subjectGroup?[raw.subjectGroup]:Object.keys(FINAL_SUBJECTS)).map(g=>finalSnapshot(raw,g,roster)).filter(Boolean);if(!records.length){bad++;continue;}
   }
   read++;
-  for(const x of records){const id=finalSnapId(x),k=finalEvidenceId(x),prior=evidence.get(k)||new Set();if(seen.has(id)||transport==='combined'&&(prior.has('subject')||prior.has('legacy'))||transport==='subject'&&prior.has('combined')){dupes++;continue;}db.push({...x,transport});seen.add(id);prior.add(transport);evidence.set(k,prior);touched.add(x.key);added++;}
+  for(const x of records){const id=finalSnapId(x),k=finalEvidenceId(x),prior=evidence.get(k)||new Set();if(seen.has(id)||transport==='combined'&&(prior.has('subject')||prior.has('legacy'))||transport==='subject'&&prior.has('combined')){dupes++;continue;}changes.push({...x,transport});seen.add(id);prior.add(transport);evidence.set(k,prior);touched.add(x.key);}
  }
- let saved=true;try{if(added)localStorage.setItem(FINAL_STORE,JSON.stringify(db));}catch{saved=false;}
- const count=saved?[...touched].filter(x=>priorStudents.has(x)).length:0, skipped=bad+unmatched+incomplete+progress;
+ const count=[...touched].filter(x=>priorStudents.has(x)).length, skipped=bad+unmatched+incomplete+progress;
  const notes=[];
- if(!saved)notes.push('تعذّر حفظ النتائج. لم تُضَف هذه الدفعة. راجع مساحة تخزين المتصفّح ثم أعد المحاولة.');
  if(dupes)notes.push('نتائج مواد مطابقة لم تُضَف مرة أخرى: '+dupes+'.');
  if(bad)notes.push('أكواد نتائج ناقصة أو غير صالحة: '+bad+'. انسخ كود النتيجة كاملًا.');
  if(unmatched)notes.push('أكواد لم تطابق قائمة المدرسة: '+unmatched+'.');
  if(progress)notes.push('أكواد تقدّم خاصة بالطالب، وليست أكواد نتائج: '+progress+'.');
  if(incomplete)notes.push('أكواد RAZI-S1 قديمة تحتاج إلى النص الكامل، من اسم المدرسة إلى آخر سطر: '+incomplete+'.');
  if(old)notes.push('أكواد RAZI-S1 قديمة للعرض المحلي فقط ولا تدخل في التقارير: '+old+'.'+(old>previews.length?' تُعرض أول '+previews.length+' نتيجة منها في هذه الدفعة.':''));
- finalState.importReceipt={fresh:saved?touched.size-count:0,updated:count,read,notes,previews};
- return {retain:!saved||skipped>0};
+ return {added:changes,receipt:{fresh:touched.size-count,updated:count,read,notes,previews},retain:skipped>0};
 }
 function finalImportControls(panel){
  const imp=el('details',{cls:'assessment-import'},el('summary',{text:'استيراد أكواد النتائج أو ملف Excel'}));imp.open=true;
@@ -1799,12 +1904,25 @@ function finalImportControls(panel){
  imp.append(form,xl,message);if(summary)imp.append(summary);panel.append(imp);
  function clear(){finalState.notice='';finalState.importReceipt=null;summary?.remove();message.textContent='';}
  function notice(s){finalState.notice=s;message.textContent=s;}
- function finish(codes,draft='',preserveDraft=false){const r=finalImport(codes);if(!r){notice(finalState.notice);return;}render();if((r.retain||preserveDraft)&&draft)document.querySelector('#assessment-paste').value=draft;document.querySelector('.assessment-import-receipt')?.focus({preventScroll:true});}
- form.onsubmit=e=>{e.preventDefault();if(!finalTeacherOn())return;clear();if(!ta.value.trim()){notice('الصق كود النتيجة أولًا.');return;}try{finish(finalCodeFromText(ta.value),ta.value);}catch(err){notice(finalImportError(err));}};
- xl.onsubmit=async e=>{e.preventDefault();if(!finalTeacherOn())return;clear();const f=fl.files?.[0];if(!f){notice('اختر ملف Excel قبل الاستيراد.');return;}if(!/\.xlsx$/iu.test(f.name)){notice('الملف المطلوب بصيغة ‎.xlsx‎.');return;}if(f.size>FINAL_XLS_MAX_BYTES){notice(finalImportError(Error('size')));return;}
-  upload.disabled=true;run.disabled=true;fl.disabled=true;notice('تجري قراءة عمود الأكواد في هذا المتصفّح…');
-  try{const codes=await finalCodesFromXlsx(await f.arrayBuffer());if(!finalTeacherOn()||!xl.isConnected)return;notice('');finish(finalJoinTextCodes(codes),ta.value,true);}catch(err){if(xl.isConnected)notice(finalImportError(err));}
-  finally{upload.disabled=false;run.disabled=false;fl.disabled=false;}
+ function busy(on){finalTeacherBusy=on;upload.disabled=run.disabled=fl.disabled=on;ta.readOnly=on;
+  if(!on&&finalTeacherRefreshAfter){finalTeacherRefreshAfter=false;finalSyncTeacher();}
+ }
+ async function finish(codes,draft='',preserveDraft=false){
+  notice('جارٍ حفظ نتائج الدفعة في هذا المتصفّح…');
+  const r=await finalImport(codes);if(!finalTeacherOn()||!['teacher','report'].includes(screen))return;
+  if(!r){notice(finalState.notice);return;}finalState.notice='';render();
+  const box=document.querySelector('#assessment-paste');if(box&&(r.retain||preserveDraft)&&draft)box.value=draft;
+  document.querySelector('.assessment-import-receipt')?.focus({preventScroll:true});
+ }
+ form.onsubmit=async e=>{e.preventDefault();if(!finalTeacherOn()||finalTeacherBusy)return;clear();const draft=ta.value;
+  if(!draft.trim()){notice('الصق كود النتيجة أولًا.');return;}
+  busy(true);try{await finish(finalCodeFromText(draft),draft);}catch(err){if(ta.isConnected)notice(finalImportError(err));}finally{busy(false);}
+ };
+ xl.onsubmit=async e=>{e.preventDefault();if(!finalTeacherOn()||finalTeacherBusy)return;clear();const f=fl.files?.[0];
+  if(!f){notice('اختر ملف Excel قبل الاستيراد.');return;}if(!/\.xlsx$/iu.test(f.name)){notice('الملف المطلوب بصيغة ‎.xlsx‎.');return;}if(f.size>FINAL_XLS_MAX_BYTES){notice(finalImportError(Error('size')));return;}
+  busy(true);notice('تجري قراءة عمود الأكواد في هذا المتصفّح…');
+  try{const codes=await finalCodesFromXlsx(await f.arrayBuffer());if(!finalTeacherOn()||!xl.isConnected)return;await finish(finalJoinTextCodes(codes),ta.value,true);}catch(err){if(xl.isConnected)notice(finalImportError(err));}
+  finally{busy(false);}
  };
 }
 function finalGroups(){return finalState.subject==='all'?Object.keys(FINAL_SUBJECTS):[finalState.subject];}
@@ -2051,11 +2169,19 @@ function finalPrintIndividual(p,dataset){
  root.append(el('footer',{cls:'assessment-a4-foot'},el('p',{text:'* فرق خطوات على السلّم: المتوقع للصف '+expected+'، والنقطة هي المقاس والمعيّن هو المتوقع. علامة + تعني فوق المتوقع. التقدير العام مبني على أدنى تقدير بين المهارات الأساسية عند اكتمالها، وليس مستوى مقاسًا للمادة.'}),el('p',{text:'هذا تقدير محلي يوجّه الدعم، لا معيار دولي ولا حكم نهائي. التقرير للاستخدام المدرسي.'})));return root;
 }
 function finalTeacherReport(root){
- if(!finalTeacherOn()){screen='teacherGate';render();return;}const roster=finalRoster(),data=finalBuildDataset(roster),groups=finalGroups(),people=finalScopeStudents(roster);
+ if(!finalTeacherOn()){screen='teacherGate';render();return;}
+ if(!finalTeacherView){
+  const b=el('main',{cls:'main-card assessment-report'},el('h2',{text:'لوحة المعلّم | التقييم والتقارير'}));root.append(b);
+  if(finalTeacherReadError){b.append(el('p',{role:'alert',text:'تعذّر فتح سجل النتائج المحفوظ. لم تتغيّر أي نتيجة. لا تمسح بيانات الموقع.'}),finalButton('إعادة محاولة قراءة النتائج',()=>{finalTeacherReadError=false;render();},'secondary'));}
+  else{b.append(el('p',{role:'status',text:'جارٍ تحميل نتائج المعلّم المحفوظة…'}));if(!finalTeacherReadTask)finalSyncTeacher();}
+  return;
+ }
+ const roster=finalRoster(),data=finalBuildDataset(roster),groups=finalGroups(),people=finalScopeStudents(roster);
  if(finalState.focus&&!people.some(x=>x.key===finalState.focus))finalState.focus=null;
  const scope=finalState.cls==='all'?'المدرسة حسب القائمة الحالية':'الشعبة '+finalWesternText(finalState.cls);
  const panel=el('main',{cls:'main-card assessment-report'+(finalState.focus?' assessment-individual-mode':'' )},el('h2',{text:'لوحة المعلّم | التقييم والتقارير'}));root.append(panel);
- const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);Object.assign(finalState,{focus:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:'',notice:'',importReceipt:null});screen='login';render();},'ghost'));panel.append(actions);
+ const actions=el('div',{cls:'assessment-actions'},el('a',{href:'rubric.html',cls:'btn secondary',text:'الروبريك المختصر'}),finalState.focus||finalState.tab==='stats'?finalButton(finalState.focus?'طباعة التقرير الفردي | A4':'طباعة الإحصائيات',()=>window.print(),'secondary'):null,finalButton('خروج المعلّم',()=>{finalTeacherSet(false);finalTeacherView=null;finalTeacherReadError=false;Object.assign(finalState,{focus:null,cls:'all',subject:'all',tab:'classes',rating:'all',query:'',notice:'',importReceipt:null});screen='login';render();},'ghost'));panel.append(actions);
+ if(finalTeacherReadError)panel.append(el('p',{cls:'note assessment-note',role:'alert',text:'تعذّر تحديث سجل النتائج الآن؛ المعروض هو آخر سجل أمكن قراءته.'}),finalButton('إعادة محاولة قراءة النتائج',()=>finalSyncTeacher(),'secondary'));
  if(!finalState.focus){const tabs=el('nav',{cls:'assessment-tabs','aria-label':'أقسام لوحة المعلّم'});for(const [id,label] of [['classes','الصفوف'],['stats','الإحصائيات']]){const b=finalButton(label,()=>{finalState.tab=id;render();},'assessment-tab');b.setAttribute('aria-pressed',String(finalState.tab===id));tabs.append(b);}panel.append(tabs);}
  const lenses=el('div',{cls:'assessment-lenses'+(!finalState.focus&&finalState.tab==='classes'?' assessment-class-lenses':'')},finalState.focus?null:finalSelect('assessment-scope','النطاق',[['all','كل الصفوف والشعب'],...classKeys().map(x=>[x,'الشعبة '+finalWesternText(x)])],finalState.cls,x=>{finalState.cls=x;finalState.focus=null;}),finalSelect('assessment-subject','المادة',[['all','كل المواد'],['ar','العربية فقط'],['en','الإنجليزية فقط'],['math','الرياضيات فقط']],finalState.subject,x=>{finalState.subject=x;}),!finalState.focus&&finalState.tab==='classes'?finalSelect('assessment-rating','التقديرات',[['all','كل التقديرات'],...RAZI.classification.map((x,i)=>['rank-'+i,x])],finalState.rating,x=>{finalState.rating=x;}):null);
  panel.append(lenses,el('p',{cls:'assessment-print-scope',text:scope+' | '+groups.map(g=>FINAL_SUBJECTS[g]).join('، ')}));
