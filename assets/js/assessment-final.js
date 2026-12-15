@@ -41,12 +41,42 @@ function finalGate(root){
  f.onsubmit=async e=>{e.preventDefault();let ok;try{ok=await finalTeacherPinMatches(pin.value.trim());}catch(err){if(f.isConnected)message.textContent=err.message==='config'?'راجع إعداد رمز المعلّم في ملف «معلومات».':'افتح الموقع عبر رابط HTTPS الآمن للمعلّم.';return;}if(!f.isConnected)return;if(!ok){message.textContent='الرمز غير صحيح.';pin.value='';pin.focus();return;}session=null;chosenSubject=null;finalState.focus=null;finalTeacherSet(true);go('report','teacher');};
  card.append(f,finalButton('العودة لاختيار الصف والاسم',()=>{finalTeacherSet(false);screen='login';render();},'ghost'));root.append(card);
 }
+function finalRememberStudentView(){
+ if(document.body.dataset.page!=='test'||!session||!['home','test','subjectResult'].includes(screen))return;
+ try{sessionStorage.setItem('razi_v13_route',JSON.stringify({page:'test',view:screen,session,subject:chosenSubject,extra:screen==='test'?(testCtx?.skill?.id||null):null}));}catch{}
+}
+function finalShowProgressNotice(){
+ const root=document.querySelector('#app');if(!root)return;
+ root.querySelector('#progress-save-notice')?.remove();if(!session||!progWriteIssue||!['home','test','subjectResult'].includes(screen))return;
+ const copy={changed:'حُمّل آخر تقدّم محفوظ. لم يُسجَّل التعديل من هذه الشاشة. أغلق أي تبويب آخر للاختبار، ثم تابع من هنا.',io:'تعذّر حفظ التقدّم في هذا المتصفّح. اترك الصفحة مفتوحة وأعد المحاولة قبل المغادرة.',unreadable:'تعذّرت قراءة التقدّم المحفوظ. لم يُستبدل السجلّ؛ راجع المعلّم قبل بدء محاولة جديدة.'};
+ const node=el('div',{id:'progress-save-notice',cls:'feedback info',role:'alert'},el('p',{text:copy[progWriteIssue]}));
+ if(progWriteIssue==='io')node.append(finalButton('إعادة محاولة الحفظ',()=>{if(saveProg())render();},'secondary'));
+ (root.firstElementChild||root).prepend(node);
+}
+function finalReloadStudentProgress(notice='',force=false){
+ if(!session||!['home','test','subjectResult'].includes(screen)||progWriteIssue==='io'&&!force)return;
+ let latest;try{latest=localStorage.getItem(progKey());}catch{progWriteIssue='io';finalShowProgressNotice();return;}
+ if(!force&&latest===progStorageRaw)return;
+ const k=screen==='test'?testCtx?.skill:null;
+ loadProg(k?.id==='math_speed');if(notice&&!progWriteIssue)progWriteIssue=notice;
+ if(k){const st=skillState(k.id);if(st?.status==='active'||k.type==='speed'&&st?.status==='done'&&st.speedRound)testCtx={skill:k,st};else screen='home';}
+ if(screen==='subjectResult'&&(!chosenSubject||!subjectReady(chosenSubject)))screen='home';
+ render();
+}
 function finalBoot(){
  finalWatchWestern();
  const page=document.body.dataset.page;screen='login';
  if(page==='report'){screen=finalTeacherOn()?'teacher':'teacherGate';render();return;}
- if(page==='test')try{const route=JSON.parse(sessionStorage.getItem('razi_v13_route')||'null');if(route?.page==='test'&&route.session&&Object.hasOwn(FINAL_SUBJECTS,route.subject)){
-  const found=finalRoster().rows.get(finalRosterKey(route.session.cls,route.session.sid));if(found&&finalName(route.session.name)===found.normal){session={name:found.name,cls:found.cls,sid:found.sid};chosenSubject=route.subject;loadProg();const sk=skillById(route.extra),st=sk&&skillState(sk.id);if(sk&&sk.group===chosenSubject&&sk.type!=='aloud'&&(st?.status==='active'||sk.type==='speed'&&st?.status==='done')){testCtx={skill:sk,st};screen='test';}else screen='home';}
+ window.addEventListener('pageshow',e=>{if(e.persisted)finalReloadStudentProgress();});
+ window.addEventListener('storage',e=>{if(session&&e.key===progKey()&&screen!=='test')finalReloadStudentProgress();});
+ if(page==='test')try{const route=JSON.parse(sessionStorage.getItem('razi_v13_route')||'null');if(route?.page==='test'&&route.session&&(route.subject===null||Object.hasOwn(FINAL_SUBJECTS,route.subject))){
+  const found=finalRoster().rows.get(finalRosterKey(route.session.cls,route.session.sid));
+  if(found&&finalName(route.session.name)===found.normal){
+   session={name:found.name,cls:found.cls,sid:found.sid};chosenSubject=route.subject;loadProg(route.view==='test'&&route.extra==='math_speed');screen='home';
+   const sk=skillById(route.extra),st=sk&&skillState(sk.id);
+   if(route.view==='test'&&sk&&sk.group===chosenSubject&&sk.type!=='aloud'&&(st?.status==='active'||sk.type==='speed'&&st?.status==='done')){testCtx={skill:sk,st};screen='test';}
+   else if(route.view==='subjectResult'&&chosenSubject&&subjectReady(chosenSubject))screen='subjectResult';
+  }
  }}catch{}
  render();
 }
@@ -99,6 +129,7 @@ function finalDecode(line){
 }
 function finalStudentResult(root){
  if(!session||!Object.hasOwn(FINAL_SUBJECTS,chosenSubject)||!subjectReady(chosenSubject)){screen=session?'home':'login';render();return;}
+ if(progInvalidStored||progWriteIssue==='io'){root.append(el('section',{cls:'main-card'},el('p',{text:'يظهر كود النتيجة بعد التحقق من حفظ التقدّم.'}),finalButton('العودة إلى المادة',()=>{screen='home';render();},'ghost')));return;}
  const g=chosenSubject,code=finalCompact(g),url=finalForm(g),panel=el('main',{cls:'main-card subject-home final-student-result'},el('h2',{text:'تسليم نتيجة '+FINAL_SUBJECTS[g]}),el('p',{},session.name+' | الصف ',el('bdi',{dir:'ltr',text:session.cls})));root.append(panel);
  const status=el('p',{cls:'note',role:'status'}),field=el('textarea',{cls:'subject-result-code',readonly:'',rows:'3',dir:'ltr','aria-label':'كود تسليم نتيجة المادة'});field.value=code;
  const memoKey=JSON.stringify([session.sid,session.cls,g,code,url]),state=finalState.studentViewing.get(memoKey)||{};finalState.studentViewing.set(memoKey,state);
